@@ -21,6 +21,7 @@ FIND = r"""(ph) => {
 J = lambda a: random.uniform(-a, a)
 
 def goto(pg, ph):
+    print('goto', ph[:40], flush=True)
     pg.evaluate("""(ph)=>{for(const p of document.querySelectorAll('#text p')){if(p.textContent.includes(ph)){const r=p.getBoundingClientRect(); const i=p.textContent.indexOf(ph); scrollTo(0, scrollY + r.top + (i/p.textContent.length)*r.height - 330); return}}}""", ph)
     pg.wait_for_timeout(150)
     r = pg.evaluate(FIND, ph); assert r, ph; return r
@@ -79,6 +80,25 @@ def qmark(pg, x, y):
     stroke(pg, [(x, y + 15), (x + 1, y + 16.5)])
 def bang(pg, x, y):
     stroke(pg, [(x, y - 10), (x + .5, y + 6)]); stroke(pg, [(x + .5, y + 12), (x + 1, y + 13.5)])
+
+def trilithon(pg, x, y, s=1.0):  # Stonehenge, three stones
+    stroke(pg, [(x - 12*s, y), (x - 12*s + J(.4), y - 18*s), (x - 6*s, y - 18*s), (x - 6*s + J(.4), y)])
+    stroke(pg, [(x + 6*s, y), (x + 6*s + J(.4), y - 18*s), (x + 12*s, y - 18*s), (x + 12*s + J(.4), y)])
+    stroke(pg, [(x - 15*s, y - 18*s), (x - 14*s, y - 23*s), (x + 15*s, y - 22*s), (x + 15*s, y - 18*s)])
+    stroke(pg, [(x - 22*s, y + 1), (x + 22*s, y + J(.6))])
+def cat(pg, x, y):  # a cat, sitting, seen from behind its own idea
+    stroke(pg, [(x + 5*math.cos(a), y - 20 + 5*math.sin(a)) for a in [2*math.pi*k/16 for k in range(17)]])
+    stroke(pg, [(x - 4, y - 23), (x - 4, y - 29), (x - 1, y - 25), (x + 1, y - 25), (x + 4, y - 29), (x + 4, y - 23)])
+    stroke(pg, [(x - 3, y - 16), (x - 7, y - 8), (x - 8, y), (x + 8, y), (x + 7, y - 8), (x + 3, y - 16)])
+    stroke(pg, [(x + 8, y - 1), (x + 14, y - 2), (x + 16, y - 7), (x + 13, y - 11)])
+def snail(pg, x, y):
+    stroke(pg, [(x + 7*(1 - k/40)*math.cos(4*math.pi*k/40), y - 8 + 7*(1 - k/40)*math.sin(4*math.pi*k/40)) for k in range(41)])
+    stroke(pg, [(x - 7, y), (x + 14, y), (x + 17, y - 4), (x + 19, y - 10)]); stroke(pg, [(x + 16, y - 4), (x + 15, y - 10)])
+def crocus(pg, x, y):
+    stroke(pg, [(x, y), (x + J(.5), y - 18)])
+    stroke(pg, [(x, y - 2), (x - 6, y - 12), (x - 7, y - 16)]); stroke(pg, [(x, y - 4), (x + 5, y - 12), (x + 7, y - 17)])
+    stroke(pg, [(x - 4, y - 18), (x - 5, y - 26), (x - 1, y - 22), (x, y - 28), (x + 1, y - 22), (x + 5, y - 26), (x + 4, y - 18), (x - 4, y - 18)])
+
 def select(pg, ph):
     goto(pg, ph); penoff(pg)
     pg.evaluate("()=>{const s=getSelection(); s.removeAllRanges(); s.addRange(window.__r)}"); pg.wait_for_timeout(200)
@@ -96,56 +116,101 @@ with sync_playwright() as p:
     pg.goto(URL); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(900)
     assert pg.evaluate('document.fonts.check("16px \\"IM Fell English\\"")')
 
-    # 1. the house full of books
+    L, R = cols(pg)
+    # the house of books
     r = goto(pg, 'books are to be found in almost every room of the house'); pen(pg, 'fine'); underline(pg, r, wave=.6)
-    note(pg, 'in almost every room of the house', 'whose house? not the scullery, not the servants’ attic')
-    r = goto(pg, 'it is a sunny room, with windows opening on a garden'); pen(pg, 'brown'); L, R = cols(pg); sun(pg, L - 30, r[0][1] + 8)
-
-    # 2. the question she asks and won't answer
+    note(pg, 'in almost every room of the house', 'whose house?? the servants don’t get a library')
+    margin_note(pg, 'in almost every room of the house', 'people did say this at the time. Priestley reviewed the 1932 Common Reader (this essay is the last one in it) and lumped her in with “terrifically sensitive, cultured, invalidish ladies”. she wrote a furious letter back about middlebrows and never sent it. Melba Cuddy-Keane calls her a “democratic highbrow” which feels right https://www.themarginalian.org/2014/11/05/virginia-woolf-middlebrow/', dy=40)
+    r = goto(pg, 'it is a sunny room, with windows opening on a garden'); pen(pg, 'brown'); sun(pg, L - 30, r[0][1] + 8)
+    # the question she will not answer
     highlight(pg, 'What is the right way to set about it?')
-    note(pg, 'What is the right way to set about it?', 'she asks, then declines to answer: that is the method')
-    r = goto(pg, 'And is it pleasure, or profit'); pen(pg, 'pencil'); L, R = cols(pg); qmark(pg, R + 22, r[0][1] + 12)
-
-    # 3. freedom, and for whom
+    note(pg, 'What is the right way to set about it?', 'she never answers this. on purpose i think')
+    r = goto(pg, 'And is it pleasure, or profit'); pen(pg, 'pencil'); qmark(pg, R + 22, r[0][1] + 12)
+    note(pg, 'I will lay before you some of the thoughts', 'this started as a talk at Hayes Court school in Kent, 1926. so “you” was a room of pupils')
     r = goto(pg, 'Here in this room, if nowhere else, we breathe the air of freedom.'); pen(pg, 'brown'); underline(pg, r, wave=1.1)
-    r = goto(pg, 'Here simple and learned, man and woman are alike.'); pen(pg, 'pencil'); L, R = cols(pg); bracket(pg, r, 'l')
-    note(pg, 'man and woman are alike', 'Really? three years later A Room of One’s Own says otherwise https://en.wikipedia.org/wiki/A_Room_of_One%27s_Own')
-    margin_note(pg, 'man and woman are alike', '— or she is hoping the library can make it so', dy=58)
-
-    # 4. the canon sneaks in
+    r = goto(pg, 'Here simple and learned, man and woman are alike.'); pen(pg, 'pencil'); bracket(pg, r, 'l')
+    note(pg, 'man and woman are alike', 'really? read A Room of One’s Own (1929) https://www.columbia.edu/~em36/VirginiaWoolf/A12c%20-%20ARoomOfOnesOwn-1929-Harcourt.pdf')
+    margin_note(pg, 'man and woman are alike', 'or she’s hoping the library makes it true', dy=70)
     r = goto(pg, '“Paradise Lost”'); pen(pg, 'fine'); circle(pg, r[0])
     r = goto(pg, '“Tess of the D’Urbervilles”'); circle(pg, r[0])
-    note(pg, '“Paradise Lost”', 'no laws, she says, but the canon walks in anyway')
-
-    # 5. a bestiary
-    r = goto(pg, 'each differs from the other as a tiger differs from a tortoise, a tortoise from an elephant.'); pen(pg, 'fine'); L, R = cols(pg)
-    tortoise(pg, R + 34, r[-1][3] + 14, .9)
-    note(pg, 'as a tiger differs from a tortoise', 'a bestiary of books')
-    margin_note(pg, 'as a tiger differs from a tortoise', '(I read like the tortoise)', dy=64)
-
-    # 6. the reader as accomplice
+    note(pg, '“Paradise Lost”', 'no laws lol. then straight to Milton')
+    # the bestiary
+    r = goto(pg, 'each differs from the other as a tiger differs from a tortoise, a tortoise from an elephant.'); pen(pg, 'fine'); tortoise(pg, L - 44, r[-1][3] + 6, .9)
+    note(pg, 'as a tiger differs from a tortoise', 'a bestiary of books!')
+    r = goto(pg, 'bringing Queen Victoria to the throne six months before her time'); pen(pg, 'pencil'); underline(pg, r)
+    note(pg, 'Queen Victoria to the throne', 'june 1837 if anyone’s checking')
+    r = goto(pg, 'four petals'); pen(pg, 'brown'); circle(pg, r[0])
+    note(pg, 'a violet has four petals', 'violets have 5. she’s teasing them')
+    note(pg, 'The tortoise is bald and shiny', 'me, the tortoise')
+    note(pg, 'Zoölogical Gardens', 'zoölogical!!')
+    highlight(pg, 'they are always breeding new species from unexpected matches among themselves')
+    note(pg, 'breeding new species', 'like the prose poem. or this club')
+    # the accomplice
     highlight(pg, 'Be his fellow worker, become his accomplice.')
     r = goto(pg, 'accomplice'); pen(pg, 'brown'); circle(pg, r[0])
-    r = goto(pg, 'Be his fellow worker'); pen(pg, 'quill'); L, R = cols(pg); drawn_manicule(pg, L - 10, r[0][1] + 9, 44)
-    note(pg, 'become his accomplice', 'judge as a fellow criminal, not from the bench')
-    r = goto(pg, 'begin by writing them'); pen(pg, 'fine'); underline(pg, r, double=True); L, R = cols(pg); bang(pg, R + 16, r[0][1] + 6)
-    note(pg, 'begin by writing them', 'so every reader is a writer who stopped? I’m not sure')
-
-    # 7. the end
-    r = goto(pg, 'It is by the means of such readers that masterpieces are helped into the world.'); pen(pg, 'quill'); brace(pg, r, 'r'); L, R = cols(pg); nb(pg, R + 34, (r[0][1] + r[-1][3]) / 2 - 6)
-    r = goto(pg, 'It is true that we get nothing whatsoever except pleasure from reading'); pen(pg, 'brown'); underline(pg, r, wave=.8); penoff(pg)
-    note(pg, 'nothing whatsoever except pleasure', 'Really? nothing?')
-    r = goto(pg, 'If the moralists ask us how we can justify our love of reading'); penoff(pg); pen(pg, 'note'); L, R = cols(pg)
-    pg.mouse.click(R + 20, r[0][1] + 4); pg.wait_for_timeout(120)
-    pg.keyboard.type('Two defences of reading pull against each other here. One is free: no laws, no authorities, every reader equal in the library. The other is severe: read as an accomplice, then judge with the utmost severity, so that masterpieces are helped into the world. The free reader and the severe judge are not obviously the same person. Perhaps the essay’s answer is time: read freely first, judge later. Is slow reading the space between the two?')
+    r = goto(pg, 'Be his fellow worker'); pen(pg, 'quill'); drawn_manicule(pg, L - 10, r[0][1] + 9, 44)
+    note(pg, 'become his accomplice', 'reader as accomplice. love this')
+    r = goto(pg, 'begin by writing them'); pen(pg, 'fine'); underline(pg, r, double=True); bang(pg, R + 14, r[0][1] + 6)
+    note(pg, 'begin by writing them', 'hmm. so readers are just writers who gave up? don’t agree')
+    r = goto(pg, 'where he was confined by the gout'); pen(pg, 'pencil'); underline(pg, r, wave=.8)
+    note(pg, 'confined by the gout', 'the gout is the best bit of Crusoe')
+    note(pg, 'Matrimony as the origin of change', 'Mr Woodhouse would hate a reading club. too much change')
+    # Stonehenge
+    highlight(pg, 'they would not exist at all upon the top of Stonehenge')
+    r = goto(pg, 'they would not exist at all upon the top of Stonehenge'); pen(pg, 'fine'); trilithon(pg, L - 40, r[-1][3] + 2, 1.0)
+    note(pg, 'upon the top of Stonehenge', 'Emma at Stonehenge. someone please write it')
+    note(pg, 'He can scarcely stagger through the desert of her novels.', 'Charlotte Brontë basically said this in 1848')
+    # not reading
+    r = goto(pg, 'is Keats a fool or am I?'); pen(pg, 'brown'); underline(pg, r, wave=.7)
+    note(pg, 'is Keats a fool or am I?', 'both. most tuesdays')
+    highlight(pg, 'to skip and saunter, to suspend judgment, to lounge and loaf down the alleys and bye-streets of letters')
+    r = goto(pg, 'to skip and saunter'); pen(pg, 'quill'); nb(pg, L - 40, r[0][1] + 2); penoff(pg)
+    note(pg, 'to skip and saunter', 'permission to skim. finally')
+    note(pg, 'an adequate pension for one’s widow', 'ha')
+    # the open windows
+    r = goto(pg, 'The windows of the houses are open; the blinds are drawn up.'); pen(pg, 'brown'); bracket(pg, r, 'l'); penoff(pg)
+    r = goto(pg, 'The windows of the houses are open'); pen(pg, 'note'); pg.mouse.click(R + 20, r[0][1] + 2); pg.wait_for_timeout(120)
+    pg.keyboard.type('this is exactly what reading someone else’s margins feels like. you’re outside a lit window, you can see them laughing at the table but not what about. you only ever get half the conversation and that’s the fun of it. medieval readers did this too, little hands and faces and fights in the margins https://www.bl.uk/stories/blogs/posts/ludicrous-figures-in-the-margin')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(150); penoff(pg)
+    r = goto(pg, 'a fine green parrot'); pen(pg, 'pencil'); circle(pg, r[0]); penoff(pg)
+    r = goto(pg, 'A thimble, a skull, a pair of scissors, a sheaf of sonnets'); pen(pg, 'fine'); underline(pg, r, wave=.5)
+    note(pg, 'A thimble, a skull', 'every archive box i’ve ever opened')
+    note(pg, 'they are an inferior form of fiction', 'really?? historians will riot')
+    r = goto(pg, 'as a stone destroys a bubble'); pen(pg, 'pencil'); underline(pg, r, wave=1.0)
+    note(pg, 'as a stone destroys a bubble', 'lovely')
+    # poetry, cats, snails
+    highlight(pg, 'The sight of a crocus in a garden will suddenly bring to mind all the spring days that have ever been.')
+    r = goto(pg, 'The sight of a crocus in a garden'); pen(pg, 'brown'); crocus(pg, L - 36, r[0][1] + 18)
+    r = goto(pg, 'With that saying, of course, the cat is out of the bag.'); pen(pg, 'fine'); cat(pg, L - 36, r[0][1] + 16)
+    r = goto(pg, 'the after reading'); pen(pg, 'brown'); circle(pg, r[0]); penoff(pg)
+    r = goto(pg, 'the after reading'); pen(pg, 'note'); pg.mouse.click(R + 20, r[0][1] + 2); pg.wait_for_timeout(120)
+    pg.keyboard.type('the after reading!! this is why you write in the margins. you finish, you go for a walk, pick a snail off something, and then the whole book comes back to you. if it’s in the margin the next person gets that bit too')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(150); penoff(pg)
+    r = goto(pg, 'as one is picking a snail from a rose'); pen(pg, 'pencil'); snail(pg, L - 38, r[0][1] + 12); penoff(pg)
+    note(pg, 'picking a snail from a rose', 'medieval knights used to fight snails in the margins. no one knows why https://www.bl.uk/stories/blogs/posts/knight-v-snail')
+    note(pg, 'a castle, a cowshed, a gothic ruin', 'mostly cowsheds tbh')
+    note(pg, 'crush one’s own foot into another person’s shoe', 'so don’t read the margins first?')
+    margin_note(pg, 'crush one’s own foot into another person’s shoe', 'read them second', dy=40)
+    note(pg, 'If we have just read “Clarissa Harlowe,”', 'clarissa is nearly a million words. that after reading takes a year')
+    # the end
+    r = goto(pg, 'It is by the means of such readers that masterpieces are helped into the world.'); pen(pg, 'quill'); brace(pg, r, 'r'); nb(pg, R + 34, (r[0][1] + r[-1][3]) / 2 - 6)
+    r = goto(pg, 'It is true that we get nothing whatsoever except pleasure from reading'); pen(pg, 'brown'); underline(pg, r, wave=.8); penoff(pg)
+    note(pg, 'nothing whatsoever except pleasure', 'really? nothing?')
+    note(pg, 'grown from pigs to men and women', 'and the rabbits got scarier https://www.bl.uk/stories/blogs/posts/medieval-killer-rabbits-when-bunnies-strike-back')
     highlight(pg, 'we have loved reading.')
-    r = goto(pg, 'we have loved reading.'); pen(pg, 'quill'); L, R = cols(pg); drawn_manicule(pg, L - 10, r[0][1] + 9, 44); penoff(pg)
-    note(pg, 'we have loved reading.', 'the only answer she gives, and the right one')
+    r = goto(pg, 'we have loved reading.'); pen(pg, 'quill'); drawn_manicule(pg, L - 10, r[0][1] + 9, 44); penoff(pg)
+    note(pg, 'we have loved reading.', 'the only answer she gives. right one though')
 
     m = pg.evaluate('JSON.parse(localStorage.getItem("src-woolf-1926-v1")||"[]")')
+    HAND = {0: ['whose house', 'people did say', 'this started as a talk', 'really? read A Room', 'really?? historians', 'hmm. so readers'],
+            1: ['no laws lol', 'june 1837', 'violets have 5', 'me, the tortoise', 'zoölogical', 'both. most', 'mostly cowsheds', 'Emma at Stonehenge', 'medieval knights', 'and the rabbits', 'she never answers'],
+            2: ['a bestiary', 'like the prose poem', 'reader as accomplice', 'permission to skim', 'this is exactly what', 'the after reading', 'lovely', 'the only answer'],
+            3: ['or she’s hoping', 'read them second', 'so don’t read', 'really? nothing', 'Mr Woodhouse', 'Charlotte Brontë', 'the gout', 'every archive', 'clarissa']}
+    for x in m:
+        if x['pen'] == 'note':
+            x['hand'] = next((h for h, ks in HAND.items() if any(x['text'].startswith(k) for k in ks)), 0)
     json.dump(m, open('/home/claude/site/seed/seed.json', 'w'), separators=(',', ':'))
     print('marks', len(m), {k: sum(1 for x in m if x['pen'] == k) for k in set(x['pen'] for x in m)}, 'errors', errs)
-    for i, ph in enumerate(['books are to be found', 'Here simple and learned', 'Paradise Lost', 'Be his fellow worker', 'masterpieces are helped', 'we have loved reading']):
+    for i, ph in enumerate(['books are to be found', 'Here simple and learned', 'bald and shiny', 'Be his fellow worker', 'top of Stonehenge', 'skip and saunter', 'The windows of the houses', 'cat is out of the bag', 'picking a snail', 'we have loved reading']):
         goto(pg, ph); pg.screenshot(path=f'/home/claude/tests/seed_{i}.png')
     b.close()

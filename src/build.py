@@ -18,3 +18,7 @@ out = TEMPLATE.replace('%%BODY%%', BODY).replace('%%SEED%%', SEED).replace('%%LZ
 open('/home/claude/site/index.html','w').write(out)
 print(len(out))
 
+
+# the club's front page
+L = open('/home/claude/site/landing.html').read().replace('%%MANICULE%%', open('/home/claude/site/manicule_inline.svg').read().replace('class="man"', 'class="man" role="img" aria-label="A printed pointing hand"'))
+open('/home/claude/site/landing.built.html', 'w').write(L)

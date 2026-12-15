@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Reading Club</title>
+<meta name="description" content="Read and annotate with your friends. Hand-drawn marginalia on old-book pages, passed from reader to reader. Start a club, share the link, everyone reads one copy together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2924;--brown:#5e4a39;--faint:#6a655c;--rubric:#8a4b3e;--paper:#ebe5d6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3a3733 55%,#24221f 100%) fixed;color:var(--ink);font:20px/1.56 "IM Fell DW Pica","Iowan Old Style",Georgia,serif;min-height:100vh}
+.desk{padding:48px 14px 90px}
+.leaf{position:relative;max-width:880px;margin:0 auto;background:var(--paper);padding:64px clamp(28px,12vw,150px) 70px;
+  box-shadow:inset 26px 0 30px -26px rgba(60,55,45,.28),0 30px 70px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35);
+  background-image:radial-gradient(ellipse at 6% 4%,rgba(130,115,90,.10),transparent 22%),radial-gradient(ellipse at 96% 92%,rgba(120,100,70,.12),transparent 30%)}
+.run{text-align:center;font:400 .78em "IM Fell English SC","IM Fell English",serif;color:var(--faint);margin-bottom:46px}
+h1{margin:0;text-align:center;font:400 2.5em/1.05 "IM Fell English",serif;letter-spacing:.005em}
+.man{display:block;width:62px;margin:22px auto 6px;color:var(--ink);opacity:.88}
+.tag{text-align:center;font:italic 1.15em "IM Fell English",serif;margin:6px 0 40px}
+.rule{border:0;border-top:1px solid rgba(60,55,45,.35);width:40%;margin:0 auto 38px}
+section{max-width:30em;margin:0 auto 38px}
+h2{font:400 .95em "IM Fell English SC","IM Fell English",serif;letter-spacing:.04em;margin:0 0 8px;color:var(--ink)}
+p{margin:0 0 10px;text-align:justify;hyphens:auto}
+a{color:var(--ink);text-decoration-thickness:.5px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:1px dotted var(--ink);outline-offset:2px}
+form{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+input{font:italic 17px "IM Fell English",serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(60,55,45,.4);outline:0;padding:6px 2px;width:15em;max-width:70vw}
+button{all:unset;cursor:pointer;min-height:44px;font:400 1em "IM Fell English",serif;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+.msg{display:block;min-height:1.4em;font:italic .9em "IM Fell English",serif;color:var(--brown)}
+.hand{font:1.05em/1.5 "Homemade Apple",cursive;color:var(--brown);transform:rotate(-1.5deg);display:inline-block;font-size:.72em}
+.colo{text-align:center;font:400 .78em "IM Fell English SC","IM Fell English",serif;color:var(--faint);margin-top:48px;letter-spacing:.03em}
+@media (max-width:640px){.desk{padding:0}.leaf{padding:40px 22px 50px;box-shadow:none}body{font-size:18px}h1{font-size:2.1em}}
+</style>
+</head>
+<body>
+<main class="desk">
+  <article class="leaf">
+    <div class="run">The Slow Reading Club</div>
+    <h1>Slow Reading Club</h1>
+    %%MANICULE%%
+    <p class="tag">Read and annotate with your friends.</p>
+    <hr class="rule">
+
+    <section>
+      <h2>Start a club</h2>
+      <p>Name it, then send the link. Everyone with the link reads the same copy, draws in the margins, and sees the others’ marks in their own hands. No accounts, no names on the marks.</p>
+      <form id="start"><input id="cname" maxlength="60" placeholder="the Tuesday club" aria-label="Club name"><button>Start a club</button></form>
+      <span class="msg" id="smsg" role="status"></span>
+    </section>
+
+    <section>
+      <h2>Read the first piece</h2>
+      <p><a href="woolf/">Virginia Woolf, <i>How Should One Read a Book?</i></a> (1926). A few readers have been through it already. Ink, pencil, a quill, notes in the margin, slips tucked in between the pages.</p>
+      <p><span class="hand">and it all prints, marks and all</span></p>
+    </section>
+
+    <section id="join">
+      <h2>Join the club</h2>
+      <p>We’ll write when the next piece is on the table.</p>
+      <form id="jform" novalidate><input id="em" type="email" autocomplete="email" placeholder="your@email" aria-label="Email address"><button>Join</button></form>
+      <span class="msg" id="jmsg" role="status"></span>
+    </section>
+
+    <p class="colo">Hand-drawn marginalia. No AI in the margins.</p>
+  </article>
+</main>
+<script>
+{
+  const API = location.hostname === "quiquae.github.io" ? "https://slow-reading-club.creaghfactor.workers.dev" : "";
+  const smsg = document.getElementById("smsg"), jmsg = document.getElementById("jmsg");
+  document.getElementById("start").addEventListener("submit", async (e) => {
+    e.preventDefault(); smsg.textContent = "Laying the table…";
+    try {
+      const r = await fetch(API + "/api/clubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: document.getElementById("cname").value.trim(), piece: "woolf" }) });
+      const j = await r.json(); if (!r.ok || !j.id) throw 0;
+      location.href = "woolf/?club=" + j.id;
+    } catch (_) { smsg.textContent = "That didn’t work. Try again in a moment."; }
+  });
+  document.getElementById("jform").addEventListener("submit", async (e) => {
+    e.preventDefault(); const em = document.getElementById("em");
+    if (!em.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) { jmsg.textContent = "That address doesn’t look right."; em.focus(); return; }
+    jmsg.textContent = "Sending…";
+    try { const r = await fetch(API + "/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em.value, from: "home" }) });
+      if (!r.ok) throw 0; jmsg.textContent = "You’re on the list."; em.value = ""; }
+    catch (_) { jmsg.textContent = "That didn’t go through. Try again in a moment."; }
+  });
+}
+</script>
+</body>
+</html>
