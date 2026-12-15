@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-ed="fell">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Should One Read a Book?</title>
+<meta name="claude:search" content="A marked-up old book page on a lamp-lit desk: Virginia Woolf's 1926 essay How Should One Read a Book?, set on separate leaves in seventeenth-century Fell type with an earlier reader's marks. Readers draw in the margins in ink or pencil, highlight, add notes with rubricated capitulum marks, pass the copy to a friend by link, and join the Slow Reading Club by email. Like a second-hand book full of marginalia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2824;--brown:#5e4a39;--faint:#6a655c;--hand:#433d36;--rubric:#8a4b3e;--pencil:#57544f;--wash:#d4c088;
+  --paper:#efebe2;--bf:"Old Standard TT";--fs:19px;--lh:1.58;--measure:31em}
+:root[data-ed=fell]{--paper:#ebe5d6;--ink:#2d2924;--bf:"IM Fell DW Pica";--fs:20px;--lh:1.56;--measure:30em}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3a3733 55%,#24221f 100%) fixed;color:var(--ink);
+  font:var(--fs)/var(--lh) var(--bf),"Iowan Old Style",Georgia,serif;font-feature-settings:"liga","kern"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{padding:48px 14px 110px}
+.leaf{position:relative;max-width:1260px;margin:0 auto;background:var(--paper);
+  --padx:clamp(70px,22vw,290px);padding:56px var(--padx) 80px; /* wide margins: room to write */
+  box-shadow:inset 26px 0 30px -26px rgba(60,55,45,.28),inset -2px 0 0 rgba(255,250,235,.5),0 30px 70px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35);
+  background-image:
+    radial-gradient(ellipse at 6% 4%,rgba(130,115,90,.10),transparent 22%),
+    radial-gradient(ellipse at 96% 98%,rgba(130,115,90,.12),transparent 26%),
+    radial-gradient(circle at 88% 21%,rgba(120,100,75,.07) 0 3px,transparent 4px),
+    radial-gradient(circle at 7% 58%,rgba(120,100,75,.06) 0 2px,transparent 3px),
+    radial-gradient(circle at 93% 74%,rgba(120,100,75,.05) 0 4px,transparent 6px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  0 0 0 .1 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.run{display:flex;justify-content:center;align-items:baseline;font-size:.78em;color:var(--faint);margin-bottom:44px;gap:10px}
+.run .who{font-variant:small-caps;letter-spacing:.04em}
+:root[data-ed=fell] .run .who{font-family:"IM Fell English SC","IM Fell English",serif;font-variant:normal}
+.run button{all:unset;cursor:pointer;font-style:italic;padding:10px 0;color:var(--faint)}
+.run button:hover{color:var(--ink)}
+.run button:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
+.rule{border:0;border-top:1px solid rgba(60,40,20,.35);margin:0 0 38px}
+h1{margin:0 0 30px;text-align:center;font-weight:400;line-height:1.2}
+:root[data-ed=fell] h1{font:400 1.75em/1.15 "IM Fell English",serif}
+:root[data-ed=fell] .orn{text-align:center;color:var(--faint);margin:0 0 28px;font-size:.9em}
+.text{position:relative;max-width:var(--measure);margin:0 auto;filter:url(#press)}
+.leaf h1,.leaf .run{filter:url(#press)}
+/* show-through: the reverse of the leaf, faintly mirrored */
+.ghost{position:absolute;left:0;right:0;top:300px;bottom:0;pointer-events:none;overflow:hidden;opacity:.035;filter:blur(.8px);transform:scaleX(-1);user-select:none;padding:0 var(--padx)}
+.ghost .text{filter:none}
+/* scan light: uneven brightness, spine shadow */
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(40,35,30,.16),rgba(40,35,30,0) 7%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 85%,rgba(40,35,30,.06)),
+  radial-gradient(ellipse 80% 50% at 60% 40%,rgba(255,255,250,.08),transparent 70%)}
+.text p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-indent:1.5em}
+.text p.first{text-indent:0}
+.drop{float:left;line-height:.8;margin:6px 8px 0 -1px}
+:root[data-ed=fell] .drop{font:400 4.2em/.78 "IM Fell English",serif}
+:root[data-ed=fell] .first::first-line{font-family:"IM Fell English SC","IM Fell English",serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.colo{max-width:var(--measure);margin:50px auto 0;text-align:center;font-size:.8em;color:var(--faint);line-height:1.6}
+.colo .imp{font-variant:small-caps;letter-spacing:.05em;color:var(--ink);font-size:1.05em}
+@media (max-width:640px){.desk{padding:0 0 96px}.leaf{--padx:21vw;padding:34px var(--padx) 64px;box-shadow:none}body{font-size:calc(var(--fs) * .84)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="manink" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/></filter>
+<filter id="press" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="0.9" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="9" result="w"/><feColorMatrix in="w" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 6.3" result="holes"/><feComposite in="d" in2="holes" operator="in" result="worn"/><feGaussianBlur in="worn" stdDeviation=".22"/></filter></svg>
+<main class="desk">
+  <article class="leaf" id="leaf">
+    <div class="insc" id="insc" hidden></div>
+    <div class="run"><span class="who">Virginia Woolf</span></div>
+    <hr class="rule">
+    <h1>How Should One Read a Book?</h1>
+    <div class="orn" id="orn" aria-hidden="true">✶</div>
+    <div class="text" id="text">
+%%BODY%%
+    </div>
+    <div class="colo"><p class="imp">Printed for the Slow Reading Club</p>
+      <form class="join" id="join" novalidate><label for="em">Join the club</label><span class="jrow"><input id="em" type="email" required autocomplete="email" placeholder="your@email"><button>Join</button></span><span class="jmsg" id="jmsg" role="status"></span></form>
+      <a class="joinlink" id="joinlink" hidden>Join the Slow Reading Club</a>
+    </div>
+    <div id="gaps" aria-hidden="true"></div>
+    <svg id="ink" aria-hidden="true"></svg>
+    <div id="selpaint" aria-hidden="true"></div>
+    <div class="pass" id="pass" hidden role="dialog" aria-label="Pass this copy">
+      <textarea id="ins" rows="3" maxlength="300" aria-label="Inscription" placeholder="For …"></textarea>
+      <div class="prow"><button id="copyl">Copy link</button><button id="maill">Email</button><button id="closep" aria-label="Close">×</button></div>
+      <input id="linkout" readonly aria-label="Link to this copy" hidden>
+    </div>
+    <div id="notes" role="group" aria-label="Margin notes"></div>
+    <button class="hl" id="hl" hidden aria-label="Highlight" title="Highlight"><i></i></button>
+    <button class="hl nt" id="nt" hidden aria-label="Add a note" title="Add a note"><svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <div class="pen" id="penwrap">
+      <button class="take" id="pen" aria-pressed="false" aria-label="Pen" title="Pen (or hold the space bar and glide)"><svg class="man" viewBox="0 0 904 547" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M489.7 539.2C487.3 537.2 483.4 534.1 481.0 532.5C478.7 530.9 473.5 526.3 469.6 522.4C456.7 509.5 437.3 505.0 417.0 510.3C414.0 511.1 408.1 512.3 404.0 513.0C399.9 513.8 394.8 515.2 392.8 516.2C390.8 517.3 386.1 518.6 382.4 519.1C378.6 519.6 373.0 520.7 369.9 521.5C359.5 524.2 348.2 523.5 339.8 519.7C335.8 517.9 331.1 515.8 329.5 515.2C324.4 513.2 298.5 510.0 280.0 509.0C251.3 507.5 238.1 505.9 234.5 503.4C233.4 502.6 231.5 502.0 230.3 502.0C229.0 502.0 225.6 500.6 222.7 499.0C219.7 497.4 216.6 496.0 215.7 496.0C214.8 496.0 212.5 494.6 210.7 493.0C208.8 491.4 206.7 490.0 206.2 490.0C205.6 490.0 202.8 488.0 200.0 485.5C197.3 483.1 193.3 480.6 191.1 480.0C189.0 479.5 186.7 478.3 186.0 477.5C185.3 476.7 184.1 476.0 183.4 476.0C182.7 476.0 180.6 475.1 178.8 474.0C172.2 470.0 169.7 471.8 161.0 487.0C152.4 501.9 143.4 509.8 131.0 513.5C129.6 513.9 126.5 515.3 124.0 516.6C121.5 517.9 118.8 519.0 117.9 519.0C117.0 519.0 115.7 519.7 115.0 520.5C114.3 521.3 113.0 522.0 112.0 522.0C111.0 522.0 108.6 522.7 106.6 523.5C101.4 525.7 84.8 525.7 79.0 523.6C76.5 522.6 73.1 521.5 71.5 521.1C69.8 520.7 67.6 519.9 66.5 519.3C65.4 518.7 62.5 518.0 60.2 517.6C57.8 517.2 54.1 516.1 52.0 515.0C49.2 513.6 45.1 512.9 36.0 512.4C18.2 511.4 14.0 506.3 9.5 479.7C8.3 472.4 6.8 465.5 6.2 464.4C3.7 459.7 3.5 438.9 5.9 429.5C7.2 424.7 9.0 414.6 10.0 407.1C11.0 399.6 12.1 392.1 12.5 390.5C15.4 375.6 16.6 371.2 18.2 369.4C19.2 368.3 20.0 366.9 20.0 366.4C20.0 364.7 26.3 359.3 31.0 357.0C33.4 355.7 36.7 353.8 38.2 352.7C40.4 351.0 41.4 350.9 43.2 351.7C46.2 353.1 59.1 356.0 62.3 356.0C63.7 356.0 68.6 357.6 73.1 359.5C86.3 365.1 94.3 363.6 102.2 354.2C106.5 349.1 108.1 324.8 104.5 319.7C103.7 318.5 103.0 316.6 103.0 315.4C103.0 312.8 98.9 307.2 92.0 300.2C85.6 293.7 84.8 294.1 81.8 305.1C78.0 319.5 68.2 325.8 49.9 325.9C40.3 326.0 40.3 326.0 36.4 321.6C30.1 314.4 28.6 311.9 25.6 304.3C24.1 300.4 22.2 296.6 21.4 296.0C20.6 295.3 20.0 294.1 20.0 293.3C20.0 292.5 18.4 289.0 16.5 285.6C14.6 282.1 13.0 278.2 13.0 276.9C13.0 275.5 12.4 273.8 11.7 273.1C10.8 272.2 10.5 265.1 10.5 244.7C10.4 221.2 10.2 216.7 8.6 211.5C7.1 206.6 6.8 203.7 7.3 195.5C8.3 180.0 9.5 175.5 16.9 160.5C20.6 152.8 24.7 143.3 25.8 139.4C27.0 135.5 28.8 131.2 29.8 129.9C30.8 128.6 32.9 125.1 34.5 122.2C39.8 112.4 51.2 105.8 69.5 102.1C72.2 101.5 77.7 100.4 81.5 99.6C98.8 96.0 114.1 94.7 115.4 96.8C115.7 97.3 119.3 98.5 123.5 99.5C131.8 101.4 139.8 107.9 145.7 117.4C147.1 119.7 149.6 123.0 151.2 124.8C152.8 126.6 155.0 130.1 156.1 132.6C157.3 135.0 158.6 137.3 159.1 137.5C159.5 137.8 161.1 142.0 162.6 146.8C166.9 161.0 169.6 163.4 182.0 164.5C190.4 165.1 206.0 167.7 210.4 169.0C213.7 170.1 221.8 168.6 227.0 166.0C228.9 165.1 232.2 164.0 234.2 163.6C237.9 162.9 238.6 162.3 246.0 152.4C247.9 149.9 251.8 146.3 254.5 144.4C257.2 142.6 261.3 139.8 263.5 138.2C271.7 132.5 277.2 129.8 284.0 128.4C287.9 127.6 293.1 126.1 295.7 125.1C300.2 123.4 309.9 121.8 328.0 120.0C332.1 119.6 337.5 118.5 339.9 117.6C346.4 115.1 357.2 110.0 360.0 108.0C364.9 104.5 384.5 100.4 400.8 99.5C414.9 98.7 416.7 98.2 425.4 92.3C433.6 86.9 441.1 79.7 446.0 72.6C447.9 69.8 451.8 65.6 454.5 63.1C457.2 60.5 462.0 56.0 465.0 52.9C468.0 49.8 473.4 44.9 476.8 42.0C480.7 38.8 484.4 34.4 486.3 31.1C490.3 24.1 497.9 16.3 501.7 15.5C503.2 15.2 509.1 12.6 514.8 9.8C528.2 3.2 542.5 1.6 546.9 6.4C548.3 7.8 549.8 9.0 550.2 9.0C550.7 9.0 552.6 10.1 554.3 11.4C556.1 12.7 558.6 14.1 560.0 14.5C565.1 16.1 568.7 18.7 577.5 27.5C587.1 37.1 594.0 45.1 594.0 46.7C594.0 47.2 595.1 49.1 596.5 51.0C597.9 52.9 599.0 55.2 599.0 56.2C599.0 57.2 600.1 61.3 601.5 65.3C603.7 72.0 603.8 73.3 602.9 79.1C601.6 86.8 602.4 99.9 604.6 106.2C608.0 116.2 626.1 129.3 632.3 126.2C634.9 124.9 661.4 122.3 681.5 121.4C695.9 120.7 713.9 121.8 731.0 124.5C745.8 126.7 759.2 127.9 776.3 128.5C800.5 129.3 817.2 133.8 826.4 141.8C828.5 143.7 831.9 145.9 833.9 146.7C835.8 147.5 838.7 149.2 840.1 150.5C841.6 151.7 844.6 153.0 846.8 153.3C849.0 153.7 851.3 154.7 852.0 155.5C852.7 156.3 854.2 157.0 855.3 157.0C856.4 157.0 858.1 157.6 858.9 158.3C859.8 159.1 862.9 160.2 865.9 160.9C868.9 161.5 872.8 163.1 874.6 164.5C876.3 165.8 879.0 167.2 880.6 167.6C883.7 168.3 888.0 171.7 888.0 173.3C888.0 173.9 888.7 175.2 889.6 176.1C892.1 178.9 894.0 192.8 894.0 209.5C894.0 218.8 894.7 227.5 895.6 232.5C897.9 244.2 899.8 264.2 898.8 266.2C897.4 269.0 889.0 274.9 884.6 276.2C880.4 277.4 833.0 277.6 748.0 276.8C712.8 276.4 708.8 276.2 701.0 274.2C696.3 273.0 687.1 271.1 680.5 269.9C666.6 267.4 661.9 266.0 654.1 262.1C647.6 258.7 643.1 257.1 637.5 256.0C635.3 255.6 632.0 254.7 630.2 254.0C627.8 253.1 626.2 253.1 624.2 253.8C622.7 254.4 619.9 255.2 618.0 255.5C609.0 257.2 604.0 266.4 608.0 273.8C611.0 279.5 615.0 290.6 615.0 293.3C615.0 294.7 615.9 298.6 616.9 302.1C618.0 305.6 619.2 310.6 619.5 313.3C620.1 316.8 620.9 318.5 622.9 319.9C624.9 321.3 625.9 323.4 626.9 327.8C629.2 338.3 624.3 348.8 609.4 364.9C600.9 374.1 600.8 374.6 600.6 398.2C600.5 420.6 600.0 421.5 585.1 428.6C578.5 431.8 559.8 450.0 555.5 457.4C552.9 462.0 552.8 462.8 553.2 471.6C554.0 486.8 547.4 504.4 536.5 516.0C533.6 519.1 530.3 523.4 529.2 525.6C527.0 529.9 519.9 537.0 517.7 537.0C517.1 537.0 513.6 538.4 510.2 540.0C500.9 544.4 495.5 544.2 489.7 539.2ZM481.8 449.1C489.4 444.3 492.4 439.5 490.2 435.7C488.1 432.1 474.0 419.1 470.3 417.3C468.7 416.6 465.9 415.0 464.0 413.8C458.4 410.4 446.1 406.0 439.0 404.9C419.2 401.9 416.0 395.5 427.7 382.3C434.1 375.1 434.1 375.1 442.8 375.1C447.6 375.2 452.6 375.1 454.0 375.0C455.4 374.9 460.8 375.6 466.0 376.5C471.2 377.5 482.2 378.6 490.5 379.0C498.8 379.4 507.8 380.2 510.5 380.8C524.0 383.5 536.4 377.2 531.0 370.2C529.9 368.7 527.1 365.1 524.9 362.2C519.3 355.0 515.7 354.9 507.6 362.0C498.5 369.9 488.1 367.4 485.5 356.7C484.7 353.5 481.5 351.0 478.4 351.0C477.2 351.0 475.7 350.4 475.1 349.6C474.5 348.8 472.7 348.0 471.2 347.7C466.2 346.8 459.6 343.9 456.3 341.2C454.5 339.7 451.4 337.2 449.5 335.7C445.6 332.5 445.4 331.8 447.2 325.9C450.7 314.9 463.1 311.8 488.5 315.4C493.4 316.1 498.2 316.4 499.0 316.0C499.8 315.6 503.8 314.8 507.7 314.1C519.1 312.1 521.1 309.5 522.5 294.4C523.3 286.4 521.8 284.3 512.4 280.4C510.3 279.5 507.0 277.5 505.2 275.9C503.4 274.3 501.4 273.0 500.7 273.0C500.0 273.0 497.3 271.2 494.7 269.1C492.1 266.9 488.9 264.8 487.7 264.4C486.5 264.0 483.6 262.4 481.2 260.8C478.9 259.2 475.7 257.4 474.1 256.9C471.0 255.8 463.0 246.6 463.0 244.1C463.0 243.2 463.9 241.2 465.0 239.5C466.1 237.8 467.0 235.5 467.0 234.3C467.0 227.4 493.4 208.0 502.8 208.0C504.4 208.0 508.4 206.6 511.6 204.9C519.4 200.8 552.0 199.5 571.5 202.5C586.5 204.9 600.0 202.3 600.0 197.0C600.0 196.1 600.9 194.5 601.9 193.6C604.8 190.9 605.4 187.1 603.3 184.7C599.5 180.5 593.7 177.0 590.4 177.0C588.5 177.0 584.2 176.1 580.8 175.1C562.3 169.5 558.1 169.0 521.0 168.0C503.7 167.5 481.4 166.8 471.5 166.5C448.4 165.7 430.1 168.0 416.1 173.5C411.1 175.4 406.7 177.0 406.2 177.0C405.7 177.0 404.5 177.9 403.5 179.0C398.4 184.7 386.3 188.0 356.5 192.0C338.6 194.4 322.0 197.1 317.0 198.4C314.0 199.1 309.7 200.1 307.5 200.5C298.7 202.0 270.2 219.4 262.6 227.9C261.5 229.0 260.0 230.0 259.1 230.0C256.5 230.0 245.8 233.0 242.6 234.6C241.0 235.3 239.1 236.0 238.4 236.0C237.6 236.0 235.9 237.7 234.5 239.7C233.1 241.8 230.9 245.2 229.5 247.2C228.2 249.2 225.9 251.7 224.5 252.7C217.3 257.8 199.5 273.3 198.1 275.7C192.5 285.1 190.8 305.4 192.7 340.0C193.7 357.7 193.5 356.8 201.1 371.4C203.4 375.6 210.9 384.0 212.4 384.0C213.1 384.0 217.8 387.7 222.7 392.2C231.7 400.6 235.5 402.6 246.5 405.0C252.4 406.2 263.7 410.6 266.7 412.7C288.7 428.4 322.7 436.6 349.5 432.6C384.7 427.5 412.1 426.3 419.0 429.7C421.5 430.9 425.3 432.6 427.4 433.4C429.6 434.3 433.0 436.7 435.0 438.8C438.1 442.1 446.0 447.9 452.3 451.8C456.8 454.5 476.1 452.8 481.8 449.1ZM821.0 204.1C830.3 200.6 831.6 197.6 826.7 190.7C825.6 189.1 824.5 185.9 824.2 183.5C823.6 178.0 822.1 176.6 814.4 174.6C806.7 172.6 799.2 172.6 794.3 174.4C792.2 175.2 789.1 176.1 787.5 176.5C780.7 178.0 780.0 179.1 780.0 189.4C780.0 200.2 779.6 199.7 790.0 204.0C798.9 207.7 811.5 207.7 821.0 204.1ZM683.3 198.3C690.7 195.4 694.1 191.8 697.6 183.1C699.8 177.5 695.0 171.8 686.6 170.2C683.8 169.6 679.5 168.4 677.0 167.5C664.8 163.0 628.3 173.9 630.6 181.4C631.2 183.6 637.9 191.0 639.1 191.0C639.5 191.0 643.0 192.8 646.9 195.0C650.9 197.3 654.5 198.8 655.0 198.5C655.5 198.2 658.5 198.9 661.7 200.0C668.7 202.4 673.7 202.1 683.3 198.3ZM543.6 93.9C545.2 92.2 545.5 90.1 545.6 82.0C545.9 68.4 544.8 67.4 531.2 67.8C517.4 68.3 514.7 71.7 522.0 79.5C523.8 81.4 525.1 84.1 525.5 87.0C526.4 92.7 527.5 94.0 531.4 94.0C533.1 94.0 535.2 94.5 536.0 95.0C538.5 96.6 541.6 96.1 543.6 93.9Z"/></svg></button>
+      <button class="passb" id="passb" aria-label="Pass this copy to a friend" title="Pass this copy to a friend"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 3.5h18v10H2z M2 3.5l9 6.2 9-6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="11" cy="10.2" r="2.1" fill="var(--rubric)" opacity=".8"/></svg></button>
+      <button class="printb" id="printb" aria-label="Print this copy" title="Print this copy"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M5 7V2h12v5M5 13H2V7h18v6h-3M5 10h12v7H5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>
+      <div class="inks" id="inks" hidden>
+        <button data-pen="fine" aria-pressed="true" aria-label="Black ink" title="Black ink"><i style="--c:var(--hand)"></i></button>
+        <button data-pen="brown" aria-pressed="false" aria-label="Brown ink" title="Brown ink"><i style="--c:var(--brown)"></i></button>
+        <button data-pen="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil"><i class="pc" style="--c:var(--pencil)"></i></button>
+        <button data-pen="quill" aria-pressed="false" aria-label="Quill" title="Quill"><i class="q" style="--c:var(--hand)"></i></button>
+        <button data-pen="highlight" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><i class="w" style="--c:var(--wash)"></i></button>
+        <button data-pen="note" aria-pressed="false" aria-label="Write a note" title="Write a note"><svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+        <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M7 2 3 6l4 4M3 6h8c3 0 5 2 5 4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </article>
+</main>
+
+<style>
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
+.leaf.drawing{touch-action:none;cursor:crosshair}
+@media (pointer:fine){.leaf{cursor:crosshair}.leaf .text,.leaf .run,.leaf h1,.leaf .colo{cursor:text}.leaf .pen,.leaf .pen *{cursor:pointer}}
+.leaf.drawing .text{user-select:none;-webkit-user-select:none}
+/* the pen lives in the outer margin: a drawn manicule and a few ink blots, no words */
+/* the pen stays at hand in the left margin as you read down */
+.pen{position:fixed;left:calc(max(14px, 50vw - 630px) + clamp(12px,2.6vw,30px));top:26vh;width:62px;color:var(--faint);z-index:3}
+.pen button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;color:var(--faint)}
+.pen button:hover,.pen button[aria-pressed=true]{color:var(--ink)}
+.pen button:focus-visible{outline:1px dotted var(--ink);outline-offset:2px}
+.pen .take{width:58px;height:44px}
+.man{display:block;width:46px;height:auto;color:var(--ink);opacity:.88;transition:transform .3s ease}
+.pen .take[aria-pressed=true] .man{transform:rotate(-8deg) translateX(2px)}
+.pen .inks{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}
+.pen .inks[hidden]{display:none}
+.pen .inks i{display:block;width:10px;height:10px;border-radius:52% 48% 55% 45%/50% 58% 42% 50%;background:var(--c);opacity:.82}
+.pen .inks i.pc{width:12px;height:4px;border-radius:2px;opacity:.6}
+.pen .inks i.q{width:4px;height:14px;border-radius:2px;transform:rotate(35deg)}
+.pen .inks i.w{width:16px;height:7px;border-radius:2.5px;opacity:.55}
+.pen .inks button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(60,55,45,.35)}
+.pen .inks svg{width:18px;height:13px}
+.pen .cap{width:11px;height:15px}
+/* notes are set like the printed side-notes of early books: small italic in the margin */
+#notes{position:absolute;inset:0;pointer-events:none}
+.note{position:absolute;max-width:min(200px,19vw);font:italic .74em/1.22 "IM Fell English","IM Fell DW Pica",serif;color:var(--ink);opacity:.9;filter:url(#press);white-space:pre-wrap;overflow-wrap:anywhere}
+.note a{pointer-events:auto;color:var(--brown);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px;font-style:italic}
+.note a:focus-visible,.slip:focus-visible{outline:1px dotted var(--ink)}
+/* long notes are slips of paper tucked into the margin; open one to read it, it never scrolls */
+.slip{all:unset;position:absolute;pointer-events:auto;cursor:pointer;width:min(190px,18vw);padding:9px 10px 11px 12px;box-sizing:border-box;
+  background:#f1ecdf;box-shadow:0 2px 5px -1px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(60,55,45,.15);font:italic .72em/1.3 "IM Fell English",serif;color:var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.slip::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;background:linear-gradient(225deg,transparent 50%,#d9d1bf 50%)}
+.slip .more{display:block;margin-top:5px;font-style:normal;font-size:.9em;color:var(--faint);letter-spacing:.04em}
+.slip.open{width:min(360px,30vw);z-index:6;box-shadow:0 14px 30px -8px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(60,55,45,.15);font-size:.8em;clip-path:none}
+.slip.open::after{display:none}
+.slip a{pointer-events:auto;color:var(--brown);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px}
+.notein{position:absolute;z-index:5;width:160px;min-height:44px;font:italic 16px/1.25 "IM Fell English",serif;color:var(--ink);background:rgba(255,253,246,.85);border:0;border-bottom:1px solid rgba(60,55,45,.35);outline:0;padding:6px 4px;resize:none}
+.hl{all:unset;position:absolute;z-index:4;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.hl[hidden]{display:none}
+.hl i{display:block;width:22px;height:9px;border-radius:2.5px;background:var(--wash);opacity:.7;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.hl:focus-visible{outline:1px dotted var(--ink)}
+.cap{display:inline-block;width:.55em;height:.8em;vertical-align:-.06em}
+.npm{color:var(--rubric);margin-right:.25em}
+.npm .cap{width:.62em;height:.92em;vertical-align:-.12em}
+.capref{position:absolute;color:var(--rubric);opacity:.85;pointer-events:none;line-height:0}
+.capref .cap{width:.42em;height:.6em}
+.paraph{position:absolute;color:var(--rubric);opacity:.85;pointer-events:none;line-height:0}
+.paraph .cap{width:.62em;height:.9em}
+/* the essay is set on separate leaves: the desk shows between them, with a foot and head margin either side */
+.gap{position:relative;height:150px;pointer-events:none;user-select:none}
+#gaps{position:absolute;inset:0;pointer-events:none}
+#gaps i{position:absolute;left:0;right:0;height:30px;background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3a3733 55%,#24221f 100%) fixed;
+  box-shadow:inset 0 9px 9px -7px rgba(0,0,0,.55),inset 0 -6px 8px -6px rgba(0,0,0,.45)}
+.gap .fol{position:absolute;left:0;right:0;top:20px;text-align:center;font:400 .78em "IM Fell English",serif;color:var(--faint);filter:url(#press)}
+.gap .rh{position:absolute;left:0;right:0;top:112px;text-align:center;font:400 .7em "IM Fell English SC","IM Fell English",serif;color:var(--faint);letter-spacing:.04em;filter:url(#press)}
+.insc{max-width:22em;margin:0 auto 34px;font:italic 1.05em/1.4 "IM Fell English",serif;color:var(--brown);transform:rotate(-1.2deg);white-space:pre-wrap;text-align:center}
+.insc[hidden]{display:none}
+.passb{margin-top:6px}.pen .passb svg{width:22px;height:16px}
+.pass{position:fixed;z-index:9;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-.6deg);width:min(340px,88vw);padding:18px 18px 12px;background:var(--paper);
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.3)}
+.pass[hidden]{display:none}
+.pass textarea{width:100%;box-sizing:border-box;min-height:70px;font:italic 17px/1.35 "IM Fell English",serif;color:var(--brown);background:transparent;border:0;border-bottom:1px solid rgba(60,55,45,.3);outline:0;resize:none}
+.pass .prow{display:flex;gap:14px;align-items:center;margin-top:10px;font:400 15px "IM Fell English",serif}
+.pass button,.pass a{all:unset;cursor:pointer;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+.pass #closep{margin-left:auto;text-decoration:none;font-size:22px;color:var(--faint);min-width:44px;justify-content:center}
+.pass button:focus-visible,.pass a:focus-visible{outline:1px dotted var(--ink)}
+.pass input{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:rgba(255,255,255,.4);border:0;padding:6px;margin-top:6px}
+.join{margin-top:26px;font:400 1em "IM Fell English",serif;color:var(--ink)}
+.join label{display:block;font-variant:small-caps;letter-spacing:.05em;margin-bottom:6px}
+.jrow{display:inline-flex;gap:10px;align-items:baseline}
+.join input{font:italic 16px "IM Fell English",serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(60,55,45,.4);outline:0;padding:6px 2px;width:14em;max-width:60vw}
+.join input:focus-visible{border-bottom-color:var(--ink)}
+.join button{all:unset;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+.join button:focus-visible,.joinlink:focus-visible{outline:1px dotted var(--ink)}
+.jmsg{display:block;min-height:1.4em;margin-top:4px;font-style:italic;color:var(--brown)}
+.joinlink{display:inline-block;margin-top:22px;color:var(--ink);font:400 1em "IM Fell English",serif;text-decoration-thickness:.5px;text-underline-offset:3px}
+.joinlink[hidden]{display:none}
+.pen .printb svg{width:20px;height:16px}
+/* printing: one clean page per leaf, the marks and notes come too */
+@page{size:A4;margin:16mm 12mm 18mm}
+@media print{
+  html,body{background:#fff!important}
+  .desk{padding:0!important}
+}
+:root[data-ed].printing{--fs:14.6px;--paper:#fff}
+html.printing body{background:#fff}
+html.printing .desk{padding:0}
+html.printing .leaf{width:186mm;max-width:none;box-sizing:border-box;margin:0;padding:0 150px 0 62px;box-shadow:none;background:#fff;background-image:none;min-height:0}
+html.printing #text p{position:relative}
+.pmk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.pmsvg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;mix-blend-mode:multiply}
+html.printing .text{margin:0;filter:none}
+html.printing .leaf h1,html.printing .leaf .run{filter:none}
+html.printing .ghost,html.printing #gaps,html.printing .pen,html.printing .pass,html.printing .hl,html.printing #selpaint,html.printing .join,html.printing .joinlink,html.printing .notein{display:none!important}
+html.printing .gap{height:0;break-before:page}
+html.printing .gap span{display:none}
+html.printing #text p{orphans:3;widows:3}
+html.printing .note{width:140px;max-width:none;filter:none}
+html.printing .slip{width:140px;box-shadow:none;background:transparent;padding:0;clip-path:none;font-size:.72em}
+html.printing .slip .more,html.printing .slip::after{display:none}
+html.printing .leaf::after{display:none}
+#text ::selection{background:transparent;color:inherit}
+#selpaint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+#selpaint i{position:absolute;border-radius:3px;background:rgba(110,95,70,.17)}
+.nt .cap{width:12px;height:17px;color:var(--rubric);opacity:.85}
+@media (max-width:640px){
+  /* on narrow screens the fist just sits in the lower corner of the page, no strip behind it */
+  .pen{position:fixed;left:6px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto;display:flex;flex-direction:column-reverse;align-items:flex-start}
+  .pen button{width:44px;height:44px}
+  .pen .inks{margin:0 0 2px}
+}
+</style>
+
+<script>%%FREEHAND%%</script>
+<script>%%LZ%%</script>
+<script>
+{
+  const getStroke = window.__mnGetStroke;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const INK = { fine: tok("--hand"), brown: tok("--brown"), quill: tok("--hand"), pencil: tok("--pencil"), highlight: tok("--wash") };
+  const ALPHA = { fine: .86, brown: .86, quill: .9, pencil: .66, highlight: .36 };
+  const HOME = "https://quiquae.github.io/slow-reading/"; // the club's page
+  const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const onSite = location.hostname === "quiquae.github.io" || local;
+  const API = local ? "" : "https://slow-reading-club.creaghfactor.workers.dev"; // the club's shelf and list (Cloudflare)
+  const SITE = onSite && !local ? HOME : (local ? location.origin + location.pathname : HOME);
+  const copyId = (new URLSearchParams(location.search).get("c") || "").match(/^[a-z0-9]{6,12}$/) ? new URLSearchParams(location.search).get("c") : "";
+  const SEED = %%SEED%%;
+  let base = SEED, ins = "", hands = 1, copyKey = "";
+  try { // a copy passed by link carries its marks in the address
+    const h = location.hash;
+    if (h.startsWith("#c=")) { const d = JSON.parse(LZString.decompressFromEncodedURIComponent(h.slice(3)) || "null");
+      if (d && Array.isArray(d.m)) { base = d.m; ins = String(d.i || "").slice(0, 300); hands = +d.h || 2; copyKey = ":" + h.length + h.slice(-16); } }
+  } catch (_) {}
+  if (copyId) { base = []; copyKey = ":" + copyId; } // a saved copy: its marks arrive from the club's shelf below
+  const KEY = "src-woolf-1926-v1" + copyKey;
+  const leaf = document.getElementById("leaf"), text = document.getElementById("text"), svg = document.getElementById("ink");
+  const paras = [...text.querySelectorAll("p")];
+  { const g = document.createElement("div"); g.className = "ghost"; g.setAttribute("aria-hidden", "true"); g.inert = true;
+    const t = text.cloneNode(true); t.removeAttribute("id"); t.querySelectorAll("[data-i]").forEach((p) => p.removeAttribute("data-i"));
+    g.appendChild(t); leaf.insertBefore(g, leaf.firstChild); }
+  let marks = [], drawing = false, pen = "fine", cur = null;
+  try { marks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { marks = []; }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (_) {} };
+
+  svg.innerHTML = `<defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+  </defs><g id="marks"></g><path id="live"/>`;
+  const layer = svg.querySelector("#marks"), live = svg.querySelector("#live");
+
+  const toPath = (poly) => {
+    if (!poly.length) return "";
+    let d = `M${poly[0][0].toFixed(1)} ${poly[0][1].toFixed(1)} Q`;
+    for (let i = 0; i < poly.length; i++) {
+      const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length];
+      d += ` ${x0.toFixed(1)} ${y0.toFixed(1)} ${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2).toFixed(1)}`;
+    }
+    return d + " Z";
+  };
+  const smooth = (pts, k = 2) => pts.map((p, i) => {
+    let sx = 0, sy = 0, c = 0;
+    for (let j = Math.max(0, i - k); j <= Math.min(pts.length - 1, i + k); j++) { sx += pts[j][0]; sy += pts[j][1]; c++; }
+    return [sx / c, sy / c, p[2]];
+  });
+  function quill(pts) {
+    const ps = smooth(pts), a = -40 * Math.PI / 180, w = 3.6, nx = Math.cos(a) * w, ny = Math.sin(a) * w;
+    let d = "";
+    for (let i = 0; i < ps.length - 1; i++) {
+      const [x0, y0] = ps[i], [x1, y1] = ps[i + 1];
+      d += `M${x0 - nx} ${y0 - ny}L${x0 + nx} ${y0 + ny}L${x1 + nx} ${y1 + ny}L${x1 - nx} ${y1 - ny}Z`;
+    }
+    return d + toPath(getStroke(ps, { size: 1.1, thinning: 0, smoothing: .5, streamline: .4 }));
+  }
+  function strokeD(p, pts, pressure) {
+    if (p === "quill") return quill(pts);
+    if (p === "highlight") { // a chisel-tipped marker held flat: square ends, even width
+      const ps = smooth(pts, 3), h = 5.6;
+      let d = "";
+      for (let i = 0; i < ps.length - 1; i++) {
+        const [x0, y0] = ps[i], [x1, y1] = ps[i + 1];
+        d += `M${x0} ${y0 - h}L${x1} ${y1 - h}L${x1} ${y1 + h}L${x0} ${y0 + h}Z`;
+      }
+      return d;
+    }
+    const sim = !pressure;
+    return toPath(getStroke(pts, p === "pencil"
+      ? { size: 2.2, thinning: .25, smoothing: .5, streamline: .45, simulatePressure: sim, start: { taper: 4 }, end: { taper: 4 } }
+      : { size: 2.9, thinning: .55, smoothing: .62, streamline: pressure ? .45 : .62, simulatePressure: sim, start: { taper: 7, cap: true }, end: { taper: 12, cap: true } }));
+  }
+
+  // A mark belongs to a character in a paragraph, so it follows its words through any edition.
+  function caretAt(x, y) {
+    if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); return c && { node: c.offsetNode, off: c.offset }; }
+    if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); return r && { node: r.startContainer, off: r.startOffset }; }
+    return null;
+  }
+  function charIndex(p, node, off) {
+    let n = 0; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { if (w.currentNode === node) return n + off; n += w.currentNode.data.length; }
+    return null;
+  }
+  function rectAt(p, idx) {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n = 0;
+    while (w.nextNode()) {
+      const t = w.currentNode, len = t.data.length;
+      if (idx <= n + len) {
+        const r = document.createRange(), o = Math.max(0, Math.min(len - 1, idx - n));
+        r.setStart(t, o); r.setEnd(t, Math.min(len, o + 1));
+        return r.getClientRects()[0] || r.getBoundingClientRect();
+      }
+      n += len;
+    }
+    return p.getBoundingClientRect();
+  }
+  function anchorFor(cx, cy) {
+    let best = paras[0], bd = Infinity;
+    for (const p of paras) { const r = p.getBoundingClientRect(); const d = cy < r.top ? r.top - cy : cy > r.bottom ? cy - r.bottom : 0; if (d < bd) { bd = d; best = p; } }
+    const r = best.getBoundingClientRect();
+    const c = caretAt(Math.min(Math.max(cx, r.left + 2), r.right - 2), Math.min(Math.max(cy, r.top + 2), r.bottom - 2));
+    let idx = c && best.contains(c.node) ? charIndex(best, c.node, c.off) : 0;
+    return { p: +best.dataset.i, c: idx == null ? 0 : idx };
+  }
+  const origin = () => { const r = leaf.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+
+  const CAP = '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  const colX = (m, sc, fallback) => { if (!m.edge) return fallback; const t = text.getBoundingClientRect(), o = origin(); return (m.edge === "r" ? t.right : t.left) - o.x + m.ex * sc; };
+  const curFs = () => parseFloat(getComputedStyle(text).fontSize) || 20;
+  let printing = false;
+  const edgeOf = (xLeaf) => { const t = text.getBoundingClientRect(), o = origin(), l = t.left - o.x, r = t.right - o.x; return xLeaf > r ? { edge: "r", ex: Math.round(xLeaf - r) } : xLeaf < l ? { edge: "l", ex: Math.round(xLeaf - l) } : {}; };
+  const openSlips = {};
+  const keepOnLeaf = (el) => { el.style.marginLeft = "0px"; const over = el.offsetLeft + el.offsetWidth - (leaf.clientWidth - 10); if (el.classList.contains("open") && over > 0) el.style.marginLeft = -over + "px"; };
+  // links in notes: https only, shown by their site's name
+  const linkify = (t) => t.split(/(https:\/\/[^\s<>"]+)/g).filter(Boolean).map((part) => {
+    if (!/^https:\/\//.test(part)) return document.createTextNode(part);
+    let u; try { u = new URL(part.replace(/[.,;:!?)]+$/, "")); } catch (_) { return document.createTextNode(part); }
+    const a = document.createElement("a"); a.href = u.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = u.hostname.replace(/^www\./, "") + " ↗"; return a; });
+  const capAt = (cls, x, y) => { const n = document.createElement("span"); n.className = cls; n.innerHTML = CAP; n.style.left = x + "px"; n.style.top = y + "px"; notesEl.appendChild(n); return n; };
+  const wordStart = (ref) => { const t = paras[ref.p].textContent; let c = Math.min(ref.c, t.length - 1); while (c > 0 && !/\s/.test(t[c - 1])) c--; return c; };
+  const refAt = (ref) => { const o = origin(), rr = rectAt(paras[ref.p], wordStart(ref)); return capAt("capref", rr.left - o.x - 5, rr.top - o.y - 3); };
+  const dotsD = (dots) => dots.map(([x, y, r]) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`).join("");
+
+  // A quiet scratch of nib on paper, louder the faster you write.
+  let ac = null, scratch = null;
+  function startScratch() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const len = ac.sampleRate, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.random());
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = pen === "pencil" ? 1700 : 3200; bp.Q.value = .8;
+      const g = ac.createGain(); g.gain.value = 0;
+      src.connect(bp).connect(g).connect(ac.destination); src.start();
+      scratch = { src, g };
+    } catch (_) { scratch = null; }
+  }
+  function scratchSpeed(v) { if (scratch && ac) scratch.g.gain.setTargetAtTime(Math.min(.035, v * .012), ac.currentTime, .03); }
+  function stopScratch() { if (scratch) { try { scratch.g.gain.setTargetAtTime(0, ac.currentTime, .04); const s0 = scratch.src; setTimeout(() => s0.stop(), 200); } catch (_) {} scratch = null; } }
+
+  const notesEl = document.getElementById("notes");
+  const gapsEl = document.getElementById("gaps");
+  function placeBands() { // the desk between leaves is drawn outside the printed text so it stays clean
+    const lt = leaf.getBoundingClientRect().top;
+    gapsEl.replaceChildren(...[...text.querySelectorAll(".gap")].map((g) => { const i = document.createElement("i"); i.style.top = (g.getBoundingClientRect().top - lt + 62) + "px"; return i; }));
+  }
+  // On paper, each mark rides inside its own paragraph, so page breaks carry it along.
+  function pinToParas() {
+    const o = origin(), groups = new Map();
+    const get = (i) => { if (!groups.has(i)) { const r = paras[i].getBoundingClientRect(), box = document.createElement("span"); box.className = "pmk"; box.setAttribute("aria-hidden", "true");
+      const sv = document.createElementNS(SVGNS, "svg"), g = document.createElementNS(SVGNS, "g"); sv.setAttribute("class", "pmsvg"); g.setAttribute("transform", `translate(${-(r.left - o.x)} ${-(r.top - o.y)})`);
+      sv.appendChild(g); box.appendChild(sv); groups.set(i, { box, g, dx: r.left - o.x, dy: r.top - o.y }); } return groups.get(i); };
+    for (const el of [...layer.children]) if (el.dataset.p != null) get(el.dataset.p).g.appendChild(el);
+    for (const el of [...notesEl.children]) if (el.dataset.p != null) { const G = get(el.dataset.p); el.style.left = (parseFloat(el.style.left) - G.dx) + "px"; el.style.top = (parseFloat(el.style.top) - G.dy) + "px"; G.box.appendChild(el); }
+    for (const [i, G] of groups) paras[i].appendChild(G.box);
+  }
+  function render() {
+    document.querySelectorAll(".pmk").forEach((e) => e.remove());
+    placeBands();
+    layer.replaceChildren(); notesEl.replaceChildren();
+    const o = origin();
+    const all = base.concat(marks), fsNow = curFs();
+    for (let k = 0; k < all.length; k++) {
+      const m = all[k], old = k < base.length; // earlier readers' ink has faded a little
+      const p = paras[m.p]; if (!p) continue;
+      const r = rectAt(p, m.c), ax = r.left - o.x, ay = r.top - o.y;
+      const sc = fsNow / (m.fs || 20), P = sc === 1 ? m.pts : m.pts.map(([x, y, pr]) => [x * sc, y * sc, pr]); // marks keep to the words at any type size
+      if (m.pen === "paraph") {
+        const pc = capAt("paraph", colX(m, sc, P[0][0] + ax), P[0][1] + ay + 2); if (old) pc.style.opacity = .65; pc.dataset.p = m.p; continue;
+      }
+      if (m.pen === "note") {
+        const n = document.createElement("div"); n.className = "note"; const pm = document.createElement("span"); pm.className = "npm"; pm.innerHTML = CAP; n.append(pm, ...linkify(m.text));
+        if (m.ref && paras[m.ref.p]) refAt(m.ref).dataset.p = m.ref.p; // the matching mark in the text
+        if (m.text.length > 160) { // a slip: the first words show; open it to read the rest
+          const sl = document.createElement("button"); sl.className = "slip"; sl.type = "button"; sl.setAttribute("aria-expanded", "false");
+          const pm2 = document.createElement("span"); pm2.className = "npm"; pm2.innerHTML = CAP;
+          const body = document.createElement("span"), more = document.createElement("span"); more.className = "more";
+          const short = m.text.slice(0, 120).replace(/\s+\S*$/, "") + " …";
+          const show = (open) => { sl.classList.toggle("open", open); sl.setAttribute("aria-expanded", open); body.replaceChildren(...linkify(open ? m.text : short)); more.textContent = open ? "fold" : "unfold"; };
+          sl.append(pm2, body, more); show(printing || !!openSlips[m.t]);
+          sl.onclick = (e) => { if (e.target.closest("a")) return; const o = !sl.classList.contains("open"); openSlips[m.t] = o; show(o); keepOnLeaf(sl); };
+          sl.style.left = colX(m, sc, P[0][0] + ax) + "px"; sl.style.top = (P[0][1] + ay) + "px"; sl.style.transform = `rotate(${m.rot || 0}deg)`;
+          sl.dataset.p = m.p; notesEl.appendChild(sl); continue;
+        }
+        n.style.left = colX(m, sc, P[0][0] + ax) + "px"; n.style.top = (P[0][1] + ay) + "px"; n.style.transform = `rotate(${m.rot || 0}deg)`; if (old) n.style.opacity = .72;
+        n.dataset.p = m.p; notesEl.appendChild(n); continue;
+      }
+      const path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("d", strokeD(m.pen, P.map(([x, y, pr]) => [x + ax, y + ay, pr]), m.pr) + (m.dots ? dotsD(m.dots.map(([x, y, r]) => [x * sc + ax, y * sc + ay, r])) : ""));
+      path.setAttribute("fill", INK[m.pen]);
+      if (m.pen === "pencil") path.setAttribute("filter", "url(#grain)");
+      else if (m.pen !== "highlight") path.setAttribute("filter", "url(#rough)");
+      if (m.pen === "highlight") { path.setAttribute("stroke", INK.highlight); path.setAttribute("stroke-width", "3"); path.setAttribute("stroke-linejoin", "round"); }
+      path.style.opacity = ALPHA[m.pen] * (old ? .8 : 1);
+      if (m.wet) { path.style.opacity = Math.min(1, ALPHA[m.pen] + .08); path.style.transition = "opacity 1.8s ease"; requestAnimationFrame(() => setTimeout(() => path.style.opacity = ALPHA[m.pen], 60)); delete m.wet; }
+      path.dataset.p = m.p; layer.appendChild(path);
+    }
+    if (printing) pinToParas();
+  }
+
+  const inMargin = (e) => { const r = text.getBoundingClientRect(); return e.clientX < r.left - 6 || e.clientX > r.right + 6; };
+  leaf.addEventListener("pointerdown", (e) => {
+    if (e.button > 0 || e.target.closest(".pen,#hl,#nt,.slip,.note a,.pass")) return;
+    if (!drawing && !(e.pointerType !== "touch" && inMargin(e))) return; // margins take ink straight away
+    if (e.target.closest(".notein")) return;
+    e.preventDefault();
+    const o = origin();
+    if (pen === "note") { openNote(e.clientX - o.x, e.clientY - o.y); return; }
+    leaf.setPointerCapture(e.pointerId);
+    begin(e);
+  });
+  function begin(e) {
+    const o = origin();
+    cur = { pts: [[e.clientX - o.x, e.clientY - o.y, e.pressure || .5]], pr: e.pointerType === "pen", ts: [performance.now()] };
+    if (pen !== "highlight") startScratch();
+    live.setAttribute("fill", INK[pen]); live.style.opacity = ALPHA[pen];
+    if (pen === "highlight") { live.setAttribute("stroke", INK.highlight); live.setAttribute("stroke-width", "3"); live.setAttribute("stroke-linejoin", "round"); } else live.removeAttribute("stroke");
+    if (pen === "pencil") live.setAttribute("filter", "url(#grain)"); else if (pen === "highlight") live.removeAttribute("filter"); else live.setAttribute("filter", "url(#rough)");
+  }
+  leaf.addEventListener("pointermove", (e) => {
+    if (!cur) return;
+    const o = origin(), evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const v of evs) { cur.pts.push([v.clientX - o.x, v.clientY - o.y, v.pressure || .5]); cur.ts.push(performance.now()); }
+    const n = cur.pts.length;
+    if (n > 3) { const a = cur.pts[n - 4], b = cur.pts[n - 1]; scratchSpeed(Math.hypot(b[0] - a[0], b[1] - a[1]) / Math.max(1, cur.ts[n - 1] - cur.ts[n - 4])); }
+    live.setAttribute("d", strokeD(pen, cur.pts, cur.pr));
+  });
+  const finish = () => {
+    if (!cur) return;
+    const { pts, pr, ts } = cur; cur = null; live.setAttribute("d", ""); stopScratch();
+    if (pts.length < 2) return;
+    const o = origin(), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2 + o.x, cy = (Math.min(...ys) + Math.max(...ys)) / 2 + o.y;
+    const a = anchorFor(cx, cy), r = rectAt(paras[a.p], a.c), ax = r.left - o.x, ay = r.top - o.y;
+    const rel = ([x, y]) => [Math.round((x - ax) * 10) / 10, Math.round((y - ay) * 10) / 10];
+    const dots = [];
+    if (pen === "fine" || pen === "brown" || pen === "quill") {
+      const [x0, y0] = pts[0]; const [sx, sy] = rel([x0, y0]); dots.push([sx, sy, 1.5 + Math.random() * .7]); // ink pools where the nib lands
+      const n = pts.length, k = Math.max(0, n - 4), dx = pts[n - 1][0] - pts[k][0], dy = pts[n - 1][1] - pts[k][1];
+      const v = Math.hypot(dx, dy) / Math.max(1, ts[n - 1] - ts[k]);
+      if (v > 1.1) { // a quick flick throws a few droplets onward
+        const ux = dx / (Math.hypot(dx, dy) || 1), uy = dy / (Math.hypot(dx, dy) || 1);
+        for (let i = 0, c = 2 + Math.floor(Math.random() * 3); i < c; i++) {
+          const dist = 6 + Math.random() * 22, side = (Math.random() - .5) * 10;
+          const [px, py] = rel([pts[n - 1][0] + ux * dist - uy * side, pts[n - 1][1] + uy * dist + ux * side]);
+          dots.push([px, py, .5 + Math.random() * 1.3]);
+        }
+      }
+    }
+    marks.push({ fs: curFs(), ...a, pen, pr, t: Date.now(), wet: true, dots: dots.length ? dots : undefined, pts: pts.map(([x, y, p]) => [Math.round(x - ax), Math.round(y - ay), Math.round(p * 100) / 100]) });
+    render(); persist();
+  };
+  leaf.addEventListener("pointerup", finish); leaf.addEventListener("pointercancel", finish);
+
+  const penBtn = document.getElementById("pen"), inks = document.getElementById("inks");
+  function setDrawing(on) {
+    drawing = on; leaf.classList.toggle("drawing", on); penBtn.setAttribute("aria-pressed", on); inks.hidden = !on;
+  }
+  penBtn.onclick = () => setDrawing(!drawing);
+  inks.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pen]"); if (!b) return;
+    pen = b.dataset.pen;
+    inks.querySelectorAll("[data-pen]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  const undo = () => { marks.pop(); render(); persist(); };
+
+  // Notes: tap ¶, tap where it belongs, write, and it is set in small italic like a printed side-note.
+  // Notes: write in the margin; if wanted, click a spot in the text while writing to put the matching capitulum there.
+  function openNote(x, y, ref = null) {
+    document.querySelectorAll(".notein").forEach((n) => n.remove());
+    const ta = document.createElement("textarea"); ta.className = "notein"; ta.rows = 2; ta.setAttribute("aria-label", "Your note");
+    ta.style.left = Math.min(x, leaf.clientWidth - 170) + "px"; ta.style.top = (y - 10) + "px";
+    leaf.appendChild(ta); setTimeout(() => ta.focus(), 0);
+    let placing = false, tmp = null;
+    const showRef = () => { tmp && tmp.remove(); if (ref) tmp = refAt(ref); };
+    showRef();
+    const onDown = (e) => {
+      if (e.target === ta) return;
+      const tr = text.getBoundingClientRect();
+      if (e.clientX < tr.left || e.clientX > tr.right || e.clientY < tr.top || e.clientY > tr.bottom) return;
+      e.preventDefault(); e.stopPropagation(); placing = true;
+      ref = anchorFor(e.clientX, e.clientY); showRef(); ta.focus();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("mousedown", (e) => { if (placing) e.preventDefault(); }, { capture: true, once: true });
+    const done = () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      const t = ta.value.trim(); ta.remove(); tmp && tmp.remove();
+      if (!t) return;
+      const o = origin(), a = anchorFor(x + o.x, y + o.y), r = rectAt(paras[a.p], a.c);
+      marks.push({ fs: curFs(), ...a, ...edgeOf(x), pen: "note", text: t.slice(0, 2400), ref: ref || undefined, rot: Math.round((Math.random() - .5) * 20) / 10, t: Date.now(), pts: [[Math.round(x - (r.left - o.x)), Math.round(y - (r.top - o.y))]] });
+      render(); persist();
+    };
+    let closing = false;
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); closing = true; ta.blur(); } if (e.key === "Escape") { ta.value = ""; closing = true; ta.blur(); } e.stopPropagation(); });
+    ta.addEventListener("blur", () => setTimeout(() => {
+      if (placing && !closing) { placing = false; ta.focus(); return; }
+      if (ta.isConnected) done();
+    }, 0));
+  }
+
+  // Highlight by selecting words: a small wash appears beside the selection.
+  const hl = document.getElementById("hl");
+  let selRects = null;
+  const selpaint = document.getElementById("selpaint");
+  function lineRects(r) { // one rect per line, so fragments never double up
+    const out = [];
+    for (const x of [...r.getClientRects()].filter((x) => x.width > 2).sort((p, q) => p.top - q.top || p.left - q.left)) {
+      const l = out.find((y) => Math.abs(y.top - x.top) < 3);
+      if (l) { l.left = Math.min(l.left, x.left); l.right = Math.max(l.right, x.right); l.bottom = Math.max(l.bottom, x.bottom); }
+      else out.push({ left: x.left, right: x.right, top: x.top, bottom: x.bottom });
+    }
+    return out.map((x) => ({ ...x, width: x.right - x.left, height: x.bottom - x.top }));
+  }
+  function paintSel(rects) {
+    selpaint.replaceChildren(); if (!rects) return;
+    const o = origin();
+    for (const r of rects) { const i = document.createElement("i"); Object.assign(i.style, { left: (r.left - o.x - 1) + "px", top: (r.top - o.y + 1) + "px", width: (r.width + 2) + "px", height: (r.height - 2) + "px" }); selpaint.appendChild(i); }
+  }
+  function checkSel() {
+    const sel = getSelection();
+    nt.hidden = true;
+    if (drawing || !sel || sel.isCollapsed || !sel.rangeCount) { hl.hidden = true; selRects = null; paintSel(null); return; }
+    let r = sel.getRangeAt(0);
+    if (!text.contains(r.commonAncestorContainer)) {
+      // keep only the part of the selection that lies in the essay itself
+      const t = document.createRange(); t.selectNodeContents(text);
+      if (r.compareBoundaryPoints(Range.END_TO_START, t) >= 0 || r.compareBoundaryPoints(Range.START_TO_END, t) <= 0) { hl.hidden = true; paintSel(null); return; }
+      const c = r.cloneRange();
+      if (c.compareBoundaryPoints(Range.START_TO_START, t) < 0) c.setStart(t.startContainer, t.startOffset);
+      if (c.compareBoundaryPoints(Range.END_TO_END, t) > 0) c.setEnd(t.endContainer, t.endOffset);
+      r = c;
+    }
+    selRects = lineRects(r); paintSel(selRects);
+    if (!selRects.length) { hl.hidden = true; paintSel(null); return; }
+    const last = selRects[selRects.length - 1], o = origin();
+    const tr = text.getBoundingClientRect(), my = last.top + last.height / 2 - o.y - 22; // the choices wait in the outer margin, level with the last line
+    hl.style.left = (tr.right - o.x + 10) + "px"; hl.style.top = my + "px";
+    hl.hidden = false;
+    nt.style.left = (tr.right - o.x + 52) + "px"; nt.style.top = hl.style.top; nt.hidden = false;
+  }
+  let pressing = false; // show the wash only once the selection is finished, never under a moving finger
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#hl,#nt,.notein")) { pressing = true; hl.hidden = true; nt.hidden = true; } });
+  document.addEventListener("pointerup", () => { pressing = false; setTimeout(checkSel, 0); });
+  document.addEventListener("selectionchange", () => setTimeout(() => { checkSel(); if (pressing) hl.hidden = nt.hidden = true; }, 0));
+  const nt = document.getElementById("nt");
+  hl.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the selection
+  nt.addEventListener("pointerdown", (e) => e.preventDefault());
+  nt.onclick = () => { // a note for the selected words goes in the outer margin beside them
+    if (!selRects) return;
+    const o = origin(), first = selRects[0], tr = text.getBoundingClientRect();
+    getSelection().removeAllRanges(); hl.hidden = nt.hidden = true; selRects = null;
+    openNote(tr.right - o.x + 18, first.top - o.y, anchorFor(first.left + 2, first.top + first.height / 2));
+  };
+  hl.onclick = () => {
+    if (!selRects) return;
+    const o = origin();
+    for (const rc of selRects) {
+      const y = rc.top + rc.height * .55;
+      const a = anchorFor(rc.left + rc.width / 2, y), ar = rectAt(paras[a.p], a.c), ax = ar.left - o.x, ay = ar.top - o.y;
+      const pts = [];
+      for (let x = rc.left; x <= rc.right; x += 6) pts.push([Math.round(x - o.x - ax), Math.round(y - o.y - ay + (Math.random() - .5)), .5]);
+      pts.push([Math.round(rc.right - o.x - ax), Math.round(y - o.y - ay), .5]);
+      marks.push({ fs: curFs(), ...a, pen: "highlight", pr: false, t: Date.now(), wet: true, pts });
+    }
+    { // a small paraph in the inner margin marks where the passage begins
+      const f = selRects[0], tr = text.getBoundingClientRect(), y = f.top + 1;
+      const a = anchorFor(f.left + 2, f.top + f.height / 2), ar = rectAt(paras[a.p], a.c);
+      marks.push({ fs: curFs(), ...a, edge: "l", ex: -24, pen: "paraph", t: Date.now(), pts: [[Math.round(tr.left - 24 - ar.left), Math.round(y - ar.top)]] });
+    }
+    getSelection().removeAllRanges(); hl.hidden = true; nt.hidden = true; selRects = null; paintSel(null);
+    render(); persist();
+  };
+  document.getElementById("undo").onclick = undo;
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+    if (e.key === "Escape") setDrawing(false);
+    if (e.code === "Space" && !e.repeat && !e.target.closest("textarea,input,button") && pen !== "note") {
+      e.preventDefault(); glideWas = drawing; if (!drawing) setDrawing(true); glide = true;
+    } else if (e.code === "Space" && glide) e.preventDefault();
+  });
+  // Trackpads: hold the space bar and glide a finger to write; let go of space to lift the nib. No clicking.
+  let glide = false, glideWas = false;
+  addEventListener("keyup", (e) => { if (e.code === "Space" && glide) { glide = false; finish(); if (!glideWas) setDrawing(false); } });
+  addEventListener("pointermove", (e) => {
+    if (!glide || cur || e.pointerType === "touch") return;
+    const r = leaf.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    begin(e);
+  });
+
+  // One edition per piece; this one is set in the Fell types.
+  document.getElementById("orn").textContent = "⁂";
+
+  // Passing a copy: everyone's marks so far travel in the link, with an inscription. No names.
+  const insEl = document.getElementById("insc");
+  if (ins) { insEl.textContent = ins; insEl.hidden = false; }
+  const passEl = document.getElementById("pass"), insIn = document.getElementById("ins"), out = document.getElementById("linkout"), maill = document.getElementById("maill");
+  const strip = (m) => { const c = { ...m }; delete c.wet; delete c.old; return c; };
+  const payload = () => ({ m: base.concat(marks).map(strip), i: insIn.value.trim().slice(0, 300), h: hands + 1, parent: copyId || null });
+  const hashLink = (p) => SITE + "#c=" + LZString.compressToEncodedURIComponent(JSON.stringify(p));
+  async function makeLink() { // on the club's site a copy is kept on its shelf and gets a short link; elsewhere the marks travel in the link
+    const p = payload();
+    if (onSite) { try { const r = await fetch(API + "/api/copies", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+      if (r.ok) { const j = await r.json(); if (j.id) return SITE + "?c=" + j.id; } } catch (_) {} }
+    return hashLink(p);
+  }
+  document.getElementById("passb").onclick = () => { passEl.hidden = !passEl.hidden; out.hidden = true; if (!passEl.hidden) insIn.focus(); };
+  insIn.addEventListener("keydown", (e) => e.stopPropagation());
+  document.getElementById("closep").onclick = () => { passEl.hidden = true; };
+  document.getElementById("copyl").onclick = async (e) => {
+    const b = e.currentTarget; b.textContent = "Making…"; const url = await makeLink();
+    try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy link", 1800); }
+    catch (_) { b.textContent = "Copy link"; out.value = url; out.hidden = false; out.select(); }
+  };
+  maill.onclick = async () => {
+    const url = await makeLink(), t = insIn.value.trim();
+    const href = "mailto:?subject=" + encodeURIComponent("A copy for you") + "&body=" + encodeURIComponent((t ? t + "\n\n" : "") + url);
+    out.value = url; out.hidden = false; location.href = href;
+  };
+  if (copyId) fetch(API + "/api/copies/" + copyId).then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d || !Array.isArray(d.m)) return;
+    base = d.m; hands = +d.h || 2; ins = String(d.i || "").slice(0, 300);
+    if (ins) { insEl.textContent = ins; insEl.hidden = false; }
+    render();
+  }).catch(() => {});
+  // Joining the club: the address goes to the club's own list.
+  const join = document.getElementById("join"), jmsg = document.getElementById("jmsg"), jl = document.getElementById("joinlink");
+  if (!onSite) { join.hidden = true; jl.hidden = false; jl.href = HOME + "#join"; }
+  join.addEventListener("submit", async (e) => {
+    e.preventDefault(); const em = document.getElementById("em");
+    if (!em.value || !em.checkValidity()) { jmsg.textContent = "That address doesn’t look right."; em.focus(); return; }
+    jmsg.textContent = "Sending…";
+    try {
+      const r = await fetch(API + "/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em.value, from: copyId || "home" }) });
+      if (!r.ok) throw 0; jmsg.textContent = "You’re on the list. We’ll write when the first club table is laid."; em.value = "";
+    } catch (_) { jmsg.textContent = "That didn’t go through. Try again in a moment."; }
+  });
+  document.getElementById("em").addEventListener("keydown", (e) => e.stopPropagation());
+  if (location.hash === "#join") setTimeout(() => join.scrollIntoView({ block: "center" }), 400);
+
+  // Printing: lay the page out for paper, put every mark back on its words, then return to the desk.
+  const toPaper = (on) => { printing = on; document.documentElement.classList.toggle("printing", on); render(); };
+  addEventListener("beforeprint", () => toPaper(true));
+  addEventListener("afterprint", () => toPaper(false));
+  document.getElementById("printb").onclick = () => { try { window.print(); } catch (_) {} };
+
+  // Leaves: break between paragraphs once a leaf is about a screen tall.
+  let pagedW = 0;
+  const ghostEl = leaf.querySelector(".ghost"), ghostParas = [...ghostEl.querySelectorAll("p")];
+  function paginate(force) {
+    const w = text.clientWidth; if (!force && w === pagedW) return; pagedW = w;
+    // work out the breaks first (paragraph heights don't depend on the gaps) and touch the page only if they changed
+    const H = Math.max(620, innerHeight * .92); let h = text.offsetTop - (text.querySelector(".gap") ? 0 : 0); const breaks = [];
+    h = paras[0].getBoundingClientRect().top - leaf.getBoundingClientRect().top;
+    for (const p of paras) { const ph = p.offsetHeight; if (p !== paras[0] && h + ph > H) { breaks.push(+p.dataset.i); h = 0; } h += ph; }
+    const now = [...text.querySelectorAll(".gap")].map((g) => +g.nextElementSibling.dataset.i);
+    if (breaks.join() === now.join()) { render(); return; }
+    // keep the reader's place: remember where the first visible paragraph sits
+    const vis = paras.find((p) => p.getBoundingClientRect().bottom > 0), before = vis ? vis.getBoundingClientRect().top : 0;
+    text.querySelectorAll(".gap").forEach((g) => g.remove()); ghostEl.querySelectorAll(".gap").forEach((g) => g.remove());
+    breaks.forEach((i, k) => {
+      const g = document.createElement("div"); g.className = "gap"; g.setAttribute("aria-hidden", "true");
+      g.innerHTML = `<span class="fol">${k + 1}</span><span class="rh">Virginia Woolf</span>`;
+      text.insertBefore(g, paras[i]);
+      const gg = document.createElement("div"); gg.className = "gap"; ghostParas[i].before(gg); // the show-through keeps to the leaves too
+    });
+    ghostEl.style.top = (paras[0].getBoundingClientRect().top - leaf.getBoundingClientRect().top + 15) + "px";
+    if (vis) scrollBy(0, vis.getBoundingClientRect().top - before);
+    render();
+  }
+  paginate(true);
+  let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => paginate(), 150); });
+  if (document.fonts) { document.fonts.ready.then(() => paginate(true)); document.fonts.addEventListener("loadingdone", () => paginate(true)); }
+  new ResizeObserver(() => render()).observe(leaf);
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+from playwright.sync_api import sync_playwright
+B='http://127.0.0.1:8790'
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx=b.new_context(viewport={'width':1280,'height':900}); ctx.grant_permissions(['clipboard-read','clipboard-write'],origin=B)
+    pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B+'/'); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
+    seedp=pg.evaluate('document.querySelectorAll("#marks path").length')
+    pg.evaluate("(()=>{const p=document.querySelectorAll('#text p')[3]; scrollTo(0, p.getBoundingClientRect().top+scrollY-150)})()"); pg.wait_for_timeout(100)
+    bx=pg.locator('#text p').nth(3).bounding_box(); pg.click('#pen'); pg.mouse.move(bx['x']+20,bx['y']+30); pg.mouse.down()
+    for i in range(20): pg.mouse.move(bx['x']+20+i*8,bx['y']+30+(i%3))
+    pg.mouse.up(); pg.click('#pen')
+    pg.click('#passb'); pg.keyboard.type('For M., slowly'); pg.click('#copyl'); pg.wait_for_timeout(500)
+    url=pg.evaluate('navigator.clipboard.readText()'); print('link',url)
+    fc=b.new_context(viewport={'width':1280,'height':900}); fc.grant_permissions(['clipboard-read','clipboard-write'],origin=B); f=fc.new_page(); fe=[]; f.on('pageerror',lambda e:fe.append(str(e)))
+    f.goto(url); f.wait_for_timeout(700)
+    print('seed paths',seedp,'friend sees',f.evaluate('document.querySelectorAll("#marks path").length'),'inscription',repr(f.evaluate('document.getElementById("insc").textContent')))
+    # friend adds a mark, passes on
+    f.evaluate("(()=>{const p=document.querySelectorAll('#text p')[4]; scrollTo(0, p.getBoundingClientRect().top+scrollY-150)})()"); f.wait_for_timeout(100)
+    bx=f.locator('#text p').nth(4).bounding_box(); f.click('#pen'); f.mouse.move(bx['x']+20,bx['y']+30); f.mouse.down()
+    for i in range(15): f.mouse.move(bx['x']+20+i*8,bx['y']+34)
+    f.mouse.up(); f.click('#pen'); f.click('#passb'); f.click('#copyl'); f.wait_for_timeout(500)
+    out=f.evaluate('navigator.clipboard.readText()')
+    print('friend passes on', out)
+    g=b.new_context(viewport={'width':1280,'height':900}).new_page(); g.goto(out); g.wait_for_timeout(700)
+    print('third reader sees',g.evaluate('document.querySelectorAll("#marks path").length'))
+    g.fill('#em','Reader@Example.com'); g.click('.join button'); g.wait_for_timeout(300); g.fill('#em','bad'); 
+    print('join msg',g.evaluate('document.getElementById("jmsg").textContent'))
+    import urllib.request, json; print('signups', json.loads(urllib.request.urlopen(B+'/api/signups').read()))
+    print('errors',errs,fe)
+    b.close()

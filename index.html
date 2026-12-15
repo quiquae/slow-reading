@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" data-ed="fell">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Should One Read a Book?</title>
+<meta name="claude:search" content="A marked-up old book page on a lamp-lit desk: Virginia Woolf's 1926 essay How Should One Read a Book?, set on separate leaves in seventeenth-century Fell type with an earlier reader's marks. Readers draw in the margins in ink or pencil, highlight, add notes with rubricated capitulum marks, pass the copy to a friend by link, and join the Slow Reading Club by email. Like a second-hand book full of marginalia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2824;--brown:#5e4a39;--faint:#6a655c;--hand:#433d36;--rubric:#8a4b3e;--pencil:#57544f;--wash:#d4c088;
+  --paper:#efebe2;--bf:"Old Standard TT";--fs:19px;--lh:1.58;--measure:31em}
+:root[data-ed=fell]{--paper:#ebe5d6;--ink:#2d2924;--bf:"IM Fell DW Pica";--fs:20px;--lh:1.56;--measure:30em}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3a3733 55%,#24221f 100%) fixed;color:var(--ink);
+  font:var(--fs)/var(--lh) var(--bf),"Iowan Old Style",Georgia,serif;font-feature-settings:"liga","kern"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.desk{padding:48px 14px 110px}
+.leaf{position:relative;max-width:1260px;margin:0 auto;background:var(--paper);
+  --padx:clamp(70px,22vw,290px);padding:56px var(--padx) 80px; /* wide margins: room to write */
+  box-shadow:inset 26px 0 30px -26px rgba(60,55,45,.28),inset -2px 0 0 rgba(255,250,235,.5),0 30px 70px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35);
+  background-image:
+    radial-gradient(ellipse at 6% 4%,rgba(130,115,90,.10),transparent 22%),
+    radial-gradient(ellipse at 96% 98%,rgba(130,115,90,.12),transparent 26%),
+    radial-gradient(circle at 88% 21%,rgba(120,100,75,.07) 0 3px,transparent 4px),
+    radial-gradient(circle at 7% 58%,rgba(120,100,75,.06) 0 2px,transparent 3px),
+    radial-gradient(circle at 93% 74%,rgba(120,100,75,.05) 0 4px,transparent 6px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  0 0 0 .1 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.run{display:flex;justify-content:center;align-items:baseline;font-size:.78em;color:var(--faint);margin-bottom:44px;gap:10px}
+.run .who{font-variant:small-caps;letter-spacing:.04em}
+:root[data-ed=fell] .run .who{font-family:"IM Fell English SC","IM Fell English",serif;font-variant:normal}
+.run button{all:unset;cursor:pointer;font-style:italic;padding:10px 0;color:var(--faint)}
+.run button:hover{color:var(--ink)}
+.run button:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
+.rule{border:0;border-top:1px solid rgba(60,40,20,.35);margin:0 0 38px}
+h1{margin:0 0 30px;text-align:center;font-weight:400;line-height:1.2}
+:root[data-ed=fell] h1{font:400 1.75em/1.15 "IM Fell English",serif}
+:root[data-ed=fell] .orn{text-align:center;color:var(--faint);margin:0 0 28px;font-size:.9em}
+.text{position:relative;max-width:var(--measure);margin:0 auto;filter:url(#press)}
+.leaf h1,.leaf .run{filter:url(#press)}
+/* show-through: the reverse of the leaf, faintly mirrored */
+.ghost{position:absolute;left:0;right:0;top:300px;bottom:0;pointer-events:none;overflow:hidden;opacity:.035;filter:blur(.8px);transform:scaleX(-1);user-select:none;padding:0 var(--padx)}
+.ghost .text{filter:none}
+/* scan light: uneven brightness, spine shadow */
+.leaf::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(40,35,30,.16),rgba(40,35,30,0) 7%,rgba(255,255,255,0) 60%,rgba(255,255,255,.05) 85%,rgba(40,35,30,.06)),
+  radial-gradient(ellipse 80% 50% at 60% 40%,rgba(255,255,250,.08),transparent 70%)}
+.text p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-indent:1.5em}
+.text p.first{text-indent:0}
+.drop{float:left;line-height:.8;margin:6px 8px 0 -1px}
+:root[data-ed=fell] .drop{font:400 4.2em/.78 "IM Fell English",serif}
+:root[data-ed=fell] .first::first-line{font-family:"IM Fell English SC","IM Fell English",serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.colo{max-width:var(--measure);margin:50px auto 0;text-align:center;font-size:.8em;color:var(--faint);line-height:1.6}
+.colo .imp{font-variant:small-caps;letter-spacing:.05em;color:var(--ink);font-size:1.05em}
+@media (max-width:640px){.desk{padding:0 0 96px}.leaf{--padx:21vw;padding:34px var(--padx) 64px;box-shadow:none}body{font-size:calc(var(--fs) * .84)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="manink" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/></filter>
+<filter id="press" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="0.9" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="9" result="w"/><feColorMatrix in="w" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8 6.3" result="holes"/><feComposite in="d" in2="holes" operator="in" result="worn"/><feGaussianBlur in="worn" stdDeviation=".22"/></filter></svg>
+<main class="desk">
+  <article class="leaf" id="leaf">
+    <div class="insc" id="insc" hidden></div>
+    <div class="run"><span class="who">Virginia Woolf</span></div>
+    <hr class="rule">
+    <h1>How Should One Read a Book?</h1>
+    <div class="orn" id="orn" aria-hidden="true">✶</div>
+    <div class="text" id="text">
+<p class="first" data-i="0"><span class="drop" aria-hidden="true">A</span><span class="sr">A</span>t this late hour of the world’s history, books are to be found in almost every room of the house—in the nursery, in the drawing room, in the dining room, in the kitchen. But in some houses they have become such a company that they have to be accommodated with a room of their own—a reading room, a library, a study. Let us imagine that we are now in such a room; that it is a sunny room, with windows opening on a garden, so that we can hear the trees rustling, the gardener talking, the donkey braying, the old women gossiping at the pump—and all the ordinary processes of life pursuing the casual irregular way which they have pursued these many hundreds of years. As casually, as persistently, books have been coming together on the shelves. Novels, poems, histories, memoirs, dictionaries, maps, directories; black letter books and brand new books; books in French and Greek and Latin; of all shapes and sizes and values, bought for purposes of research, bought to amuse a railway journey, bought by miscellaneous beings, of one temperament and another, serious and frivolous, men of action and men of letters.</p>
+<p data-i="1">Now, one may well ask oneself, strolling into such a room as this, how am I to read these books? What is the right way to set about it? They are so many and so various. My appetite is so fitful and so capricious. What am I to do to get the utmost possible pleasure out of them? And is it pleasure, or profit, or what is it that I should seek? I will lay before you some of the thoughts that have come to me on such an occasion as this. But you will notice the note of interrogation at the end of my title. One may think about reading as much as one chooses, but no one is going to lay down laws about it. Here in this room, if nowhere else, we breathe the air of freedom. Here simple and learned, man and woman are alike. For though reading seems so simple—a mere matter of knowing the alphabet—it is indeed so difficult that it is doubtful whether anybody knows anything about it. Paris is the capital of France; King John signed the Magna Charta; those are facts; those can be taught; but how are we to teach people so to read “Paradise Lost” as to see that it is a great poem, or “Tess of the D’Urbervilles” so as to see that it is a good novel? How are we to learn the art of reading for ourselves? Without attempting to lay down laws upon a subject that has not been legalized, I will make a few suggestions, which may serve to show you how not to read, or to stimulate you to think out better methods of your own.</p>
+<p data-i="2">And directly we begin to ask how should one read a book we are faced by the fact that books differ; there are poems, novels, biographies on the book shelf there; each differs from the other as a tiger differs from a tortoise, a tortoise from an elephant. Our attitude must always be changing, it is clear. From different books we must ask different qualities. Simple as this sounds, people are always behaving as if all books were of the same species—as if there were only tortoises or nothing but tigers. It makes them furious to find a novelist bringing Queen Victoria to the throne six months before her time; they will praise a poet enthusiastically for teaching them that a violet has four petals and a daisy almost invariably ten. You will save a great deal of time and temper better kept for worthier objects if you will try to make out before you begin to read what qualities you expect of a novelist, what of a poet, what of a biographer. The tortoise is bald and shiny; the tiger has a thick coat of yellow fur. So books too differ: one has its fur, the other has its baldness.</p>
+<p data-i="3">Yes; but for all that the problem is not so simple in a library as at the Zoölogical Gardens. Books have a great deal in common; they are always overflowing their boundaries; they are always breeding new species from unexpected matches among themselves. It is difficult to know how to approach them, to which species each belongs. But if we remember, as we turn to the bookcase, that each of these books was written by a pen which, consciously or unconsciously, tried to trace out a design, avoiding this, accepting that, adventuring the other; if we try to follow the writer in his experiment from the first word to the last, without imposing our design upon him, then we shall have a good chance of getting hold of the right end of the string.</p>
+<p data-i="4">To read a book well, one should read it as if one were writing it. Begin not by sitting on the bench among the judges but by standing in the dock with the criminal. Be his fellow worker, become his accomplice. Even, if you wish merely to read books, begin by writing them. For this certainly is true—one cannot write the most ordinary little story, attempt to describe the simplest event—meeting a beggar, shall we say, in the street, without coming up against difficulties that the greatest of novelists have had to face. In order that we may realize, however briefly and crudely, the main divisions into which novelists group themselves, let us imagine how differently Defoe, Jane Austen, and Thomas Hardy would describe the same incident—this meeting a beggar in the street. Defoe is a master of narrative. His prime effort will be to reduce the beggar’s story to perfect order and simplicity. This happened first, that next, the other thing third. He will put in nothing, however attractive, that will tire the reader unnecessarily, or divert his attention from what he wishes him to know. He will also make us believe, since he is a master, not of romance or of comedy, but of narrative, that everything that happened is true. He will be extremely precise therefore. This happened, as he tells us on the first pages of “Robinson Crusoe,” on the first of September. More subtly and artfully, he will hypnotize us into a state of belief by dropping out casually some little unnecessary fact—for instance, “my father called me one morning into his chamber, where he was confined by the gout.” His father’s gout is not necessary to the story, but it is necessary to the truth of the story, for it is thus that anybody who is speaking the truth adds some small irrelevant detail without thinking. Further, he will choose a type of sentence which is flowing but not too full, exact but not epigrammatic. His aim will be to present the thing itself without distortion from his own angle of vision. He will meet the subject face to face, four-square, without turning aside for a moment to point out that this was tragic, or that beautiful; and his aim is perfectly achieved.</p>
+<p data-i="5">But let us not for a moment confuse it with Jane Austen’s aim. Had she met a beggar woman, no doubt she would have been interested in the beggar’s story. But she would have seen at once that for her purposes the whole incident must be transformed. Streets and the open air and adventures mean nothing to her, artistically. It is character that interests her. She would at once make the beggar into a comfortable elderly man of the upper middle classes, seated by his fireside at his ease. Then, instead of plunging into the story vigorously and veraciously, she will write a few paragraphs of accurate and artfully seasoned introduction, summing up the circumstances and sketching the character of the gentleman she wishes us to know. “Matrimony as the origin of change was always disagreeable” to Mr. Woodhouse, she says. Almost immediately, she thinks it well to let us see that her words are corroborated by Mr. Woodhouse himself. We hear him talking. “Poor Miss Taylor!—I wish she were here again. What a pity it is that Mr. Weston ever thought of her.” And when Mr. Woodhouse has talked enough to reveal himself from the inside, she then thinks it time to let us see him through his daughter’s eyes. “You got Hannah that good place. Nobody thought of Hannah till you mentioned her.” Thus she shows us Emma flattering him and humoring him. Finally then, we have Mr. Woodhouse’s character seen from three different points of view at once; as he sees himself; as his daughter sees him; and as he is seen by the marvellous eye of that invisible lady Jane Austen herself. All three meet in one, and thus we can pass round her characters free, apparently, from any guidance but our own.</p>
+<p data-i="6">Now let Thomas Hardy choose the same theme—a beggar met in the street—and at once two great changes will be visible. The street will be transformed into a vast and sombre heath; the man or woman will take on some of the size and indistinctness of a statue. Further, the relations of this human being will not be towards other people, but towards the heath, towards man as law-giver, towards those powers which are in control of man’s destiny. Once more our perspective will be completely changed. All the qualities which were admirable in “Robinson Crusoe,” admirable in “Emma,” will be neglected or absent. The direct literal statement of Defoe is gone. There is none of the clear, exact brilliance of Jane Austen. Indeed, if we come to Hardy from one of these great writers we shall exclaim at first that he is “melodramatic” or “unreal” compared with them. But we should bethink us that there are at least two sides to the human soul; the light side and the dark side. In company, the light side of the mind is exposed; in solitude, the dark. Both are equally real, equally important. But a novelist will always tend to expose one rather than the other; and Hardy, who is a novelist of the dark side, will contrive that no clear, steady light falls upon his people’s faces, that they are not closely observed in drawing rooms, that they come in contact with moors, sheep, the sky and the stars, and in their solitude are directly at the mercy of the gods. If Jane Austen’s characters are real in the drawing room, they would not exist at all upon the top of Stonehenge. Feeble and clumsy in drawing rooms, Hardy’s people are large-limbed and vigorous out of doors. To achieve his purpose Hardy is neither literal and four-square like Defoe, nor deft and pointed like Jane Austen. He is cumbrous, involved, metaphorical. Where Jane Austen describes manners, he describes nature. Where she is matter of fact, he is romantic and poetical. As both are great artists, each is careful to observe the laws of his own perspective, and will not be found confusing us (as so many lesser writers do) by introducing two different kinds of reality into the same book.</p>
+<p data-i="7">Yet it is very difficult not to wish them less scrupulous. Frequent are the complaints that Jane Austen is too prosaic, Thomas Hardy too melodramatic. And we have to remind ourselves that it is necessary to approach every writer differently in order to get from him all he can give us. We have to remember that it is one of the qualities of greatness that it brings heaven and earth and human nature into conformity with its own vision. It is by reason of this masterliness of theirs, this uncompromising idiosyncrasy, that great writers often require us to make heroic efforts in order to read them rightly. They bend us and break us. To go from Jane Austen to Hardy, from Peacock to Trollope, from Scott to Meredith, from Richardson to Kipling, is to be wrenched and distorted, thrown this way and then that. Besides, everyone is born with a natural bias of his own in one direction rather than in another. He instinctively accepts Hardy’s vision rather than Jane Austen’s, and, reading with the current and not against it, is carried on easily and swiftly by the impetus of his own bent to the heart of his author’s genius. But then Jane Austen is repulsive to him. He can scarcely stagger through the desert of her novels.</p>
+<p data-i="8">Sometimes this natural antagonism is too great to be overcome, but trial is always worth making. For these difficult and inaccessible books, with all their preliminary harshness, often yield the richest fruits in the end, and so curiously is the brain compounded that while tracts of literature repel at one season, they are appetizing and essential at another.</p>
+<p data-i="9">If, then, this is true—that books are of very different types, and that to read them rightly we have to bend our imaginations powerfully, first one way, then another—it is clear that reading is one of the most arduous and exhausting of occupations. Often the pages fly before us and we seem, so keen is our interest, to be living and not even holding the volume in our hands. But the more exciting the book, the more danger we run of over-reading. The symptoms are familiar. Suddenly the book becomes dull as ditchwater and heavy as lead. We yawn and stretch and cannot attend. The highest flights of Shakespeare and Milton become intolerable. And we say to ourselves—is Keats a fool or am I?—a painful question, a question, moreover, that need not be asked if we realized how great a part the art of not reading plays in the art of reading. To be able to read books without reading them, to skip and saunter, to suspend judgment, to lounge and loaf down the alleys and bye-streets of letters is the best way of rejuvenating one’s own creative power. All biographies and memoirs, all the hybrid books which are largely made up of facts, serve to restore to us the power of reading real books—that is to say, works of pure imagination. That they serve also to impart knowledge and to improve the mind is true and important, but if we are considering how to read books for pleasure, not how to provide an adequate pension for one’s widow, this other property of theirs is even more valuable and important. But here again one should know what one is after. One is after rest, and fun, and oddity, and some stimulus to one’s own jaded creative power. One has left one’s bare and angular tower and is strolling along the street looking in at the open windows. After solitude and concentration, the open air, the sight of other people absorbed in innumerable activities, comes upon us with an indescribable fascination.</p>
+<p data-i="10">The windows of the houses are open; the blinds are drawn up. One can see the whole household without their knowing that they are being seen. One can see them sitting round the dinner table, talking, reading, playing games. Sometimes they seem to be quarrelling—but what about? Or they are laughing—but what is the joke? Down in the basement the cook is reading a newspaper aloud, while the housemaid is making a piece of toast; in comes the kitchen maid and they all start talking at the same moment—but what are they saying? Upstairs a girl is dressing to go to a party. But where is she going? There is an old lady sitting at her bedroom window with some kind of wool work in her hand and a fine green parrot in a cage beside her. And what is she thinking? All this life has somehow come together; there is a reason for it; a coherency in it, could one but seize it. The biographer answers the innumerable questions which we ask as we stand outside on the pavement looking in at the open window. Indeed there is nothing more interesting than to pick one’s way about among these vast depositories of facts, to make up the lives of men and women, to create their complex minds and households from the extraordinary abundance and litter and confusion of matter which lies strewn about. A thimble, a skull, a pair of scissors, a sheaf of sonnets, are given us, and we have to create, to combine, to put these incongruous things together. There is, too, a quality in facts, an emotion which comes from knowing that men and women actually did and suffered these things, which only the greatest novelists can surpass. Captain Scott, starving and freezing to death in the snow, affects us as deeply as any made-up story of adventure by Conrad or Defoe; but it affects us differently. The biography differs from the novel. To ask a biographer to give us the same kind of pleasure that we get from a novelist is to misuse and misread him. Directly he says “John Jones was born at five-thirty in the morning of August 13, 1862,” he has committed himself, focussed his lens upon fact, and if he then begins to romance, the perspective becomes blurred, we grow suspicious, and our faith in his integrity as a writer is destroyed. In the same way fact destroys fiction. If Thackeray, for example, had quoted an actual newspaper account of the Battle of Waterloo in “Vanity Fair,” the whole fabric of his story would have been destroyed, as a stone destroys a bubble.</p>
+<p data-i="11">But it is undoubted that these hybrid books, these warehouses and depositories of facts, play a great part in resting the brain and restoring its zest of imagination. The work of building up a life for oneself from skulls, thimbles, scissors, and sonnets stimulates our interest in creation and rouses our wish to see the work beautifully and powerfully done by a Flaubert or a Tolstoi. Moreover, however interesting facts may be, they are an inferior form of fiction, and gradually we become impatient of their weakness and diffuseness, of their compromises and evasions, of the slovenly sentences which they make for themselves, and are eager to revive ourselves with the greater intensity and truth of fiction.</p>
+<p data-i="12">It is necessary to have in hand an immense reserve of imaginative energy in order to attack the steeps of poetry. Here are none of those gradual introductions, those resemblances to the familiar world of daily life with which the novelist entices us into his world of imagination. All is violent, opposite, unrelated. But various causes, such as bad books, the worry of carrying on life efficiently, the intermittent but powerful shocks dealt us by beauty, and the incalculable impulses of our own minds and bodies frequently put us into that state of mind in which poetry is a necessity. The sight of a crocus in a garden will suddenly bring to mind all the spring days that have ever been. One then desires the general, not the particular; the whole, not the detail; to turn uppermost the dark side of the mind; to be in contact with silence, solitude, and all men and women and not this particular Richard, or that particular Anne. Metaphors are then more expressive than plain statements.</p>
+<p data-i="13">Thus in order to read poetry rightly, one must be in a rash, an extreme, a generous state of mind in which many of the supports and comforts of literature are done without. Its power of make-believe, its representative power, is dispensed with in favor of its extremities and extravagances. The representation is often at a very far remove from the thing represented, so that we have to use all our energies of mind to grasp the relation between, for example, the song of a nightingale and the image and ideas which that song stirs in the mind. Thus reading poetry often seems a state of rhapsody in which rhyme and metre and sound stir the mind as wine and dance stir the body, and we read on, understanding with the senses, not with the intellect, in a state of intoxication. Yet all this intoxication and intensity of delight depend upon the exactitude and truth of the image, on its being the counterpart of the reality within. Remote and extravagant as some of Shakespeare’s images seem, far-fetched and ethereal as some of Keats’s, at the moment of reading they seem the cap and culmination of the thought; its final expression. But it is useless to labor the matter in cold blood. Anyone who has read a poem with pleasure will remember the sudden conviction, the sudden recollection (for it seems sometimes as if we were about to say, or had in some previous existence already said, what Shakespeare is actually now saying), which accompany the reading of poetry, and give it its exaltation and intensity. But such reading is attended, whether consciously or unconsciously, with the utmost stretch and vigilance of the faculties, of the reason no less than of the imagination. We are always verifying the poet’s statements, making a flying comparison, to the best of our powers, between the beauty he makes outside and the beauty we are aware of within. For the humblest among us is endowed with the power of comparison. The simplest (provided he loves reading) has that already within him to which he makes what is given him—by poet or novelist—correspond.</p>
+<p data-i="14">With that saying, of course, the cat is out of the bag. For this admission that we can compare, discriminate, brings us to this further point. Reading is not merely sympathizing and understanding; it is also criticizing and judging. Hitherto our endeavor has been to read books as a writer writes them. We have been trying to understand, to appreciate, to interpret, to sympathize. But now, when the book is finished, the reader must leave the dock and mount the bench. He must cease to be the friend; he must become the judge. And this is no mere figure of speech. The mind seems (“seems,” for all is obscure that takes place in the mind) to go through two processes in reading. One might be called the actual reading; the other the after reading. During the actual reading, when we hold the book in our hands, there are incessant distractions and interruptions. New impressions are always completing or cancelling the old. One’s judgment is suspended, for one does not know what is coming next. Surprise, admiration, boredom, interest, succeed each other in such quick succession that when, at last, the end is reached, one is for the most part in a state of complete bewilderment. Is it good? or bad? What kind of book is it? How good a book is it? The friction of reading and the emotion of reading beat up too much dust to let us find clear answers to these questions. If we are asked our opinion, we cannot give it. Parts of the book seem to have sunk away, others to be starting out in undue prominence. Then perhaps it is better to take up some different pursuit—to walk, to talk, to dig, to listen to music. The book upon which we have spent so much time and thought fades entirely out of sight. But suddenly, as one is picking a snail from a rose, tying a shoe, perhaps, doing something distant and different, the whole book floats to the top of the mind complete. Some process seems to have been finished without one’s being aware of it. The different details which have accumulated in reading assemble themselves in their proper places. The book takes on a definite shape; it becomes a castle, a cowshed, a gothic ruin, as the case may be. Now one can think of the book as a whole, and the book as a whole is different, and gives one a different emotion, from the book received currently in several different parts. Its symmetry and proportion, its confusion and distortion can cause great delight or great disgust apart from the pleasure given by each detail as it is separately realized. Holding this complete shape in mind it now becomes necessary to arrive at some opinion of the book’s merits, for though it is possible to receive the greatest pleasure and excitement from the first process, the actual reading, though this is of the utmost importance, it is not so profound or so lasting as the pleasure we get when the second process—the after reading—is finished, and we hold the book clear, secure, and (to the best of our powers) complete in our minds.</p>
+<p data-i="15">But how, we may ask, are we to decide any of these questions—is it good, or is it bad?—how good is it, how bad is it? Not much help can be looked for from outside. Critics abound; criticisms pullulate; but minds differ too much to admit of close correspondence in matters of detail, and nothing is more disastrous than to crush one’s own foot into another person’s shoe. When we want to decide a particular case, we can best help ourselves, not by reading criticism, but by realizing our own impression as acutely as possible and referring this to the judgments which we have gradually formulated in the past. There they hang in the wardrobe of our mind—the shapes of the books we have read, as we hung them up and put them away when we had done with them. If we have just read “Clarissa Harlowe,” for example, let us see how it shows up against the shape of “Anna Karenina.” At once the outlines of the two books are cut out against each other as a house with its chimneys bristling and its gables sloping is cut out against a harvest moon. At once Richardson’s qualities—his verbosity, his obliqueness—are contrasted with Tolstoi’s brevity and directness. And what is the reason of this difference in their approach? And how does our emotion at different crises of the two books compare? And what must we attribute to the eighteenth century, and what to Russia and the translator? But the questions which suggest themselves are innumerable. They ramify infinitely, and many of them are apparently irrelevant. Yet it is by asking them and pursuing the answers as far as we can go that we arrive at our standard of values, and decide in the end that the book we have just read is of this kind or of that, has merit in that degree or in this. And it is now, when we have kept closely to our own impression, formulated independently our own judgment, that we can most profitably help ourselves to the judgments of the great critics—Dryden, Johnson, and the rest. It is when we can best defend our own opinions that we get most from theirs.</p>
+<p data-i="16">So, then—to sum up the different points we have reached in this essay—have we found any answer to our question, how should we read a book? Clearly, no answer that will do for everyone; but perhaps a few suggestions. In the first place, a good reader will give the writer the benefit of every doubt; the help of all his imagination; will follow as closely, interpret as intelligently as he can. In the next place, he will judge with the utmost severity. Every book, he will remember, has the right to be judged by the best of its kind. He will be adventurous, broad in his choice, true to his own instincts, yet ready to consider those of other people. This is an outline which can be filled in at taste and at leisure, but to read something after this fashion is to be a reader whom writers respect. It is by the means of such readers that masterpieces are helped into the world.</p>
+<p data-i="17">If the moralists ask us how we can justify our love of reading, we can make use of some such excuse as this. But if we are honest, we know that no such excuse is needed. It is true that we get nothing whatsoever except pleasure from reading; it is true that the wisest of us is unable to say what that pleasure may be. But that pleasure—mysterious, unknown, useless as it is—is enough. That pleasure is so curious, so complex, so immensely fertilizing to the mind of anyone who enjoys it, and so wide in its effects, that it would not be in the least surprising to discover, on the day of judgment when secrets are revealed and the obscure is made plain, that the reason why we have grown from pigs to men and women, and come out from our caves, and dropped our bows and arrows, and sat round the fire and talked and drunk and made merry and given to the poor and helped the sick and made pavements and houses and erected some sort of shelter and society on the waste of the world, is nothing but this: we have loved reading.</p>
+    </div>
+    <div class="colo"><p class="imp">Printed for the Slow Reading Club</p>
+      <form class="join" id="join" novalidate><label for="em">Join the club</label><span class="jrow"><input id="em" type="email" required autocomplete="email" placeholder="your@email"><button>Join</button></span><span class="jmsg" id="jmsg" role="status"></span></form>
+      <a class="joinlink" id="joinlink" hidden>Join the Slow Reading Club</a>
+    </div>
+    <div id="gaps" aria-hidden="true"></div>
+    <svg id="ink" aria-hidden="true"></svg>
+    <div id="selpaint" aria-hidden="true"></div>
+    <div class="pass" id="pass" hidden role="dialog" aria-label="Pass this copy">
+      <textarea id="ins" rows="3" maxlength="300" aria-label="Inscription" placeholder="For …"></textarea>
+      <div class="prow"><button id="copyl">Copy link</button><button id="maill">Email</button><button id="closep" aria-label="Close">×</button></div>
+      <input id="linkout" readonly aria-label="Link to this copy" hidden>
+    </div>
+    <div id="notes" role="group" aria-label="Margin notes"></div>
+    <button class="hl" id="hl" hidden aria-label="Highlight" title="Highlight"><i></i></button>
+    <button class="hl nt" id="nt" hidden aria-label="Add a note" title="Add a note"><svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <div class="pen" id="penwrap">
+      <button class="take" id="pen" aria-pressed="false" aria-label="Pen" title="Pen (or hold the space bar and glide)"><svg class="man" viewBox="0 0 904 547" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M489.7 539.2C487.3 537.2 483.4 534.1 481.0 532.5C478.7 530.9 473.5 526.3 469.6 522.4C456.7 509.5 437.3 505.0 417.0 510.3C414.0 511.1 408.1 512.3 404.0 513.0C399.9 513.8 394.8 515.2 392.8 516.2C390.8 517.3 386.1 518.6 382.4 519.1C378.6 519.6 373.0 520.7 369.9 521.5C359.5 524.2 348.2 523.5 339.8 519.7C335.8 517.9 331.1 515.8 329.5 515.2C324.4 513.2 298.5 510.0 280.0 509.0C251.3 507.5 238.1 505.9 234.5 503.4C233.4 502.6 231.5 502.0 230.3 502.0C229.0 502.0 225.6 500.6 222.7 499.0C219.7 497.4 216.6 496.0 215.7 496.0C214.8 496.0 212.5 494.6 210.7 493.0C208.8 491.4 206.7 490.0 206.2 490.0C205.6 490.0 202.8 488.0 200.0 485.5C197.3 483.1 193.3 480.6 191.1 480.0C189.0 479.5 186.7 478.3 186.0 477.5C185.3 476.7 184.1 476.0 183.4 476.0C182.7 476.0 180.6 475.1 178.8 474.0C172.2 470.0 169.7 471.8 161.0 487.0C152.4 501.9 143.4 509.8 131.0 513.5C129.6 513.9 126.5 515.3 124.0 516.6C121.5 517.9 118.8 519.0 117.9 519.0C117.0 519.0 115.7 519.7 115.0 520.5C114.3 521.3 113.0 522.0 112.0 522.0C111.0 522.0 108.6 522.7 106.6 523.5C101.4 525.7 84.8 525.7 79.0 523.6C76.5 522.6 73.1 521.5 71.5 521.1C69.8 520.7 67.6 519.9 66.5 519.3C65.4 518.7 62.5 518.0 60.2 517.6C57.8 517.2 54.1 516.1 52.0 515.0C49.2 513.6 45.1 512.9 36.0 512.4C18.2 511.4 14.0 506.3 9.5 479.7C8.3 472.4 6.8 465.5 6.2 464.4C3.7 459.7 3.5 438.9 5.9 429.5C7.2 424.7 9.0 414.6 10.0 407.1C11.0 399.6 12.1 392.1 12.5 390.5C15.4 375.6 16.6 371.2 18.2 369.4C19.2 368.3 20.0 366.9 20.0 366.4C20.0 364.7 26.3 359.3 31.0 357.0C33.4 355.7 36.7 353.8 38.2 352.7C40.4 351.0 41.4 350.9 43.2 351.7C46.2 353.1 59.1 356.0 62.3 356.0C63.7 356.0 68.6 357.6 73.1 359.5C86.3 365.1 94.3 363.6 102.2 354.2C106.5 349.1 108.1 324.8 104.5 319.7C103.7 318.5 103.0 316.6 103.0 315.4C103.0 312.8 98.9 307.2 92.0 300.2C85.6 293.7 84.8 294.1 81.8 305.1C78.0 319.5 68.2 325.8 49.9 325.9C40.3 326.0 40.3 326.0 36.4 321.6C30.1 314.4 28.6 311.9 25.6 304.3C24.1 300.4 22.2 296.6 21.4 296.0C20.6 295.3 20.0 294.1 20.0 293.3C20.0 292.5 18.4 289.0 16.5 285.6C14.6 282.1 13.0 278.2 13.0 276.9C13.0 275.5 12.4 273.8 11.7 273.1C10.8 272.2 10.5 265.1 10.5 244.7C10.4 221.2 10.2 216.7 8.6 211.5C7.1 206.6 6.8 203.7 7.3 195.5C8.3 180.0 9.5 175.5 16.9 160.5C20.6 152.8 24.7 143.3 25.8 139.4C27.0 135.5 28.8 131.2 29.8 129.9C30.8 128.6 32.9 125.1 34.5 122.2C39.8 112.4 51.2 105.8 69.5 102.1C72.2 101.5 77.7 100.4 81.5 99.6C98.8 96.0 114.1 94.7 115.4 96.8C115.7 97.3 119.3 98.5 123.5 99.5C131.8 101.4 139.8 107.9 145.7 117.4C147.1 119.7 149.6 123.0 151.2 124.8C152.8 126.6 155.0 130.1 156.1 132.6C157.3 135.0 158.6 137.3 159.1 137.5C159.5 137.8 161.1 142.0 162.6 146.8C166.9 161.0 169.6 163.4 182.0 164.5C190.4 165.1 206.0 167.7 210.4 169.0C213.7 170.1 221.8 168.6 227.0 166.0C228.9 165.1 232.2 164.0 234.2 163.6C237.9 162.9 238.6 162.3 246.0 152.4C247.9 149.9 251.8 146.3 254.5 144.4C257.2 142.6 261.3 139.8 263.5 138.2C271.7 132.5 277.2 129.8 284.0 128.4C287.9 127.6 293.1 126.1 295.7 125.1C300.2 123.4 309.9 121.8 328.0 120.0C332.1 119.6 337.5 118.5 339.9 117.6C346.4 115.1 357.2 110.0 360.0 108.0C364.9 104.5 384.5 100.4 400.8 99.5C414.9 98.7 416.7 98.2 425.4 92.3C433.6 86.9 441.1 79.7 446.0 72.6C447.9 69.8 451.8 65.6 454.5 63.1C457.2 60.5 462.0 56.0 465.0 52.9C468.0 49.8 473.4 44.9 476.8 42.0C480.7 38.8 484.4 34.4 486.3 31.1C490.3 24.1 497.9 16.3 501.7 15.5C503.2 15.2 509.1 12.6 514.8 9.8C528.2 3.2 542.5 1.6 546.9 6.4C548.3 7.8 549.8 9.0 550.2 9.0C550.7 9.0 552.6 10.1 554.3 11.4C556.1 12.7 558.6 14.1 560.0 14.5C565.1 16.1 568.7 18.7 577.5 27.5C587.1 37.1 594.0 45.1 594.0 46.7C594.0 47.2 595.1 49.1 596.5 51.0C597.9 52.9 599.0 55.2 599.0 56.2C599.0 57.2 600.1 61.3 601.5 65.3C603.7 72.0 603.8 73.3 602.9 79.1C601.6 86.8 602.4 99.9 604.6 106.2C608.0 116.2 626.1 129.3 632.3 126.2C634.9 124.9 661.4 122.3 681.5 121.4C695.9 120.7 713.9 121.8 731.0 124.5C745.8 126.7 759.2 127.9 776.3 128.5C800.5 129.3 817.2 133.8 826.4 141.8C828.5 143.7 831.9 145.9 833.9 146.7C835.8 147.5 838.7 149.2 840.1 150.5C841.6 151.7 844.6 153.0 846.8 153.3C849.0 153.7 851.3 154.7 852.0 155.5C852.7 156.3 854.2 157.0 855.3 157.0C856.4 157.0 858.1 157.6 858.9 158.3C859.8 159.1 862.9 160.2 865.9 160.9C868.9 161.5 872.8 163.1 874.6 164.5C876.3 165.8 879.0 167.2 880.6 167.6C883.7 168.3 888.0 171.7 888.0 173.3C888.0 173.9 888.7 175.2 889.6 176.1C892.1 178.9 894.0 192.8 894.0 209.5C894.0 218.8 894.7 227.5 895.6 232.5C897.9 244.2 899.8 264.2 898.8 266.2C897.4 269.0 889.0 274.9 884.6 276.2C880.4 277.4 833.0 277.6 748.0 276.8C712.8 276.4 708.8 276.2 701.0 274.2C696.3 273.0 687.1 271.1 680.5 269.9C666.6 267.4 661.9 266.0 654.1 262.1C647.6 258.7 643.1 257.1 637.5 256.0C635.3 255.6 632.0 254.7 630.2 254.0C627.8 253.1 626.2 253.1 624.2 253.8C622.7 254.4 619.9 255.2 618.0 255.5C609.0 257.2 604.0 266.4 608.0 273.8C611.0 279.5 615.0 290.6 615.0 293.3C615.0 294.7 615.9 298.6 616.9 302.1C618.0 305.6 619.2 310.6 619.5 313.3C620.1 316.8 620.9 318.5 622.9 319.9C624.9 321.3 625.9 323.4 626.9 327.8C629.2 338.3 624.3 348.8 609.4 364.9C600.9 374.1 600.8 374.6 600.6 398.2C600.5 420.6 600.0 421.5 585.1 428.6C578.5 431.8 559.8 450.0 555.5 457.4C552.9 462.0 552.8 462.8 553.2 471.6C554.0 486.8 547.4 504.4 536.5 516.0C533.6 519.1 530.3 523.4 529.2 525.6C527.0 529.9 519.9 537.0 517.7 537.0C517.1 537.0 513.6 538.4 510.2 540.0C500.9 544.4 495.5 544.2 489.7 539.2ZM481.8 449.1C489.4 444.3 492.4 439.5 490.2 435.7C488.1 432.1 474.0 419.1 470.3 417.3C468.7 416.6 465.9 415.0 464.0 413.8C458.4 410.4 446.1 406.0 439.0 404.9C419.2 401.9 416.0 395.5 427.7 382.3C434.1 375.1 434.1 375.1 442.8 375.1C447.6 375.2 452.6 375.1 454.0 375.0C455.4 374.9 460.8 375.6 466.0 376.5C471.2 377.5 482.2 378.6 490.5 379.0C498.8 379.4 507.8 380.2 510.5 380.8C524.0 383.5 536.4 377.2 531.0 370.2C529.9 368.7 527.1 365.1 524.9 362.2C519.3 355.0 515.7 354.9 507.6 362.0C498.5 369.9 488.1 367.4 485.5 356.7C484.7 353.5 481.5 351.0 478.4 351.0C477.2 351.0 475.7 350.4 475.1 349.6C474.5 348.8 472.7 348.0 471.2 347.7C466.2 346.8 459.6 343.9 456.3 341.2C454.5 339.7 451.4 337.2 449.5 335.7C445.6 332.5 445.4 331.8 447.2 325.9C450.7 314.9 463.1 311.8 488.5 315.4C493.4 316.1 498.2 316.4 499.0 316.0C499.8 315.6 503.8 314.8 507.7 314.1C519.1 312.1 521.1 309.5 522.5 294.4C523.3 286.4 521.8 284.3 512.4 280.4C510.3 279.5 507.0 277.5 505.2 275.9C503.4 274.3 501.4 273.0 500.7 273.0C500.0 273.0 497.3 271.2 494.7 269.1C492.1 266.9 488.9 264.8 487.7 264.4C486.5 264.0 483.6 262.4 481.2 260.8C478.9 259.2 475.7 257.4 474.1 256.9C471.0 255.8 463.0 246.6 463.0 244.1C463.0 243.2 463.9 241.2 465.0 239.5C466.1 237.8 467.0 235.5 467.0 234.3C467.0 227.4 493.4 208.0 502.8 208.0C504.4 208.0 508.4 206.6 511.6 204.9C519.4 200.8 552.0 199.5 571.5 202.5C586.5 204.9 600.0 202.3 600.0 197.0C600.0 196.1 600.9 194.5 601.9 193.6C604.8 190.9 605.4 187.1 603.3 184.7C599.5 180.5 593.7 177.0 590.4 177.0C588.5 177.0 584.2 176.1 580.8 175.1C562.3 169.5 558.1 169.0 521.0 168.0C503.7 167.5 481.4 166.8 471.5 166.5C448.4 165.7 430.1 168.0 416.1 173.5C411.1 175.4 406.7 177.0 406.2 177.0C405.7 177.0 404.5 177.9 403.5 179.0C398.4 184.7 386.3 188.0 356.5 192.0C338.6 194.4 322.0 197.1 317.0 198.4C314.0 199.1 309.7 200.1 307.5 200.5C298.7 202.0 270.2 219.4 262.6 227.9C261.5 229.0 260.0 230.0 259.1 230.0C256.5 230.0 245.8 233.0 242.6 234.6C241.0 235.3 239.1 236.0 238.4 236.0C237.6 236.0 235.9 237.7 234.5 239.7C233.1 241.8 230.9 245.2 229.5 247.2C228.2 249.2 225.9 251.7 224.5 252.7C217.3 257.8 199.5 273.3 198.1 275.7C192.5 285.1 190.8 305.4 192.7 340.0C193.7 357.7 193.5 356.8 201.1 371.4C203.4 375.6 210.9 384.0 212.4 384.0C213.1 384.0 217.8 387.7 222.7 392.2C231.7 400.6 235.5 402.6 246.5 405.0C252.4 406.2 263.7 410.6 266.7 412.7C288.7 428.4 322.7 436.6 349.5 432.6C384.7 427.5 412.1 426.3 419.0 429.7C421.5 430.9 425.3 432.6 427.4 433.4C429.6 434.3 433.0 436.7 435.0 438.8C438.1 442.1 446.0 447.9 452.3 451.8C456.8 454.5 476.1 452.8 481.8 449.1ZM821.0 204.1C830.3 200.6 831.6 197.6 826.7 190.7C825.6 189.1 824.5 185.9 824.2 183.5C823.6 178.0 822.1 176.6 814.4 174.6C806.7 172.6 799.2 172.6 794.3 174.4C792.2 175.2 789.1 176.1 787.5 176.5C780.7 178.0 780.0 179.1 780.0 189.4C780.0 200.2 779.6 199.7 790.0 204.0C798.9 207.7 811.5 207.7 821.0 204.1ZM683.3 198.3C690.7 195.4 694.1 191.8 697.6 183.1C699.8 177.5 695.0 171.8 686.6 170.2C683.8 169.6 679.5 168.4 677.0 167.5C664.8 163.0 628.3 173.9 630.6 181.4C631.2 183.6 637.9 191.0 639.1 191.0C639.5 191.0 643.0 192.8 646.9 195.0C650.9 197.3 654.5 198.8 655.0 198.5C655.5 198.2 658.5 198.9 661.7 200.0C668.7 202.4 673.7 202.1 683.3 198.3ZM543.6 93.9C545.2 92.2 545.5 90.1 545.6 82.0C545.9 68.4 544.8 67.4 531.2 67.8C517.4 68.3 514.7 71.7 522.0 79.5C523.8 81.4 525.1 84.1 525.5 87.0C526.4 92.7 527.5 94.0 531.4 94.0C533.1 94.0 535.2 94.5 536.0 95.0C538.5 96.6 541.6 96.1 543.6 93.9Z"/></svg></button>
+      <button class="passb" id="passb" aria-label="Pass this copy to a friend" title="Pass this copy to a friend"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 3.5h18v10H2z M2 3.5l9 6.2 9-6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="11" cy="10.2" r="2.1" fill="var(--rubric)" opacity=".8"/></svg></button>
+      <button class="printb" id="printb" aria-label="Print this copy" title="Print this copy"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M5 7V2h12v5M5 13H2V7h18v6h-3M5 10h12v7H5z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>
+      <div class="inks" id="inks" hidden>
+        <button data-pen="fine" aria-pressed="true" aria-label="Black ink" title="Black ink"><i style="--c:var(--hand)"></i></button>
+        <button data-pen="brown" aria-pressed="false" aria-label="Brown ink" title="Brown ink"><i style="--c:var(--brown)"></i></button>
+        <button data-pen="pencil" aria-pressed="false" aria-label="Pencil" title="Pencil"><i class="pc" style="--c:var(--pencil)"></i></button>
+        <button data-pen="quill" aria-pressed="false" aria-label="Quill" title="Quill"><i class="q" style="--c:var(--hand)"></i></button>
+        <button data-pen="highlight" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><i class="w" style="--c:var(--wash)"></i></button>
+        <button data-pen="note" aria-pressed="false" aria-label="Write a note" title="Write a note"><svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+        <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M7 2 3 6l4 4M3 6h8c3 0 5 2 5 4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </article>
+</main>
+
+<style>
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
+.leaf.drawing{touch-action:none;cursor:crosshair}
+@media (pointer:fine){.leaf{cursor:crosshair}.leaf .text,.leaf .run,.leaf h1,.leaf .colo{cursor:text}.leaf .pen,.leaf .pen *{cursor:pointer}}
+.leaf.drawing .text{user-select:none;-webkit-user-select:none}
+/* the pen lives in the outer margin: a drawn manicule and a few ink blots, no words */
+/* the pen stays at hand in the left margin as you read down */
+.pen{position:fixed;left:calc(max(14px, 50vw - 630px) + clamp(12px,2.6vw,30px));top:26vh;width:62px;color:var(--faint);z-index:3}
+.pen button{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;color:var(--faint)}
+.pen button:hover,.pen button[aria-pressed=true]{color:var(--ink)}
+.pen button:focus-visible{outline:1px dotted var(--ink);outline-offset:2px}
+.pen .take{width:58px;height:44px}
+.man{display:block;width:46px;height:auto;color:var(--ink);opacity:.88;transition:transform .3s ease}
+.pen .take[aria-pressed=true] .man{transform:rotate(-8deg) translateX(2px)}
+.pen .inks{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}
+.pen .inks[hidden]{display:none}
+.pen .inks i{display:block;width:10px;height:10px;border-radius:52% 48% 55% 45%/50% 58% 42% 50%;background:var(--c);opacity:.82}
+.pen .inks i.pc{width:12px;height:4px;border-radius:2px;opacity:.6}
+.pen .inks i.q{width:4px;height:14px;border-radius:2px;transform:rotate(35deg)}
+.pen .inks i.w{width:16px;height:7px;border-radius:2.5px;opacity:.55}
+.pen .inks button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(60,55,45,.35)}
+.pen .inks svg{width:18px;height:13px}
+.pen .cap{width:11px;height:15px}
+/* notes are set like the printed side-notes of early books: small italic in the margin */
+#notes{position:absolute;inset:0;pointer-events:none}
+.note{position:absolute;max-width:min(200px,19vw);font:italic .74em/1.22 "IM Fell English","IM Fell DW Pica",serif;color:var(--ink);opacity:.9;filter:url(#press);white-space:pre-wrap;overflow-wrap:anywhere}
+.note a{pointer-events:auto;color:var(--brown);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px;font-style:italic}
+.note a:focus-visible,.slip:focus-visible{outline:1px dotted var(--ink)}
+/* long notes are slips of paper tucked into the margin; open one to read it, it never scrolls */
+.slip{all:unset;position:absolute;pointer-events:auto;cursor:pointer;width:min(190px,18vw);padding:9px 10px 11px 12px;box-sizing:border-box;
+  background:#f1ecdf;box-shadow:0 2px 5px -1px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(60,55,45,.15);font:italic .72em/1.3 "IM Fell English",serif;color:var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.slip::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;background:linear-gradient(225deg,transparent 50%,#d9d1bf 50%)}
+.slip .more{display:block;margin-top:5px;font-style:normal;font-size:.9em;color:var(--faint);letter-spacing:.04em}
+.slip.open{width:min(360px,30vw);z-index:6;box-shadow:0 14px 30px -8px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(60,55,45,.15);font-size:.8em;clip-path:none}
+.slip.open::after{display:none}
+.slip a{pointer-events:auto;color:var(--brown);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px}
+.notein{position:absolute;z-index:5;width:160px;min-height:44px;font:italic 16px/1.25 "IM Fell English",serif;color:var(--ink);background:rgba(255,253,246,.85);border:0;border-bottom:1px solid rgba(60,55,45,.35);outline:0;padding:6px 4px;resize:none}
+.hl{all:unset;position:absolute;z-index:4;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.hl[hidden]{display:none}
+.hl i{display:block;width:22px;height:9px;border-radius:2.5px;background:var(--wash);opacity:.7;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.hl:focus-visible{outline:1px dotted var(--ink)}
+.cap{display:inline-block;width:.55em;height:.8em;vertical-align:-.06em}
+.npm{color:var(--rubric);margin-right:.25em}
+.npm .cap{width:.62em;height:.92em;vertical-align:-.12em}
+.capref{position:absolute;color:var(--rubric);opacity:.85;pointer-events:none;line-height:0}
+.capref .cap{width:.42em;height:.6em}
+.paraph{position:absolute;color:var(--rubric);opacity:.85;pointer-events:none;line-height:0}
+.paraph .cap{width:.62em;height:.9em}
+/* the essay is set on separate leaves: the desk shows between them, with a foot and head margin either side */
+.gap{position:relative;height:150px;pointer-events:none;user-select:none}
+#gaps{position:absolute;inset:0;pointer-events:none}
+#gaps i{position:absolute;left:0;right:0;height:30px;background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3a3733 55%,#24221f 100%) fixed;
+  box-shadow:inset 0 9px 9px -7px rgba(0,0,0,.55),inset 0 -6px 8px -6px rgba(0,0,0,.45)}
+.gap .fol{position:absolute;left:0;right:0;top:20px;text-align:center;font:400 .78em "IM Fell English",serif;color:var(--faint);filter:url(#press)}
+.gap .rh{position:absolute;left:0;right:0;top:112px;text-align:center;font:400 .7em "IM Fell English SC","IM Fell English",serif;color:var(--faint);letter-spacing:.04em;filter:url(#press)}
+.insc{max-width:22em;margin:0 auto 34px;font:italic 1.05em/1.4 "IM Fell English",serif;color:var(--brown);transform:rotate(-1.2deg);white-space:pre-wrap;text-align:center}
+.insc[hidden]{display:none}
+.passb{margin-top:6px}.pen .passb svg{width:22px;height:16px}
+.pass{position:fixed;z-index:9;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-.6deg);width:min(340px,88vw);padding:18px 18px 12px;background:var(--paper);
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.3)}
+.pass[hidden]{display:none}
+.pass textarea{width:100%;box-sizing:border-box;min-height:70px;font:italic 17px/1.35 "IM Fell English",serif;color:var(--brown);background:transparent;border:0;border-bottom:1px solid rgba(60,55,45,.3);outline:0;resize:none}
+.pass .prow{display:flex;gap:14px;align-items:center;margin-top:10px;font:400 15px "IM Fell English",serif}
+.pass button,.pass a{all:unset;cursor:pointer;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+.pass #closep{margin-left:auto;text-decoration:none;font-size:22px;color:var(--faint);min-width:44px;justify-content:center}
+.pass button:focus-visible,.pass a:focus-visible{outline:1px dotted var(--ink)}
+.pass input{width:100%;box-sizing:border-box;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:rgba(255,255,255,.4);border:0;padding:6px;margin-top:6px}
+.join{margin-top:26px;font:400 1em "IM Fell English",serif;color:var(--ink)}
+.join label{display:block;font-variant:small-caps;letter-spacing:.05em;margin-bottom:6px}
+.jrow{display:inline-flex;gap:10px;align-items:baseline}
+.join input{font:italic 16px "IM Fell English",serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(60,55,45,.4);outline:0;padding:6px 2px;width:14em;max-width:60vw}
+.join input:focus-visible{border-bottom-color:var(--ink)}
+.join button{all:unset;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+.join button:focus-visible,.joinlink:focus-visible{outline:1px dotted var(--ink)}
+.jmsg{display:block;min-height:1.4em;margin-top:4px;font-style:italic;color:var(--brown)}
+.joinlink{display:inline-block;margin-top:22px;color:var(--ink);font:400 1em "IM Fell English",serif;text-decoration-thickness:.5px;text-underline-offset:3px}
+.joinlink[hidden]{display:none}
+.pen .printb svg{width:20px;height:16px}
+/* printing: one clean page per leaf, the marks and notes come too */
+@page{size:A4;margin:16mm 12mm 18mm}
+@media print{
+  html,body{background:#fff!important}
+  .desk{padding:0!important}
+}
+:root[data-ed].printing{--fs:14.6px;--paper:#fff}
+html.printing body{background:#fff}
+html.printing .desk{padding:0}
+html.printing .leaf{width:186mm;max-width:none;box-sizing:border-box;margin:0;padding:0 150px 0 62px;box-shadow:none;background:#fff;background-image:none;min-height:0}
+html.printing #text p{position:relative}
+.pmk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.pmsvg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;mix-blend-mode:multiply}
+html.printing .text{margin:0;filter:none}
+html.printing .leaf h1,html.printing .leaf .run{filter:none}
+html.printing .ghost,html.printing #gaps,html.printing .pen,html.printing .pass,html.printing .hl,html.printing #selpaint,html.printing .join,html.printing .joinlink,html.printing .notein{display:none!important}
+html.printing .gap{height:0;break-before:page}
+html.printing .gap span{display:none}
+html.printing #text p{orphans:3;widows:3}
+html.printing .note{width:140px;max-width:none;filter:none}
+html.printing .slip{width:140px;box-shadow:none;background:transparent;padding:0;clip-path:none;font-size:.72em}
+html.printing .slip .more,html.printing .slip::after{display:none}
+html.printing .leaf::after{display:none}
+#text ::selection{background:transparent;color:inherit}
+#selpaint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+#selpaint i{position:absolute;border-radius:3px;background:rgba(110,95,70,.17)}
+.nt .cap{width:12px;height:17px;color:var(--rubric);opacity:.85}
+@media (max-width:640px){
+  /* on narrow screens the fist just sits in the lower corner of the page, no strip behind it */
+  .pen{position:fixed;left:6px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto;display:flex;flex-direction:column-reverse;align-items:flex-start}
+  .pen button{width:44px;height:44px}
+  .pen .inks{margin:0 0 2px}
+}
+</style>
+
+<script>(()=>{var{PI:yn}=Math,j=yn+1e-4,tn=.5,rn=[1,1];function un(n,t,r,u=o=>o){return n*u(.5-t*(.5-r))}var{min:Q}=Math;function pn(n,t,r){let u=Q(1,t/r);return Q(1,n+(Q(1,1-u)-n)*(u*.275))}function Ln(n){return[-n[0],-n[1]]}function g(n,t){return[n[0]+t[0],n[1]+t[1]]}function on(n,t,r){return n[0]=t[0]+r[0],n[1]=t[1]+r[1],n}function x(n,t){return[n[0]-t[0],n[1]-t[1]]}function W(n,t,r){return n[0]=t[0]-r[0],n[1]=t[1]-r[1],n}function k(n,t){return[n[0]*t,n[1]*t]}function U(n,t,r){return n[0]=t[0]*r,n[1]=t[1]*r,n}function Pn(n,t){return[n[0]/t,n[1]/t]}function gn(n){return[n[1],-n[0]]}function V(n,t){let r=t[0];return n[0]=t[1],n[1]=-r,n}function en(n,t){return n[0]*t[0]+n[1]*t[1]}function wn(n,t){return n[0]===t[0]&&n[1]===t[1]}function zn(n){return Math.hypot(n[0],n[1])}function sn(n,t){let r=n[0]-t[0],u=n[1]-t[1];return r*r+u*u}function vn(n){return Pn(n,zn(n))}function An(n,t){return Math.hypot(n[1]-t[1],n[0]-t[0])}function X(n,t,r){let u=Math.sin(r),o=Math.cos(r),e=n[0]-t[0],i=n[1]-t[1],c=e*o-i*u,v=e*u+i*o;return[c+t[0],v+t[1]]}function cn(n,t,r,u){let o=Math.sin(u),e=Math.cos(u),i=t[0]-r[0],c=t[1]-r[1],v=i*e-c*o,y=i*o+c*e;return n[0]=v+r[0],n[1]=y+r[1],n}function ln(n,t,r){return g(n,k(x(t,n),r))}function _n(n,t,r,u){let o=r[0]-t[0],e=r[1]-t[1];return n[0]=t[0]+o*u,n[1]=t[1]+e*u,n}function mn(n,t,r){return g(n,k(t,r))}var l=[0,0],d=[0,0],S=[0,0];function bn(n,t){let r=mn(n,vn(gn(x(n,g(n,[1,1])))),-t),u=[],o=1/13;for(let e=o;e<=1;e+=o)u.push(X(r,n,j*2*e));return u}function In(n,t,r){let u=[],o=1/r;for(let e=o;e<=1;e+=o)u.push(X(t,n,j*e));return u}function Tn(n,t,r){let u=x(t,r),o=k(u,.5),e=k(u,.51);return[x(n,o),x(n,e),g(n,e),g(n,o)]}function jn(n,t,r,u){let o=[],e=mn(n,t,r),i=1/u;for(let c=i;c<1;c+=i)o.push(X(e,n,j*3*c));return o}function Fn(n,t,r){return[g(n,k(t,r)),g(n,k(t,r*.99)),x(n,k(t,r*.99)),x(n,k(t,r))]}function fn(n,t,r){return n===!1||n===void 0?0:n===!0?Math.max(t,r):n}function Gn(n,t,r){return n.slice(0,10).reduce((u,o)=>{let e=o.pressure;return t&&(e=pn(u,o.distance,r)),(u+e)/2},n[0].pressure)}function On(n,t={}){let{size:r=16,smoothing:u=.5,thinning:o=.5,simulatePressure:e=!0,easing:i=s=>s,start:c={},end:v={},last:y=!1}=t,{cap:m=!0,easing:F=s=>s*(2-s)}=c,{cap:f=!0,easing:h=s=>--s*s*s+1}=v;if(n.length===0||r<=0)return[];let p=n[n.length-1].runningLength,z=fn(c.taper,r,p),A=fn(v.taper,r,p),Y=(r*u)**2,_=[],w=[],Z=Gn(n,e,r),a=un(r,o,n[n.length-1].pressure,i),B,C=n[0].vector,b=n[0].point,G=b,L=b,P=G,D=!1;for(let s=0;s<n.length;s++){let{pressure:K}=n[s],{point:M,vector:I,distance:dn,runningLength:T}=n[s],R=s===n.length-1;if(!R&&p-T<3)continue;o?(e&&(K=pn(Z,dn,r)),a=un(r,o,K,i)):a=r/2,B===void 0&&(B=a);let Sn=T<z?F(T/z):1,kn=p-T<A?h((p-T)/A):1;a=Math.max(.01,a*Math.min(Sn,kn));let $=(R?n[s]:n[s+1]).vector,N=R?1:en(I,$),xn=en(I,C)<0&&!D,nn=N!==null&&N<0;if(xn||nn){V(l,C),U(l,l,a);for(let q=0;q<=1;q+=.07692307692307693)W(d,M,l),cn(d,d,M,j*q),L=[d[0],d[1]],_.push(L),on(S,M,l),cn(S,S,M,j*-q),P=[S[0],S[1]],w.push(P);b=L,G=P,nn&&(D=!0);continue}if(D=!1,R){V(l,I),U(l,l,a),_.push(x(M,l)),w.push(g(M,l));continue}_n(l,$,I,N),V(l,l),U(l,l,a),W(d,M,l),L=[d[0],d[1]],(s<=1||sn(b,L)>Y)&&(_.push(L),b=L),on(S,M,l),P=[S[0],S[1]],(s<=1||sn(G,P)>Y)&&(w.push(P),G=P),Z=K,C=I}let E=[n[0].point[0],n[0].point[1]],H=n.length>1?[n[n.length-1].point[0],n[n.length-1].point[1]]:g(n[0].point,[1,1]),J=[],O=[];if(n.length===1){if(!(z||A)||y)return bn(E,B||a)}else{z||A&&n.length===1||(m?J.push(...In(E,w[0],13)):J.push(...Tn(E,_[0],w[0])));let s=gn(Ln(n[n.length-1].vector));A||z&&n.length===1?O.push(H):f?O.push(...jn(H,s,a,29)):O.push(...Fn(H,s,a))}return _.concat(O,w.reverse(),J)}var hn=[0,0];function an(n){return n!=null&&n>=0}function Rn(n,t={}){let{streamline:r=.5,size:u=16,last:o=!1}=t;if(n.length===0)return[];let e=.15+(1-r)*.85,i=Array.isArray(n[0])?n:n.map(({x:f,y:h,pressure:p=tn})=>[f,h,p]);if(i.length===2){let f=i[1];i=i.slice(0,-1);for(let h=1;h<5;h++)i.push(ln(i[0],f,h/4))}i.length===1&&(i=[...i,[...g(i[0],rn),...i[0].slice(2)]]);let c=[{point:[i[0][0],i[0][1]],pressure:an(i[0][2])?i[0][2]:.25,vector:[...rn],distance:0,runningLength:0}],v=!1,y=0,m=c[0],F=i.length-1;for(let f=1;f<i.length;f++){let h=o&&f===F?[i[f][0],i[f][1]]:ln(m.point,i[f],e);if(wn(m.point,h))continue;let p=An(h,m.point);if(y+=p,f<F&&!v){if(y<u)continue;v=!0}W(hn,m.point,h),m={point:h,pressure:an(i[f][2])?i[f][2]:tn,vector:vn(hn),distance:p,runningLength:y},c.push(m)}return c[0].vector=c[1]?.vector||[0,0],c}function Mn(n,t={}){return On(Rn(n,t),t)}window.__mnGetStroke=Mn;})();
+</script>
+<script>var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});</script>
+<script>
+{
+  const getStroke = window.__mnGetStroke;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const INK = { fine: tok("--hand"), brown: tok("--brown"), quill: tok("--hand"), pencil: tok("--pencil"), highlight: tok("--wash") };
+  const ALPHA = { fine: .86, brown: .86, quill: .9, pencil: .66, highlight: .36 };
+  const HOME = "https://quiquae.github.io/slow-reading/"; // the club's page
+  const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const onSite = location.hostname === "quiquae.github.io" || local;
+  const API = local ? "" : "https://slow-reading-club.creaghfactor.workers.dev"; // the club's shelf and list (Cloudflare)
+  const SITE = onSite && !local ? HOME : (local ? location.origin + location.pathname : HOME);
+  const copyId = (new URLSearchParams(location.search).get("c") || "").match(/^[a-z0-9]{6,12}$/) ? new URLSearchParams(location.search).get("c") : "";
+  const SEED = [{"p":0,"c":54,"pen":"fine","pr":false,"t":1797370576079,"dots":[[-97.3,26.4,1.5215441743261817]],"pts":[[-97,26,0.5],[-90,27,0.5],[-83,27,0.5],[-76,26,0.5],[-69,26,0.5],[-62,27,0.5],[-55,27,0.5],[-48,27,0.5],[-41,26,0.5],[-34,26,0.5],[-27,26,0.5],[-20,27,0.5],[-13,27,0.5],[-6,26,0.5],[1,26,0.5],[8,27,0.5],[15,27,0.5],[22,27,0.5],[29,26,0.5],[36,26,0.5],[43,27,0.5],[50,27,0.5],[58,27,0.5],[65,26,0.5],[72,26,0.5],[79,27,0.5],[86,27,0.5],[93,26,0.5]]},{"p":0,"c":82,"pen":"fine","pr":false,"t":1797370576848,"dots":[[-138.1,26.2,2.0615893340480156]],"pts":[[-138,26,0.5],[-131,27,0.5],[-124,27,0.5],[-117,26,0.5],[-110,26,0.5],[-103,26,0.5],[-96,27,0.5],[-89,26,0.5],[-82,26,0.5],[-75,26,0.5],[-68,27,0.5],[-61,27,0.5],[-54,27,0.5],[-47,26,0.5],[-40,26,0.5],[-33,27,0.5],[-26,27,0.5],[-20,26,0.5],[-13,26,0.5],[-6,27,0.5],[1,27,0.5],[8,27,0.5],[15,27,0.5],[22,26,0.5],[29,26,0.5],[36,27,0.5],[43,27,0.5],[50,26,0.5],[57,26,0.5],[64,27,0.5],[71,27,0.5],[78,27,0.5],[85,26,0.5],[92,26,0.5],[99,27,0.5],[106,27,0.5],[113,27,0.5],[120,26,0.5],[127,26,0.5],[134,27,0.5],[141,27,0.5]]},{"p":0,"c":129,"edge":"r","ex":18,"pen":"note","text":"whose house? not the scullery, not the servants\u2019 attic","ref":{"p":0,"c":65},"rot":0.9,"t":1797370577526,"pts":[[18,0]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578327,"dots":[[-23.9,7.7,1.5212568001432905]],"pts":[[-24,8,0.5],[-24,10,0.5],[-25,12,0.5],[-27,13,0.5],[-29,14,0.5],[-31,14,0.5],[-33,13,0.5],[-34,12,0.5],[-36,10,0.5],[-36,8,0.5],[-36,6,0.5],[-34,4,0.5],[-33,3,0.5],[-31,2,0.5],[-29,2,0.5],[-27,3,0.5],[-26,4,0.5],[-24,6,0.5],[-24,8,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578396,"dots":[[-21.2,9.8,2.0205118983644548]],"pts":[[-21,10,0.5],[-16,11,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578461,"dots":[[-25,15.5,2.1154719975138807]],"pts":[[-25,16,0.5],[-22,20,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578527,"dots":[[-31.8,16.8,1.8812559946765115]],"pts":[[-32,17,0.5],[-33,22,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578596,"dots":[[-37.5,13,1.5594380721952723]],"pts":[[-38,13,0.5],[-42,16,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578660,"dots":[[-38.8,6.2,1.9052727341449653]],"pts":[[-39,6,0.5],[-44,5,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578730,"dots":[[-35,0.5,1.8033626959071345]],"pts":[[-35,0,0.5],[-38,-4,0.5]]},{"p":0,"c":264,"pen":"brown","pr":false,"t":1797370578795,"dots":[[-28.2,30.4,1.5129254706875885]],"pts":[[-28,30,0.5],[-27,25,0.5]]},{"p":0,"c":338,"pen":"brown","pr":false,"t":1797370578862,"dots":[[-22.5,3,1.9333315255162977]],"pts":[[-22,3,0.5],[-18,0,0.5]]},{"p":1,"c":115,"pen":"highlight","pr":false,"t":1797370579350,"pts":[[-142,14,0.5],[-136,14,0.5],[-130,14,0.5],[-124,14,0.5],[-118,14,0.5],[-112,14,0.5],[-106,14,0.5],[-100,14,0.5],[-94,14,0.5],[-88,14,0.5],[-82,14,0.5],[-76,13,0.5],[-70,14,0.5],[-64,14,0.5],[-58,13,0.5],[-52,14,0.5],[-46,14,0.5],[-40,14,0.5],[-34,14,0.5],[-28,14,0.5],[-22,14,0.5],[-16,14,0.5],[-10,14,0.5],[-4,13,0.5],[2,14,0.5],[8,14,0.5],[14,13,0.5],[20,14,0.5],[26,14,0.5],[32,14,0.5],[38,13,0.5],[44,14,0.5],[50,14,0.5],[56,14,0.5],[62,14,0.5],[68,14,0.5],[74,14,0.5],[80,14,0.5],[86,14,0.5],[92,13,0.5],[98,13,0.5],[104,14,0.5],[110,14,0.5],[116,14,0.5],[122,14,0.5],[128,14,0.5],[134,14,0.5],[140,14,0.5],[146,14,0.5],[152,14,0.5]]},{"p":1,"c":97,"edge":"l","ex":-24,"pen":"paraph","t":1797370579350,"pts":[[-231,1]]},{"p":1,"c":147,"edge":"r","ex":18,"pen":"note","text":"she asks, then declines to answer: that is the method","ref":{"p":1,"c":97},"rot":0.4,"t":1797370580093,"pts":[[18,0]]},{"p":1,"c":300,"pen":"pencil","pr":false,"t":1797370580778,"pts":[[14,-2,0.5],[16,-5,0.5],[18,-7,0.5],[21,-8,0.5],[24,-8,0.5],[27,-6,0.5],[29,-4,0.5],[30,-1,0.5],[30,1,0.5],[29,4,0.5],[27,6,0.5],[24,8,0.5],[21,8,0.5],[18,7,0.5],[23,9,0.5],[22,16,0.5],[22,20,0.5]]},{"p":1,"c":300,"pen":"pencil","pr":false,"t":1797370580861,"pts":[[22,27,0.5],[23,29,0.5]]},{"p":1,"c":638,"pen":"brown","pr":false,"t":1797370582393,"dots":[[-270.7,26.4,1.919255331275612]],"pts":[[-271,26,0.5],[-264,27,0.5],[-257,27,0.5],[-250,26,0.5],[-242,26,0.5],[-235,27,0.5],[-228,28,0.5],[-221,27,0.5],[-214,25,0.5],[-207,26,0.5],[-200,27,0.5],[-193,28,0.5],[-186,27,0.5],[-179,25,0.5],[-172,26,0.5],[-165,27,0.5],[-158,28,0.5],[-151,26,0.5],[-144,25,0.5],[-137,26,0.5],[-130,27,0.5],[-123,27,0.5],[-116,26,0.5],[-109,25,0.5],[-102,26,0.5],[-95,27,0.5],[-88,27,0.5],[-81,26,0.5],[-74,26,0.5],[-67,27,0.5],[-59,27,0.5],[-52,27,0.5],[-45,26,0.5],[-38,25,0.5],[-31,26,0.5],[-24,28,0.5],[-17,27,0.5],[-10,26,0.5],[-3,26,0.5],[4,27,0.5],[11,27,0.5],[18,26,0.5],[25,25,0.5],[32,26,0.5],[39,27,0.5],[46,27,0.5],[53,27,0.5],[60,25,0.5],[67,26,0.5],[74,27,0.5],[81,27,0.5],[88,26,0.5],[95,26,0.5],[102,27,0.5],[109,28,0.5],[117,27,0.5],[124,26,0.5],[131,25,0.5],[138,27,0.5],[145,28,0.5],[152,27,0.5],[159,26,0.5],[166,25,0.5],[173,27,0.5],[180,28,0.5],[187,27,0.5],[194,26,0.5],[201,26,0.5],[208,27,0.5],[215,27,0.5],[222,27,0.5],[229,25,0.5],[236,25,0.5],[243,27,0.5],[250,27,0.5],[257,26,0.5],[264,26,0.5]]},{"p":1,"c":601,"pen":"pencil","pr":false,"t":1797370582927,"pts":[[-10,-2,0.5],[-16,1,0.5],[-16,1,0.5],[-16,5,0.5],[-16,9,0.5],[-16,13,0.5],[-16,16,0.5],[-16,20,0.5],[-16,24,0.5],[-16,28,0.5],[-16,32,0.5],[-16,36,0.5],[-16,40,0.5],[-16,44,0.5],[-16,47,0.5],[-16,51,0.5],[-16,55,0.5],[-10,58,0.5]]},{"p":1,"c":749,"edge":"r","ex":18,"pen":"note","text":"Really? three years later A Room of One\u2019s Own says otherwise https://en.wikipedia.org/wiki/A_Room_of_One%27s_Own","ref":{"p":1,"c":697},"rot":0.9,"t":1797370583659,"pts":[[18,0]]},{"p":1,"c":820,"edge":"r","ex":20,"pen":"note","text":"\u2014 or she is hoping the library can make it so","rot":0.9,"t":1797370584259,"pts":[[20,27]]},{"p":1,"c":1036,"pen":"fine","pr":false,"t":1797370585377,"dots":[[-49,1.9,1.625746162195193]],"pts":[[-49,2,0.5],[-40,1,0.5],[-30,-1,0.5],[-19,-3,0.5],[-7,-3,0.5],[5,-2,0.5],[16,-3,0.5],[29,-2,0.5],[39,-1,0.5],[48,1,0.5],[58,2,0.5],[65,6,0.5],[70,7,0.5],[73,10,0.5],[74,14,0.5],[74,16,0.5],[71,19,0.5],[67,22,0.5],[59,23,0.5],[51,25,0.5],[42,27,0.5],[31,28,0.5],[20,29,0.5],[8,30,0.5],[-3,30,0.5],[-15,29,0.5],[-27,28,0.5],[-38,27,0.5],[-47,25,0.5],[-54,23,0.5],[-61,21,0.5],[-65,18,0.5],[-68,15,0.5],[-68,12,0.5],[-66,9,0.5],[-63,7,0.5],[-57,5,0.5],[-49,3,0.5],[-41,1,0.5],[-31,-1,0.5],[-19,-2,0.5]]},{"p":1,"c":1097,"pen":"fine","pr":false,"t":1797370586260,"dots":[[-92.1,2.3,1.8749904650772151]],"pts":[[-92,2,0.5],[-77,1,0.5],[-61,-1,0.5],[-43,-2,0.5],[-23,-2,0.5],[-4,-3,0.5],[16,-3,0.5],[35,-2,0.5],[53,0,0.5],[69,0,0.5],[83,3,0.5],[94,6,0.5],[104,7,0.5],[109,10,0.5],[111,14,0.5],[110,15,0.5],[105,19,0.5],[97,21,0.5],[86,24,0.5],[73,26,0.5],[58,27,0.5],[40,29,0.5],[22,29,0.5],[3,30,0.5],[-17,29,0.5],[-37,29,0.5],[-55,28,0.5],[-73,27,0.5],[-88,26,0.5],[-101,23,0.5],[-111,21,0.5],[-118,18,0.5],[-123,16,0.5],[-123,12,0.5],[-119,10,0.5],[-113,7,0.5],[-104,4,0.5],[-92,2,0.5],[-78,1,0.5],[-61,-1,0.5],[-44,-2,0.5]]},{"p":1,"c":1047,"edge":"r","ex":18,"pen":"note","text":"no laws, she says, but the canon walks in anyway","ref":{"p":1,"c":1029},"rot":-0.9,"t":1797370586942,"pts":[[18,0]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370587710,"dots":[[50.2,7.8,1.6140091274507415]],"pts":[[50,8,0.5],[50,6,0.5],[49,5,0.5],[48,3,0.5],[47,2,0.5],[45,1,0.5],[44,0,0.5],[41,-1,0.5],[39,-2,0.5],[37,-2,0.5],[34,-2,0.5],[31,-2,0.5],[29,-2,0.5],[27,-1,0.5],[24,0,0.5],[23,1,0.5],[21,2,0.5],[20,3,0.5],[19,5,0.5],[18,6,0.5],[18,8,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370587778,"dots":[[17.8,7.8,2.162417250789269],[76.6,6.7,1.698815836559143],[63.8,10.1,1.775391418377717]],"pts":[[18,8,0.5],[50,8,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370587957,"dots":[[26.8,6.8,1.9431934678495888]],"pts":[[27,7,0.5],[30,0,0.5],[38,0,0.5],[41,7,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370588197,"dots":[[50.2,6,1.83206216484528]],"pts":[[50,6,0.5],[56,2,0.5],[59,4,0.5],[57,8,0.5],[51,8,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370588410,"dots":[[23.2,7.8,1.8051192809664478]],"pts":[[23,8,0.5],[22,12,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370588608,"dots":[[30.4,7.8,1.5336964342937558]],"pts":[[30,8,0.5],[30,12,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370588824,"dots":[[39.4,7.8,1.5675347020642543]],"pts":[[39,8,0.5],[39,12,0.5]]},{"p":2,"c":382,"pen":"fine","pr":false,"t":1797370589030,"dots":[[45.7,7.8,1.7544272205058467]],"pts":[[46,8,0.5],[45,12,0.5]]},{"p":2,"c":227,"edge":"r","ex":18,"pen":"note","text":"a bestiary of books","ref":{"p":2,"c":190},"rot":-0.8,"t":1797370589692,"pts":[[18,0]]},{"p":2,"c":382,"edge":"r","ex":20,"pen":"note","text":"(I read like the tortoise)","rot":0,"t":1797370590308,"pts":[[20,2]]},{"p":4,"c":188,"pen":"highlight","pr":false,"t":1797370590860,"pts":[[-180,13,0.5],[-174,13,0.5],[-168,14,0.5],[-162,14,0.5],[-156,13,0.5],[-150,14,0.5],[-144,13,0.5],[-138,14,0.5],[-132,14,0.5],[-126,14,0.5],[-120,14,0.5],[-114,14,0.5],[-108,14,0.5],[-102,14,0.5],[-96,14,0.5],[-90,14,0.5],[-84,13,0.5],[-78,14,0.5],[-72,14,0.5],[-66,14,0.5],[-60,14,0.5],[-54,14,0.5],[-48,13,0.5],[-42,13,0.5],[-36,14,0.5],[-30,14,0.5],[-24,13,0.5],[-18,14,0.5],[-12,14,0.5],[-6,14,0.5],[0,14,0.5],[6,14,0.5],[12,14,0.5],[18,14,0.5],[24,14,0.5],[30,14,0.5],[36,13,0.5],[42,14,0.5],[48,14,0.5],[54,14,0.5],[60,14,0.5],[66,14,0.5],[72,13,0.5],[78,14,0.5],[84,13,0.5],[90,13,0.5],[96,14,0.5],[102,14,0.5],[108,14,0.5],[114,14,0.5],[120,13,0.5],[126,14,0.5],[132,13,0.5],[138,13,0.5],[144,14,0.5],[150,14,0.5],[156,14,0.5],[162,13,0.5],[168,13,0.5],[174,14,0.5],[175,14,0.5]]},{"p":4,"c":165,"edge":"l","ex":-24,"pen":"paraph","t":1797370590860,"pts":[[-169,1]]},{"p":4,"c":203,"pen":"brown","pr":false,"t":1797370591977,"dots":[[-44.3,1.9,2.0186880964680682]],"pts":[[-44,2,0.5],[-38,0,0.5],[-31,-1,0.5],[-23,-2,0.5],[-14,-3,0.5],[-6,-3,0.5],[3,-3,0.5],[11,-2,0.5],[20,-1,0.5],[27,1,0.5],[32,3,0.5],[38,5,0.5],[42,7,0.5],[44,11,0.5],[46,13,0.5],[45,16,0.5],[43,18,0.5],[39,21,0.5],[34,23,0.5],[29,25,0.5],[21,27,0.5],[15,29,0.5],[6,29,0.5],[-3,30,0.5],[-11,30,0.5],[-20,29,0.5],[-27,29,0.5],[-36,27,0.5],[-42,25,0.5],[-48,23,0.5],[-52,21,0.5],[-55,18,0.5],[-57,15,0.5],[-58,12,0.5],[-56,9,0.5],[-54,7,0.5],[-50,5,0.5],[-44,3,0.5],[-38,1,0.5],[-30,-1,0.5],[-23,-2,0.5]]},{"p":4,"c":146,"pen":"quill","pr":false,"t":1797370593393,"dots":[[-30.2,22.7,1.6053997501689259]],"pts":[[-30,23,0.5],[-31,21,0.5],[-33,21,0.5],[-35,22,0.5],[-37,21,0.5],[-39,21,0.5],[-41,21,0.5],[-43,20,0.5],[-45,20,0.5],[-46,20,0.5],[-48,21,0.5],[-50,21,0.5],[-51,21,0.5],[-53,20,0.5],[-53,18,0.5],[-54,16,0.5],[-53,14,0.5],[-51,14,0.5],[-50,14,0.5],[-49,12,0.5],[-50,11,0.5],[-51,12,0.5],[-52,11,0.5],[-53,10,0.5],[-53,7,0.5],[-53,5,0.5],[-53,3,0.5],[-52,2,0.5],[-50,1,0.5],[-48,1,0.5],[-47,2,0.5],[-45,4,0.5],[-44,5,0.5],[-42,4,0.5],[-40,3,0.5],[-39,3,0.5],[-36,1,0.5],[-34,1,0.5],[-32,0,0.5],[-31,-1,0.5],[-29,-3,0.5],[-28,-4,0.5],[-26,-3,0.5],[-25,-1,0.5],[-24,1,0.5],[-24,2,0.5],[-22,2,0.5],[-20,2,0.5],[-18,2,0.5],[-16,2,0.5],[-14,3,0.5],[-12,4,0.5],[-10,5,0.5],[-11,7,0.5],[-10,9,0.5],[-11,10,0.5],[-12,10,0.5],[-14,10,0.5],[-18,10,0.5],[-20,9,0.5],[-21,9,0.5],[-23,8,0.5],[-24,10,0.5],[-24,12,0.5],[-23,14,0.5],[-24,15,0.5],[-25,17,0.5],[-27,19,0.5],[-27,21,0.5],[-28,22,0.5],[-30,22,0.5]]},{"p":4,"c":222,"edge":"r","ex":18,"pen":"note","text":"judge as a fellow criminal, not from the bench","ref":{"p":4,"c":187},"rot":-0.4,"t":1797370594058,"pts":[[18,0]]},{"p":4,"c":260,"pen":"fine","pr":false,"t":1797370594927,"dots":[[-88.1,26.1,2.15794072038209]],"pts":[[-88,26,0.5],[-81,27,0.5],[-74,26,0.5],[-67,26,0.5],[-60,26,0.5],[-53,26,0.5],[-46,27,0.5],[-40,27,0.5],[-33,26,0.5],[-26,27,0.5],[-19,26,0.5],[-12,27,0.5],[-5,26,0.5],[2,26,0.5],[9,26,0.5],[16,26,0.5],[23,27,0.5],[30,26,0.5],[37,26,0.5],[44,27,0.5],[51,27,0.5],[58,26,0.5],[64,26,0.5],[71,26,0.5],[78,26,0.5],[85,26,0.5],[92,26,0.5]]},{"p":4,"c":334,"pen":"fine","pr":false,"t":1797370595462,"dots":[[-90.1,-1.9,1.834527383850522]],"pts":[[-90,-2,0.5],[-83,-2,0.5],[-77,-2,0.5],[-70,-1,0.5],[-63,-1,0.5],[-56,-2,0.5],[-49,-2,0.5],[-43,-2,0.5],[-36,-2,0.5],[-29,-2,0.5],[-22,-2,0.5],[-16,-2,0.5],[-9,-1,0.5],[-2,-2,0.5],[5,-2,0.5],[12,-2,0.5],[18,-1,0.5],[25,-2,0.5],[32,-2,0.5],[39,-2,0.5],[45,-2,0.5],[52,-2,0.5],[59,-1,0.5],[66,-1,0.5],[73,-1,0.5],[79,-2,0.5],[86,-2,0.5]]},{"p":4,"c":299,"pen":"fine","pr":false,"t":1797370595621,"dots":[[616,-35.2,2.113303570050312]],"pts":[[616,-35,0.5],[617,-19,0.5]]},{"p":4,"c":299,"pen":"fine","pr":false,"t":1797370595787,"dots":[[616.5,-13.2,1.99485267216409]],"pts":[[617,-13,0.5],[617,-12,0.5]]},{"p":4,"c":299,"edge":"r","ex":18,"pen":"note","text":"so every reader is a writer who stopped? I\u2019m not sure","ref":{"p":4,"c":250},"rot":-0.4,"t":1797370596492,"pts":[[618,-31]]},{"p":16,"c":839,"pen":"quill","pr":false,"t":1797370597610,"dots":[[10.1,-1,1.9698716902927513]],"pts":[[10,-1,0.5],[14,0,0.5],[15,2,0.5],[15,3,0.5],[15,5,0.5],[15,6,0.5],[16,8,0.5],[16,9,0.5],[16,11,0.5],[16,12,0.5],[16,14,0.5],[16,15,0.5],[16,16,0.5],[16,18,0.5],[16,19,0.5],[16,21,0.5],[16,22,0.5],[16,24,0.5],[19,25,0.5],[22,27,0.5],[25,28,0.5],[22,30,0.5],[19,31,0.5],[16,32,0.5],[16,34,0.5],[16,35,0.5],[16,37,0.5],[16,38,0.5],[16,40,0.5],[16,41,0.5],[16,43,0.5],[15,44,0.5],[15,46,0.5],[15,47,0.5],[15,48,0.5],[15,50,0.5],[15,51,0.5],[15,53,0.5],[14,54,0.5],[14,56,0.5],[10,57,0.5]]},{"p":16,"c":839,"pen":"quill","pr":false,"t":1797370597780,"dots":[[34,34.1,1.577848683172383]],"pts":[[34,34,0.5],[34,22,0.5],[42,34,0.5],[42,21,0.5]]},{"p":16,"c":839,"pen":"quill","pr":false,"t":1797370598063,"dots":[[47,34.1,1.9411748328650433]],"pts":[[47,34,0.5],[47,21,0.5],[53,22,0.5],[54,26,0.5],[48,28,0.5],[55,30,0.5],[55,34,0.5],[47,34,0.5]]},{"p":17,"c":198,"pen":"brown","pr":false,"t":1797370599310,"dots":[[-209.2,26.9,1.6980556003288776]],"pts":[[-209,27,0.5],[-202,27,0.5],[-195,27,0.5],[-188,26,0.5],[-181,26,0.5],[-174,26,0.5],[-167,28,0.5],[-160,27,0.5],[-154,26,0.5],[-147,26,0.5],[-140,27,0.5],[-133,27,0.5],[-126,27,0.5],[-119,26,0.5],[-112,26,0.5],[-105,27,0.5],[-98,27,0.5],[-91,26,0.5],[-84,26,0.5],[-77,26,0.5],[-70,27,0.5],[-63,27,0.5],[-56,26,0.5],[-49,26,0.5],[-42,26,0.5],[-35,27,0.5],[-28,27,0.5],[-21,26,0.5],[-14,26,0.5],[-7,26,0.5],[0,27,0.5],[6,27,0.5],[13,26,0.5],[20,26,0.5],[27,27,0.5],[34,27,0.5],[41,27,0.5],[48,26,0.5],[55,26,0.5],[62,27,0.5],[69,27,0.5],[76,27,0.5],[83,26,0.5],[90,26,0.5],[97,27,0.5],[104,27,0.5],[111,26,0.5],[118,26,0.5],[125,26,0.5],[132,27,0.5],[139,27,0.5],[146,27,0.5],[153,26,0.5],[160,26,0.5],[166,27,0.5],[173,27,0.5],[180,26,0.5],[187,25,0.5],[194,27,0.5],[201,27,0.5],[208,27,0.5]]},{"p":17,"c":223,"pen":"brown","pr":false,"t":1797370599496,"dots":[[-2,26.4,1.6441584737420343]],"pts":[[-2,26,0.5],[4,27,0.5],[10,27,0.5]]},{"p":17,"c":232,"pen":"brown","pr":false,"t":1797370599995,"dots":[[-78.8,26.3,2.162556314605663]],"pts":[[-79,26,0.5],[-72,27,0.5],[-65,27,0.5],[-58,26,0.5],[-51,26,0.5],[-44,26,0.5],[-37,27,0.5],[-30,27,0.5],[-23,26,0.5],[-16,26,0.5],[-9,26,0.5],[-2,27,0.5],[5,26,0.5],[12,26,0.5],[19,26,0.5],[26,27,0.5],[33,28,0.5],[40,26,0.5],[47,26,0.5],[54,26,0.5],[61,27,0.5],[68,27,0.5]]},{"p":17,"c":223,"edge":"r","ex":18,"pen":"note","text":"Really? nothing?","ref":{"p":17,"c":193},"rot":0,"t":1797370600727,"pts":[[26,0]]},{"p":17,"c":70,"edge":"r","ex":20,"pen":"note","text":"Two defences of reading pull against each other here. One is free: no laws, no authorities, every reader equal in the library. The other is severe: read as an accomplice, then judge with the utmost severity, so that masterpieces are helped into the world. The free reader and the severe judge are not obviously the same person. Perhaps the essay\u2019s answer is time: read freely first, judge later. Is slow reading the space between the two?","rot":-0.2,"t":1797370601675,"pts":[[20,4]]},{"p":17,"c":1014,"pen":"highlight","pr":false,"t":1797370602243,"pts":[[-90,14,0.5],[-84,14,0.5],[-78,14,0.5],[-72,14,0.5],[-66,14,0.5],[-60,14,0.5],[-54,13,0.5],[-48,14,0.5],[-42,14,0.5],[-36,14,0.5],[-30,14,0.5],[-24,14,0.5],[-18,14,0.5],[-12,14,0.5],[-6,13,0.5],[0,14,0.5],[6,13,0.5],[12,14,0.5],[18,14,0.5],[24,14,0.5],[30,13,0.5],[36,14,0.5],[42,14,0.5],[48,14,0.5],[54,14,0.5],[60,13,0.5],[66,13,0.5],[72,14,0.5],[78,13,0.5],[84,14,0.5],[87,14,0.5]]},{"p":17,"c":1003,"edge":"l","ex":-24,"pen":"paraph","t":1797370602243,"pts":[[-260,1]]},{"p":17,"c":971,"pen":"quill","pr":false,"t":1797370603862,"dots":[[-30.3,22.2,1.8312585704729138]],"pts":[[-30,22,0.5],[-31,21,0.5],[-33,21,0.5],[-36,21,0.5],[-37,22,0.5],[-39,21,0.5],[-42,21,0.5],[-44,21,0.5],[-45,20,0.5],[-46,20,0.5],[-48,21,0.5],[-50,22,0.5],[-52,21,0.5],[-53,20,0.5],[-53,18,0.5],[-53,16,0.5],[-53,14,0.5],[-51,13,0.5],[-49,14,0.5],[-48,12,0.5],[-50,11,0.5],[-51,12,0.5],[-53,11,0.5],[-53,10,0.5],[-53,7,0.5],[-54,5,0.5],[-53,3,0.5],[-52,2,0.5],[-50,1,0.5],[-48,1,0.5],[-46,3,0.5],[-45,4,0.5],[-43,4,0.5],[-42,4,0.5],[-40,2,0.5],[-39,2,0.5],[-37,2,0.5],[-34,1,0.5],[-33,1,0.5],[-31,-1,0.5],[-30,-2,0.5],[-28,-4,0.5],[-26,-3,0.5],[-25,-1,0.5],[-25,0,0.5],[-24,2,0.5],[-22,2,0.5],[-20,2,0.5],[-18,2,0.5],[-16,3,0.5],[-13,3,0.5],[-12,4,0.5],[-11,5,0.5],[-11,7,0.5],[-10,9,0.5],[-11,9,0.5],[-12,10,0.5],[-14,10,0.5],[-18,10,0.5],[-19,10,0.5],[-22,9,0.5],[-23,9,0.5],[-24,10,0.5],[-24,12,0.5],[-24,13,0.5],[-25,16,0.5],[-25,17,0.5],[-27,18,0.5],[-27,21,0.5],[-28,22,0.5],[-30,22,0.5]]},{"p":17,"c":1025,"edge":"r","ex":18,"pen":"note","text":"the only answer she gives, and the right one","ref":{"p":17,"c":1003},"rot":-0.7,"t":1797370604609,"pts":[[210,0]]}];
+  let base = SEED, ins = "", hands = 1, copyKey = "";
+  try { // a copy passed by link carries its marks in the address
+    const h = location.hash;
+    if (h.startsWith("#c=")) { const d = JSON.parse(LZString.decompressFromEncodedURIComponent(h.slice(3)) || "null");
+      if (d && Array.isArray(d.m)) { base = d.m; ins = String(d.i || "").slice(0, 300); hands = +d.h || 2; copyKey = ":" + h.length + h.slice(-16); } }
+  } catch (_) {}
+  if (copyId) { base = []; copyKey = ":" + copyId; } // a saved copy: its marks arrive from the club's shelf below
+  const KEY = "src-woolf-1926-v1" + copyKey;
+  const leaf = document.getElementById("leaf"), text = document.getElementById("text"), svg = document.getElementById("ink");
+  const paras = [...text.querySelectorAll("p")];
+  { const g = document.createElement("div"); g.className = "ghost"; g.setAttribute("aria-hidden", "true"); g.inert = true;
+    const t = text.cloneNode(true); t.removeAttribute("id"); t.querySelectorAll("[data-i]").forEach((p) => p.removeAttribute("data-i"));
+    g.appendChild(t); leaf.insertBefore(g, leaf.firstChild); }
+  let marks = [], drawing = false, pen = "fine", cur = null;
+  try { marks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { marks = []; }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (_) {} };
+
+  svg.innerHTML = `<defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+  </defs><g id="marks"></g><path id="live"/>`;
+  const layer = svg.querySelector("#marks"), live = svg.querySelector("#live");
+
+  const toPath = (poly) => {
+    if (!poly.length) return "";
+    let d = `M${poly[0][0].toFixed(1)} ${poly[0][1].toFixed(1)} Q`;
+    for (let i = 0; i < poly.length; i++) {
+      const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length];
+      d += ` ${x0.toFixed(1)} ${y0.toFixed(1)} ${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2).toFixed(1)}`;
+    }
+    return d + " Z";
+  };
+  const smooth = (pts, k = 2) => pts.map((p, i) => {
+    let sx = 0, sy = 0, c = 0;
+    for (let j = Math.max(0, i - k); j <= Math.min(pts.length - 1, i + k); j++) { sx += pts[j][0]; sy += pts[j][1]; c++; }
+    return [sx / c, sy / c, p[2]];
+  });
+  function quill(pts) {
+    const ps = smooth(pts), a = -40 * Math.PI / 180, w = 3.6, nx = Math.cos(a) * w, ny = Math.sin(a) * w;
+    let d = "";
+    for (let i = 0; i < ps.length - 1; i++) {
+      const [x0, y0] = ps[i], [x1, y1] = ps[i + 1];
+      d += `M${x0 - nx} ${y0 - ny}L${x0 + nx} ${y0 + ny}L${x1 + nx} ${y1 + ny}L${x1 - nx} ${y1 - ny}Z`;
+    }
+    return d + toPath(getStroke(ps, { size: 1.1, thinning: 0, smoothing: .5, streamline: .4 }));
+  }
+  function strokeD(p, pts, pressure) {
+    if (p === "quill") return quill(pts);
+    if (p === "highlight") { // a chisel-tipped marker held flat: square ends, even width
+      const ps = smooth(pts, 3), h = 5.6;
+      let d = "";
+      for (let i = 0; i < ps.length - 1; i++) {
+        const [x0, y0] = ps[i], [x1, y1] = ps[i + 1];
+        d += `M${x0} ${y0 - h}L${x1} ${y1 - h}L${x1} ${y1 + h}L${x0} ${y0 + h}Z`;
+      }
+      return d;
+    }
+    const sim = !pressure;
+    return toPath(getStroke(pts, p === "pencil"
+      ? { size: 2.2, thinning: .25, smoothing: .5, streamline: .45, simulatePressure: sim, start: { taper: 4 }, end: { taper: 4 } }
+      : { size: 2.9, thinning: .55, smoothing: .62, streamline: pressure ? .45 : .62, simulatePressure: sim, start: { taper: 7, cap: true }, end: { taper: 12, cap: true } }));
+  }
+
+  // A mark belongs to a character in a paragraph, so it follows its words through any edition.
+  function caretAt(x, y) {
+    if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); return c && { node: c.offsetNode, off: c.offset }; }
+    if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); return r && { node: r.startContainer, off: r.startOffset }; }
+    return null;
+  }
+  function charIndex(p, node, off) {
+    let n = 0; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { if (w.currentNode === node) return n + off; n += w.currentNode.data.length; }
+    return null;
+  }
+  function rectAt(p, idx) {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n = 0;
+    while (w.nextNode()) {
+      const t = w.currentNode, len = t.data.length;
+      if (idx <= n + len) {
+        const r = document.createRange(), o = Math.max(0, Math.min(len - 1, idx - n));
+        r.setStart(t, o); r.setEnd(t, Math.min(len, o + 1));
+        return r.getClientRects()[0] || r.getBoundingClientRect();
+      }
+      n += len;
+    }
+    return p.getBoundingClientRect();
+  }
+  function anchorFor(cx, cy) {
+    let best = paras[0], bd = Infinity;
+    for (const p of paras) { const r = p.getBoundingClientRect(); const d = cy < r.top ? r.top - cy : cy > r.bottom ? cy - r.bottom : 0; if (d < bd) { bd = d; best = p; } }
+    const r = best.getBoundingClientRect();
+    const c = caretAt(Math.min(Math.max(cx, r.left + 2), r.right - 2), Math.min(Math.max(cy, r.top + 2), r.bottom - 2));
+    let idx = c && best.contains(c.node) ? charIndex(best, c.node, c.off) : 0;
+    return { p: +best.dataset.i, c: idx == null ? 0 : idx };
+  }
+  const origin = () => { const r = leaf.getBoundingClientRect(); return { x: r.left, y: r.top }; };
+
+  const CAP = '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  const colX = (m, sc, fallback) => { if (!m.edge) return fallback; const t = text.getBoundingClientRect(), o = origin(); return (m.edge === "r" ? t.right : t.left) - o.x + m.ex * sc; };
+  const curFs = () => parseFloat(getComputedStyle(text).fontSize) || 20;
+  let printing = false;
+  const edgeOf = (xLeaf) => { const t = text.getBoundingClientRect(), o = origin(), l = t.left - o.x, r = t.right - o.x; return xLeaf > r ? { edge: "r", ex: Math.round(xLeaf - r) } : xLeaf < l ? { edge: "l", ex: Math.round(xLeaf - l) } : {}; };
+  const openSlips = {};
+  const keepOnLeaf = (el) => { el.style.marginLeft = "0px"; const over = el.offsetLeft + el.offsetWidth - (leaf.clientWidth - 10); if (el.classList.contains("open") && over > 0) el.style.marginLeft = -over + "px"; };
+  // links in notes: https only, shown by their site's name
+  const linkify = (t) => t.split(/(https:\/\/[^\s<>"]+)/g).filter(Boolean).map((part) => {
+    if (!/^https:\/\//.test(part)) return document.createTextNode(part);
+    let u; try { u = new URL(part.replace(/[.,;:!?)]+$/, "")); } catch (_) { return document.createTextNode(part); }
+    const a = document.createElement("a"); a.href = u.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = u.hostname.replace(/^www\./, "") + " ↗"; return a; });
+  const capAt = (cls, x, y) => { const n = document.createElement("span"); n.className = cls; n.innerHTML = CAP; n.style.left = x + "px"; n.style.top = y + "px"; notesEl.appendChild(n); return n; };
+  const wordStart = (ref) => { const t = paras[ref.p].textContent; let c = Math.min(ref.c, t.length - 1); while (c > 0 && !/\s/.test(t[c - 1])) c--; return c; };
+  const refAt = (ref) => { const o = origin(), rr = rectAt(paras[ref.p], wordStart(ref)); return capAt("capref", rr.left - o.x - 5, rr.top - o.y - 3); };
+  const dotsD = (dots) => dots.map(([x, y, r]) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`).join("");
+
+  // A quiet scratch of nib on paper, louder the faster you write.
+  let ac = null, scratch = null;
+  function startScratch() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const len = ac.sampleRate, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.random());
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = pen === "pencil" ? 1700 : 3200; bp.Q.value = .8;
+      const g = ac.createGain(); g.gain.value = 0;
+      src.connect(bp).connect(g).connect(ac.destination); src.start();
+      scratch = { src, g };
+    } catch (_) { scratch = null; }
+  }
+  function scratchSpeed(v) { if (scratch && ac) scratch.g.gain.setTargetAtTime(Math.min(.035, v * .012), ac.currentTime, .03); }
+  function stopScratch() { if (scratch) { try { scratch.g.gain.setTargetAtTime(0, ac.currentTime, .04); const s0 = scratch.src; setTimeout(() => s0.stop(), 200); } catch (_) {} scratch = null; } }
+
+  const notesEl = document.getElementById("notes");
+  const gapsEl = document.getElementById("gaps");
+  function placeBands() { // the desk between leaves is drawn outside the printed text so it stays clean
+    const lt = leaf.getBoundingClientRect().top;
+    gapsEl.replaceChildren(...[...text.querySelectorAll(".gap")].map((g) => { const i = document.createElement("i"); i.style.top = (g.getBoundingClientRect().top - lt + 62) + "px"; return i; }));
+  }
+  // On paper, each mark rides inside its own paragraph, so page breaks carry it along.
+  function pinToParas() {
+    const o = origin(), groups = new Map();
+    const get = (i) => { if (!groups.has(i)) { const r = paras[i].getBoundingClientRect(), box = document.createElement("span"); box.className = "pmk"; box.setAttribute("aria-hidden", "true");
+      const sv = document.createElementNS(SVGNS, "svg"), g = document.createElementNS(SVGNS, "g"); sv.setAttribute("class", "pmsvg"); g.setAttribute("transform", `translate(${-(r.left - o.x)} ${-(r.top - o.y)})`);
+      sv.appendChild(g); box.appendChild(sv); groups.set(i, { box, g, dx: r.left - o.x, dy: r.top - o.y }); } return groups.get(i); };
+    for (const el of [...layer.children]) if (el.dataset.p != null) get(el.dataset.p).g.appendChild(el);
+    for (const el of [...notesEl.children]) if (el.dataset.p != null) { const G = get(el.dataset.p); el.style.left = (parseFloat(el.style.left) - G.dx) + "px"; el.style.top = (parseFloat(el.style.top) - G.dy) + "px"; G.box.appendChild(el); }
+    for (const [i, G] of groups) paras[i].appendChild(G.box);
+  }
+  function render() {
+    document.querySelectorAll(".pmk").forEach((e) => e.remove());
+    placeBands();
+    layer.replaceChildren(); notesEl.replaceChildren();
+    const o = origin();
+    const all = base.concat(marks), fsNow = curFs();
+    for (let k = 0; k < all.length; k++) {
+      const m = all[k], old = k < base.length; // earlier readers' ink has faded a little
+      const p = paras[m.p]; if (!p) continue;
+      const r = rectAt(p, m.c), ax = r.left - o.x, ay = r.top - o.y;
+      const sc = fsNow / (m.fs || 20), P = sc === 1 ? m.pts : m.pts.map(([x, y, pr]) => [x * sc, y * sc, pr]); // marks keep to the words at any type size
+      if (m.pen === "paraph") {
+        const pc = capAt("paraph", colX(m, sc, P[0][0] + ax), P[0][1] + ay + 2); if (old) pc.style.opacity = .65; pc.dataset.p = m.p; continue;
+      }
+      if (m.pen === "note") {
+        const n = document.createElement("div"); n.className = "note"; const pm = document.createElement("span"); pm.className = "npm"; pm.innerHTML = CAP; n.append(pm, ...linkify(m.text));
+        if (m.ref && paras[m.ref.p]) refAt(m.ref).dataset.p = m.ref.p; // the matching mark in the text
+        if (m.text.length > 160) { // a slip: the first words show; open it to read the rest
+          const sl = document.createElement("button"); sl.className = "slip"; sl.type = "button"; sl.setAttribute("aria-expanded", "false");
+          const pm2 = document.createElement("span"); pm2.className = "npm"; pm2.innerHTML = CAP;
+          const body = document.createElement("span"), more = document.createElement("span"); more.className = "more";
+          const short = m.text.slice(0, 120).replace(/\s+\S*$/, "") + " …";
+          const show = (open) => { sl.classList.toggle("open", open); sl.setAttribute("aria-expanded", open); body.replaceChildren(...linkify(open ? m.text : short)); more.textContent = open ? "fold" : "unfold"; };
+          sl.append(pm2, body, more); show(printing || !!openSlips[m.t]);
+          sl.onclick = (e) => { if (e.target.closest("a")) return; const o = !sl.classList.contains("open"); openSlips[m.t] = o; show(o); keepOnLeaf(sl); };
+          sl.style.left = colX(m, sc, P[0][0] + ax) + "px"; sl.style.top = (P[0][1] + ay) + "px"; sl.style.transform = `rotate(${m.rot || 0}deg)`;
+          sl.dataset.p = m.p; notesEl.appendChild(sl); continue;
+        }
+        n.style.left = colX(m, sc, P[0][0] + ax) + "px"; n.style.top = (P[0][1] + ay) + "px"; n.style.transform = `rotate(${m.rot || 0}deg)`; if (old) n.style.opacity = .72;
+        n.dataset.p = m.p; notesEl.appendChild(n); continue;
+      }
+      const path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("d", strokeD(m.pen, P.map(([x, y, pr]) => [x + ax, y + ay, pr]), m.pr) + (m.dots ? dotsD(m.dots.map(([x, y, r]) => [x * sc + ax, y * sc + ay, r])) : ""));
+      path.setAttribute("fill", INK[m.pen]);
+      if (m.pen === "pencil") path.setAttribute("filter", "url(#grain)");
+      else if (m.pen !== "highlight") path.setAttribute("filter", "url(#rough)");
+      if (m.pen === "highlight") { path.setAttribute("stroke", INK.highlight); path.setAttribute("stroke-width", "3"); path.setAttribute("stroke-linejoin", "round"); }
+      path.style.opacity = ALPHA[m.pen] * (old ? .8 : 1);
+      if (m.wet) { path.style.opacity = Math.min(1, ALPHA[m.pen] + .08); path.style.transition = "opacity 1.8s ease"; requestAnimationFrame(() => setTimeout(() => path.style.opacity = ALPHA[m.pen], 60)); delete m.wet; }
+      path.dataset.p = m.p; layer.appendChild(path);
+    }
+    if (printing) pinToParas();
+  }
+
+  const inMargin = (e) => { const r = text.getBoundingClientRect(); return e.clientX < r.left - 6 || e.clientX > r.right + 6; };
+  leaf.addEventListener("pointerdown", (e) => {
+    if (e.button > 0 || e.target.closest(".pen,#hl,#nt,.slip,.note a,.pass")) return;
+    if (!drawing && !(e.pointerType !== "touch" && inMargin(e))) return; // margins take ink straight away
+    if (e.target.closest(".notein")) return;
+    e.preventDefault();
+    const o = origin();
+    if (pen === "note") { openNote(e.clientX - o.x, e.clientY - o.y); return; }
+    leaf.setPointerCapture(e.pointerId);
+    begin(e);
+  });
+  function begin(e) {
+    const o = origin();
+    cur = { pts: [[e.clientX - o.x, e.clientY - o.y, e.pressure || .5]], pr: e.pointerType === "pen", ts: [performance.now()] };
+    if (pen !== "highlight") startScratch();
+    live.setAttribute("fill", INK[pen]); live.style.opacity = ALPHA[pen];
+    if (pen === "highlight") { live.setAttribute("stroke", INK.highlight); live.setAttribute("stroke-width", "3"); live.setAttribute("stroke-linejoin", "round"); } else live.removeAttribute("stroke");
+    if (pen === "pencil") live.setAttribute("filter", "url(#grain)"); else if (pen === "highlight") live.removeAttribute("filter"); else live.setAttribute("filter", "url(#rough)");
+  }
+  leaf.addEventListener("pointermove", (e) => {
+    if (!cur) return;
+    const o = origin(), evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const v of evs) { cur.pts.push([v.clientX - o.x, v.clientY - o.y, v.pressure || .5]); cur.ts.push(performance.now()); }
+    const n = cur.pts.length;
+    if (n > 3) { const a = cur.pts[n - 4], b = cur.pts[n - 1]; scratchSpeed(Math.hypot(b[0] - a[0], b[1] - a[1]) / Math.max(1, cur.ts[n - 1] - cur.ts[n - 4])); }
+    live.setAttribute("d", strokeD(pen, cur.pts, cur.pr));
+  });
+  const finish = () => {
+    if (!cur) return;
+    const { pts, pr, ts } = cur; cur = null; live.setAttribute("d", ""); stopScratch();
+    if (pts.length < 2) return;
+    const o = origin(), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2 + o.x, cy = (Math.min(...ys) + Math.max(...ys)) / 2 + o.y;
+    const a = anchorFor(cx, cy), r = rectAt(paras[a.p], a.c), ax = r.left - o.x, ay = r.top - o.y;
+    const rel = ([x, y]) => [Math.round((x - ax) * 10) / 10, Math.round((y - ay) * 10) / 10];
+    const dots = [];
+    if (pen === "fine" || pen === "brown" || pen === "quill") {
+      const [x0, y0] = pts[0]; const [sx, sy] = rel([x0, y0]); dots.push([sx, sy, 1.5 + Math.random() * .7]); // ink pools where the nib lands
+      const n = pts.length, k = Math.max(0, n - 4), dx = pts[n - 1][0] - pts[k][0], dy = pts[n - 1][1] - pts[k][1];
+      const v = Math.hypot(dx, dy) / Math.max(1, ts[n - 1] - ts[k]);
+      if (v > 1.1) { // a quick flick throws a few droplets onward
+        const ux = dx / (Math.hypot(dx, dy) || 1), uy = dy / (Math.hypot(dx, dy) || 1);
+        for (let i = 0, c = 2 + Math.floor(Math.random() * 3); i < c; i++) {
+          const dist = 6 + Math.random() * 22, side = (Math.random() - .5) * 10;
+          const [px, py] = rel([pts[n - 1][0] + ux * dist - uy * side, pts[n - 1][1] + uy * dist + ux * side]);
+          dots.push([px, py, .5 + Math.random() * 1.3]);
+        }
+      }
+    }
+    marks.push({ fs: curFs(), ...a, pen, pr, t: Date.now(), wet: true, dots: dots.length ? dots : undefined, pts: pts.map(([x, y, p]) => [Math.round(x - ax), Math.round(y - ay), Math.round(p * 100) / 100]) });
+    render(); persist();
+  };
+  leaf.addEventListener("pointerup", finish); leaf.addEventListener("pointercancel", finish);
+
+  const penBtn = document.getElementById("pen"), inks = document.getElementById("inks");
+  function setDrawing(on) {
+    drawing = on; leaf.classList.toggle("drawing", on); penBtn.setAttribute("aria-pressed", on); inks.hidden = !on;
+  }
+  penBtn.onclick = () => setDrawing(!drawing);
+  inks.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pen]"); if (!b) return;
+    pen = b.dataset.pen;
+    inks.querySelectorAll("[data-pen]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  const undo = () => { marks.pop(); render(); persist(); };
+
+  // Notes: tap ¶, tap where it belongs, write, and it is set in small italic like a printed side-note.
+  // Notes: write in the margin; if wanted, click a spot in the text while writing to put the matching capitulum there.
+  function openNote(x, y, ref = null) {
+    document.querySelectorAll(".notein").forEach((n) => n.remove());
+    const ta = document.createElement("textarea"); ta.className = "notein"; ta.rows = 2; ta.setAttribute("aria-label", "Your note");
+    ta.style.left = Math.min(x, leaf.clientWidth - 170) + "px"; ta.style.top = (y - 10) + "px";
+    leaf.appendChild(ta); setTimeout(() => ta.focus(), 0);
+    let placing = false, tmp = null;
+    const showRef = () => { tmp && tmp.remove(); if (ref) tmp = refAt(ref); };
+    showRef();
+    const onDown = (e) => {
+      if (e.target === ta) return;
+      const tr = text.getBoundingClientRect();
+      if (e.clientX < tr.left || e.clientX > tr.right || e.clientY < tr.top || e.clientY > tr.bottom) return;
+      e.preventDefault(); e.stopPropagation(); placing = true;
+      ref = anchorFor(e.clientX, e.clientY); showRef(); ta.focus();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("mousedown", (e) => { if (placing) e.preventDefault(); }, { capture: true, once: true });
+    const done = () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      const t = ta.value.trim(); ta.remove(); tmp && tmp.remove();
+      if (!t) return;
+      const o = origin(), a = anchorFor(x + o.x, y + o.y), r = rectAt(paras[a.p], a.c);
+      marks.push({ fs: curFs(), ...a, ...edgeOf(x), pen: "note", text: t.slice(0, 2400), ref: ref || undefined, rot: Math.round((Math.random() - .5) * 20) / 10, t: Date.now(), pts: [[Math.round(x - (r.left - o.x)), Math.round(y - (r.top - o.y))]] });
+      render(); persist();
+    };
+    let closing = false;
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); closing = true; ta.blur(); } if (e.key === "Escape") { ta.value = ""; closing = true; ta.blur(); } e.stopPropagation(); });
+    ta.addEventListener("blur", () => setTimeout(() => {
+      if (placing && !closing) { placing = false; ta.focus(); return; }
+      if (ta.isConnected) done();
+    }, 0));
+  }
+
+  // Highlight by selecting words: a small wash appears beside the selection.
+  const hl = document.getElementById("hl");
+  let selRects = null;
+  const selpaint = document.getElementById("selpaint");
+  function lineRects(r) { // one rect per line, so fragments never double up
+    const out = [];
+    for (const x of [...r.getClientRects()].filter((x) => x.width > 2).sort((p, q) => p.top - q.top || p.left - q.left)) {
+      const l = out.find((y) => Math.abs(y.top - x.top) < 3);
+      if (l) { l.left = Math.min(l.left, x.left); l.right = Math.max(l.right, x.right); l.bottom = Math.max(l.bottom, x.bottom); }
+      else out.push({ left: x.left, right: x.right, top: x.top, bottom: x.bottom });
+    }
+    return out.map((x) => ({ ...x, width: x.right - x.left, height: x.bottom - x.top }));
+  }
+  function paintSel(rects) {
+    selpaint.replaceChildren(); if (!rects) return;
+    const o = origin();
+    for (const r of rects) { const i = document.createElement("i"); Object.assign(i.style, { left: (r.left - o.x - 1) + "px", top: (r.top - o.y + 1) + "px", width: (r.width + 2) + "px", height: (r.height - 2) + "px" }); selpaint.appendChild(i); }
+  }
+  function checkSel() {
+    const sel = getSelection();
+    nt.hidden = true;
+    if (drawing || !sel || sel.isCollapsed || !sel.rangeCount) { hl.hidden = true; selRects = null; paintSel(null); return; }
+    let r = sel.getRangeAt(0);
+    if (!text.contains(r.commonAncestorContainer)) {
+      // keep only the part of the selection that lies in the essay itself
+      const t = document.createRange(); t.selectNodeContents(text);
+      if (r.compareBoundaryPoints(Range.END_TO_START, t) >= 0 || r.compareBoundaryPoints(Range.START_TO_END, t) <= 0) { hl.hidden = true; paintSel(null); return; }
+      const c = r.cloneRange();
+      if (c.compareBoundaryPoints(Range.START_TO_START, t) < 0) c.setStart(t.startContainer, t.startOffset);
+      if (c.compareBoundaryPoints(Range.END_TO_END, t) > 0) c.setEnd(t.endContainer, t.endOffset);
+      r = c;
+    }
+    selRects = lineRects(r); paintSel(selRects);
+    if (!selRects.length) { hl.hidden = true; paintSel(null); return; }
+    const last = selRects[selRects.length - 1], o = origin();
+    const tr = text.getBoundingClientRect(), my = last.top + last.height / 2 - o.y - 22; // the choices wait in the outer margin, level with the last line
+    hl.style.left = (tr.right - o.x + 10) + "px"; hl.style.top = my + "px";
+    hl.hidden = false;
+    nt.style.left = (tr.right - o.x + 52) + "px"; nt.style.top = hl.style.top; nt.hidden = false;
+  }
+  let pressing = false; // show the wash only once the selection is finished, never under a moving finger
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#hl,#nt,.notein")) { pressing = true; hl.hidden = true; nt.hidden = true; } });
+  document.addEventListener("pointerup", () => { pressing = false; setTimeout(checkSel, 0); });
+  document.addEventListener("selectionchange", () => setTimeout(() => { checkSel(); if (pressing) hl.hidden = nt.hidden = true; }, 0));
+  const nt = document.getElementById("nt");
+  hl.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the selection
+  nt.addEventListener("pointerdown", (e) => e.preventDefault());
+  nt.onclick = () => { // a note for the selected words goes in the outer margin beside them
+    if (!selRects) return;
+    const o = origin(), first = selRects[0], tr = text.getBoundingClientRect();
+    getSelection().removeAllRanges(); hl.hidden = nt.hidden = true; selRects = null;
+    openNote(tr.right - o.x + 18, first.top - o.y, anchorFor(first.left + 2, first.top + first.height / 2));
+  };
+  hl.onclick = () => {
+    if (!selRects) return;
+    const o = origin();
+    for (const rc of selRects) {
+      const y = rc.top + rc.height * .55;
+      const a = anchorFor(rc.left + rc.width / 2, y), ar = rectAt(paras[a.p], a.c), ax = ar.left - o.x, ay = ar.top - o.y;
+      const pts = [];
+      for (let x = rc.left; x <= rc.right; x += 6) pts.push([Math.round(x - o.x - ax), Math.round(y - o.y - ay + (Math.random() - .5)), .5]);
+      pts.push([Math.round(rc.right - o.x - ax), Math.round(y - o.y - ay), .5]);
+      marks.push({ fs: curFs(), ...a, pen: "highlight", pr: false, t: Date.now(), wet: true, pts });
+    }
+    { // a small paraph in the inner margin marks where the passage begins
+      const f = selRects[0], tr = text.getBoundingClientRect(), y = f.top + 1;
+      const a = anchorFor(f.left + 2, f.top + f.height / 2), ar = rectAt(paras[a.p], a.c);
+      marks.push({ fs: curFs(), ...a, edge: "l", ex: -24, pen: "paraph", t: Date.now(), pts: [[Math.round(tr.left - 24 - ar.left), Math.round(y - ar.top)]] });
+    }
+    getSelection().removeAllRanges(); hl.hidden = true; nt.hidden = true; selRects = null; paintSel(null);
+    render(); persist();
+  };
+  document.getElementById("undo").onclick = undo;
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+    if (e.key === "Escape") setDrawing(false);
+    if (e.code === "Space" && !e.repeat && !e.target.closest("textarea,input,button") && pen !== "note") {
+      e.preventDefault(); glideWas = drawing; if (!drawing) setDrawing(true); glide = true;
+    } else if (e.code === "Space" && glide) e.preventDefault();
+  });
+  // Trackpads: hold the space bar and glide a finger to write; let go of space to lift the nib. No clicking.
+  let glide = false, glideWas = false;
+  addEventListener("keyup", (e) => { if (e.code === "Space" && glide) { glide = false; finish(); if (!glideWas) setDrawing(false); } });
+  addEventListener("pointermove", (e) => {
+    if (!glide || cur || e.pointerType === "touch") return;
+    const r = leaf.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    begin(e);
+  });
+
+  // One edition per piece; this one is set in the Fell types.
+  document.getElementById("orn").textContent = "⁂";
+
+  // Passing a copy: everyone's marks so far travel in the link, with an inscription. No names.
+  const insEl = document.getElementById("insc");
+  if (ins) { insEl.textContent = ins; insEl.hidden = false; }
+  const passEl = document.getElementById("pass"), insIn = document.getElementById("ins"), out = document.getElementById("linkout"), maill = document.getElementById("maill");
+  const strip = (m) => { const c = { ...m }; delete c.wet; delete c.old; return c; };
+  const payload = () => ({ m: base.concat(marks).map(strip), i: insIn.value.trim().slice(0, 300), h: hands + 1, parent: copyId || null });
+  const hashLink = (p) => SITE + "#c=" + LZString.compressToEncodedURIComponent(JSON.stringify(p));
+  async function makeLink() { // on the club's site a copy is kept on its shelf and gets a short link; elsewhere the marks travel in the link
+    const p = payload();
+    if (onSite) { try { const r = await fetch(API + "/api/copies", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+      if (r.ok) { const j = await r.json(); if (j.id) return SITE + "?c=" + j.id; } } catch (_) {} }
+    return hashLink(p);
+  }
+  document.getElementById("passb").onclick = () => { passEl.hidden = !passEl.hidden; out.hidden = true; if (!passEl.hidden) insIn.focus(); };
+  insIn.addEventListener("keydown", (e) => e.stopPropagation());
+  document.getElementById("closep").onclick = () => { passEl.hidden = true; };
+  document.getElementById("copyl").onclick = async (e) => {
+    const b = e.currentTarget; b.textContent = "Making…"; const url = await makeLink();
+    try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy link", 1800); }
+    catch (_) { b.textContent = "Copy link"; out.value = url; out.hidden = false; out.select(); }
+  };
+  maill.onclick = async () => {
+    const url = await makeLink(), t = insIn.value.trim();
+    const href = "mailto:?subject=" + encodeURIComponent("A copy for you") + "&body=" + encodeURIComponent((t ? t + "\n\n" : "") + url);
+    out.value = url; out.hidden = false; location.href = href;
+  };
+  if (copyId) fetch(API + "/api/copies/" + copyId).then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d || !Array.isArray(d.m)) return;
+    base = d.m; hands = +d.h || 2; ins = String(d.i || "").slice(0, 300);
+    if (ins) { insEl.textContent = ins; insEl.hidden = false; }
+    render();
+  }).catch(() => {});
+  // Joining the club: the address goes to the club's own list.
+  const join = document.getElementById("join"), jmsg = document.getElementById("jmsg"), jl = document.getElementById("joinlink");
+  if (!onSite) { join.hidden = true; jl.hidden = false; jl.href = HOME + "#join"; }
+  join.addEventListener("submit", async (e) => {
+    e.preventDefault(); const em = document.getElementById("em");
+    if (!em.value || !em.checkValidity()) { jmsg.textContent = "That address doesn’t look right."; em.focus(); return; }
+    jmsg.textContent = "Sending…";
+    try {
+      const r = await fetch(API + "/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em.value, from: copyId || "home" }) });
+      if (!r.ok) throw 0; jmsg.textContent = "You’re on the list. We’ll write when the first club table is laid."; em.value = "";
+    } catch (_) { jmsg.textContent = "That didn’t go through. Try again in a moment."; }
+  });
+  document.getElementById("em").addEventListener("keydown", (e) => e.stopPropagation());
+  if (location.hash === "#join") setTimeout(() => join.scrollIntoView({ block: "center" }), 400);
+
+  // Printing: lay the page out for paper, put every mark back on its words, then return to the desk.
+  const toPaper = (on) => { printing = on; document.documentElement.classList.toggle("printing", on); render(); };
+  addEventListener("beforeprint", () => toPaper(true));
+  addEventListener("afterprint", () => toPaper(false));
+  document.getElementById("printb").onclick = () => { try { window.print(); } catch (_) {} };
+
+  // Leaves: break between paragraphs once a leaf is about a screen tall.
+  let pagedW = 0;
+  const ghostEl = leaf.querySelector(".ghost"), ghostParas = [...ghostEl.querySelectorAll("p")];
+  function paginate(force) {
+    const w = text.clientWidth; if (!force && w === pagedW) return; pagedW = w;
+    // work out the breaks first (paragraph heights don't depend on the gaps) and touch the page only if they changed
+    const H = Math.max(620, innerHeight * .92); let h = text.offsetTop - (text.querySelector(".gap") ? 0 : 0); const breaks = [];
+    h = paras[0].getBoundingClientRect().top - leaf.getBoundingClientRect().top;
+    for (const p of paras) { const ph = p.offsetHeight; if (p !== paras[0] && h + ph > H) { breaks.push(+p.dataset.i); h = 0; } h += ph; }
+    const now = [...text.querySelectorAll(".gap")].map((g) => +g.nextElementSibling.dataset.i);
+    if (breaks.join() === now.join()) { render(); return; }
+    // keep the reader's place: remember where the first visible paragraph sits
+    const vis = paras.find((p) => p.getBoundingClientRect().bottom > 0), before = vis ? vis.getBoundingClientRect().top : 0;
+    text.querySelectorAll(".gap").forEach((g) => g.remove()); ghostEl.querySelectorAll(".gap").forEach((g) => g.remove());
+    breaks.forEach((i, k) => {
+      const g = document.createElement("div"); g.className = "gap"; g.setAttribute("aria-hidden", "true");
+      g.innerHTML = `<span class="fol">${k + 1}</span><span class="rh">Virginia Woolf</span>`;
+      text.insertBefore(g, paras[i]);
+      const gg = document.createElement("div"); gg.className = "gap"; ghostParas[i].before(gg); // the show-through keeps to the leaves too
+    });
+    ghostEl.style.top = (paras[0].getBoundingClientRect().top - leaf.getBoundingClientRect().top + 15) + "px";
+    if (vis) scrollBy(0, vis.getBoundingClientRect().top - before);
+    render();
+  }
+  paginate(true);
+  let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => paginate(), 150); });
+  if (document.fonts) { document.fonts.ready.then(() => paginate(true)); document.fonts.addEventListener("loadingdone", () => paginate(true)); }
+  new ResizeObserver(() => render()).observe(leaf);
+  render();
+}
+</script>
+</body>
+</html>
