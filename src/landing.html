@@ -51,6 +51,7 @@ button{all:unset;cursor:pointer;min-height:44px;font:400 1em "IM Fell English",s
       <p>Name it, then send the link. Everyone with the link reads the same copy, draws in the margins, and sees the others’ marks in their own hands. No accounts, no names on the marks.</p>
       <form id="start"><input id="cname" maxlength="60" placeholder="the Tuesday club" aria-label="Club name"><button>Start a club</button></form>
       <span class="msg" id="smsg" role="status"></span>
+      <p id="mine" hidden></p>
     </section>
 
     <section>
@@ -73,12 +74,15 @@ button{all:unset;cursor:pointer;min-height:44px;font:400 1em "IM Fell English",s
 {
   const API = location.hostname === "quiquae.github.io" ? "https://slow-reading-club.creaghfactor.workers.dev" : "";
   const smsg = document.getElementById("smsg"), jmsg = document.getElementById("jmsg");
+  try { const list = JSON.parse(localStorage.getItem("src-clubs") || "[]"), mine = document.getElementById("mine");
+    if (list.length) { mine.hidden = false; mine.append("Your clubs: ");
+      list.forEach((c, i) => { const a = document.createElement("a"); a.href = "woolf/?club=" + encodeURIComponent(c.id); a.textContent = c.name || "a club"; if (i) mine.append(", "); mine.append(a); }); } } catch (_) {}
   document.getElementById("start").addEventListener("submit", async (e) => {
     e.preventDefault(); smsg.textContent = "Laying the table…";
     try {
       const r = await fetch(API + "/api/clubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: document.getElementById("cname").value.trim(), piece: "woolf" }) });
       const j = await r.json(); if (!r.ok || !j.id) throw 0;
-      location.href = "woolf/?club=" + j.id;
+      location.href = "woolf/?club=" + j.id + "&new=1";
     } catch (_) { smsg.textContent = "That didn’t work. Try again in a moment."; }
   });
   document.getElementById("jform").addEventListener("submit", async (e) => {

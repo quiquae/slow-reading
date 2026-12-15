@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome'); pg=b.new_page(viewport={'width':1280,'height':900})
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('http://127.0.0.1:8790/'); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
+    pg.goto('http://127.0.0.1:8790/woolf/'); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
     pg.evaluate("(()=>{const p=document.querySelectorAll('#text p')[1]; scrollTo(0, p.getBoundingClientRect().top+scrollY-150)})()"); pg.wait_for_timeout(100); box=pg.locator('#text p').nth(1).bounding_box()
     # glide: hold space, move without clicking
     pg.mouse.move(box['x']+40, box['y']+20); pg.keyboard.down('Space')

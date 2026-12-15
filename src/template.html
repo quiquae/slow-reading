@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Should One Read a Book?</title>
+<script>{const u=navigator.userAgent;if((/AppleWebKit/.test(u)&&!/Chrome|Chromium|Edg|OPR/.test(u))||/CriOS|FxiOS|EdgiOS/.test(u))document.documentElement.classList.add("wk")}</script>
 <meta name="claude:search" content="A marked-up old book page on a lamp-lit desk: Virginia Woolf's 1926 essay How Should One Read a Book?, set on separate leaves in seventeenth-century Fell type with an earlier reader's marks. Readers draw in the margins in ink or pencil, highlight, add notes with rubricated capitulum marks, pass the copy to a friend by link, and join the Slow Reading Club by email. Like a second-hand book full of marginalia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +25,7 @@ body{background:#2b2926 radial-gradient(ellipse 70% 60% at 50% 28%,#57534d 0%,#3
 <style>
 .desk{padding:48px 14px 110px}
 .leaf{position:relative;max-width:1260px;margin:0 auto;background:var(--paper);
-  --padx:clamp(70px,22vw,290px);padding:56px var(--padx) 80px; /* wide margins: room to write */
+  --padx:max(150px, calc((min(100vw - 28px, 1260px) - 30em) / 2));padding:56px var(--padx) 80px; /* wide margins: room to write */
   box-shadow:inset 26px 0 30px -26px rgba(60,55,45,.28),inset -2px 0 0 rgba(255,250,235,.5),0 30px 70px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35);
   background-image:
     radial-gradient(ellipse at 6% 4%,rgba(130,115,90,.10),transparent 22%),
@@ -165,6 +166,9 @@ h1{margin:0 0 30px;text-align:center;font-weight:400;line-height:1.2}
 .gap .rh{position:absolute;left:0;right:0;top:112px;text-align:center;font:400 .7em "IM Fell English SC","IM Fell English",serif;color:var(--faint);letter-spacing:.04em;filter:url(#press)}
 .insc{max-width:22em;margin:0 auto 34px;font:italic 1.05em/1.4 "IM Fell English",serif;color:var(--brown);transform:rotate(-1.2deg);white-space:pre-wrap;text-align:center}
 .insc[hidden]{display:none}
+.insc .invite{all:unset;cursor:pointer;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px;min-height:44px}
+.insc .invite:focus-visible{outline:1px dotted var(--ink)}
+.insc .said{display:block;font-size:.8em;color:var(--faint);min-height:1.2em}
 .tsep{display:block;height:10px}
 .pen .passb,.pen .printb{opacity:.75}.pen .passb svg{width:22px;height:16px}
 .pass{position:fixed;z-index:9;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-.6deg);width:min(340px,88vw);padding:18px 18px 12px;background:var(--paper);
@@ -210,6 +214,7 @@ html.printing .note{width:140px;max-width:none;filter:none}
 html.printing .slip{width:140px;box-shadow:none;background:transparent;padding:0;clip-path:none}
 html.printing .slip .more,html.printing .slip::after{display:none}
 html.printing .leaf::after{display:none}
+html.wk .text,html.wk h1,html.wk .run,html.wk .note,html.wk .gap span,html.wk .paraph,html.wk .capref{filter:none!important}
 #text ::selection{background:transparent;color:inherit}
 #selpaint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
 #selpaint i{position:absolute;border-radius:3px;background:rgba(110,95,70,.17)}
@@ -246,7 +251,7 @@ html.printing .leaf::after{display:none}
   } catch (_) {}
   if (copyId) { base = []; copyKey = ":" + copyId; } // a saved copy: its marks arrive from the club's shelf below
   const clubId = (new URLSearchParams(location.search).get("club") || "").match(/^[a-z0-9]{6,12}$/) ? new URLSearchParams(location.search).get("club") : "";
-  if (clubId) { base = []; copyKey = ":club:" + clubId; } // a club: everyone's marks arrive from the club below
+  if (clubId) { copyKey = ":club:" + clubId; } // a club: the first readers' marks stay, everyone's own arrive from the club below
   const KEY = "src-woolf-1926-v1" + copyKey;
   const leaf = document.getElementById("leaf"), text = document.getElementById("text"), svg = document.getElementById("ink");
   const paras = [...text.querySelectorAll("p")];
@@ -338,7 +343,15 @@ html.printing .leaf::after{display:none}
   }
   const origin = () => { const r = leaf.getBoundingClientRect(); return { x: r.left, y: r.top }; };
 
-  const CAP = '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  const CAP_C = '<path d="M9.3 3.4C7.7 1.7 3.5 2 2.5 5.5c-.9 3.3.9 6.6 4.6 6.6 1.1 0 2-.3 2.7-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  const CAPS = [ // the capitulum, as four different scribes would make it
+    '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false">' + CAP_C + '<path d="M8.7 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false"><path d="M10 2.2H5.4C3.1 2.2 1.7 3.8 1.7 5.7s1.4 3.6 3.7 3.6h1.3" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.7 2.2v12.4M9.6 2.2v12.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false">' + CAP_C + '<path d="M3.4 14.6 9.8 1.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    '<svg class="cap" viewBox="0 0 12 16" aria-hidden="true" focusable="false">' + CAP_C + '<path d="M8 1.3v13.4M10.4 1.3v13.4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="5.6" cy="6.9" r="1" fill="currentColor"/></svg>',
+  ];
+  const CAPCOL = ["var(--rubric)", "#4d6076", "#5f6b47", "#8a6b3a"]; // red, blue, green, ochre: faded rubrication
+  const CAP = CAPS[0];
   const colX = (m, sc, fallback) => { if (!m.edge) return fallback; const t = text.getBoundingClientRect(), o = origin(); return (m.edge === "r" ? t.right : t.left) - o.x + m.ex * sc; };
   const curFs = () => parseFloat(getComputedStyle(text).fontSize) || 20;
   let printing = false;
@@ -361,9 +374,32 @@ html.printing .leaf::after{display:none}
     if (!/^https:\/\//.test(part)) return document.createTextNode(part);
     let u; try { u = new URL(part.replace(/[.,;:!?)]+$/, "")); } catch (_) { return document.createTextNode(part); }
     const a = document.createElement("a"); a.href = u.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = u.hostname.replace(/^www\./, "") + " ↗"; return a; });
-  const capAt = (cls, x, y) => { const n = document.createElement("span"); n.className = cls; n.innerHTML = CAP; n.style.left = x + "px"; n.style.top = y + "px"; notesEl.appendChild(n); return n; };
+  const capAt = (cls, x, y, hand = 0) => { const n = document.createElement("span"); n.className = cls; n.innerHTML = CAPS[hand % 4]; n.style.color = CAPCOL[hand % 4]; n.style.left = x + "px"; n.style.top = y + "px"; notesEl.appendChild(n); return n; };
   const wordStart = (ref) => { const t = paras[ref.p].textContent; let c = Math.min(ref.c, t.length - 1); while (c > 0 && !/\s/.test(t[c - 1])) c--; return c; };
-  const refAt = (ref) => { const o = origin(), rr = rectAt(paras[ref.p], wordStart(ref)); return capAt("capref", rr.left - o.x - 5, rr.top - o.y - 3); };
+  const refAt = (ref, hand = 0) => { const o = origin(), rr = rectAt(paras[ref.p], wordStart(ref)); return capAt("capref", rr.left - o.x - 5, rr.top - o.y - 3, hand); };
+  const rand = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function rangeOf(p, c0, c1) {
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), r = document.createRange(); let n = 0, s = false;
+    while (w.nextNode()) { const t = w.currentNode, L = t.data.length;
+      if (!s && c0 <= n + L) { r.setStart(t, Math.max(0, c0 - n)); s = true; }
+      if (s && c1 <= n + L) { r.setEnd(t, Math.max(0, c1 - n)); return r; }
+      n += L; }
+    return s ? r : null;
+  }
+  function rangeD(m) { // a hand-drawn line, ring or wash along each line of the words, redrawn wherever the lines fall
+    const r = rangeOf(paras[m.p], m.c0, m.c1); if (!r) return "";
+    const o = origin(), R = rand(m.t || 7), J = (a) => (R() - .5) * 2 * a; let d = "";
+    for (const L of lineRects(r)) {
+      const l = L.left - o.x, rt = L.right - o.x, top = L.top - o.y, bot = L.bottom - o.y, h = bot - top, n = Math.max(3, Math.round((rt - l) / 7));
+      if (m.style === "wash") { const y = top + h * .55; d += strokeD("highlight", Array.from({ length: n + 1 }, (_, k) => [l + (rt - l) * k / n, y + J(.5), .5]), false); }
+      else if (m.style === "ring") { const cx = (l + rt) / 2, cy = (top + bot) / 2 + 1, rx = (rt - l) / 2 + 7, ry = h / 2 + 3, a0 = -2.4;
+        d += strokeD(m.pen, Array.from({ length: 41 }, (_, k) => { const a = a0 + 2 * Math.PI * 1.08 * k / 40; return [cx + rx * Math.cos(a) + J(.6), cy + ry * Math.sin(a) + J(.6), .5]; }), false); }
+      else { const amp = m.style === "wave" ? 1 : 0, y = bot + 1.5;
+        d += strokeD(m.pen, Array.from({ length: n + 1 }, (_, k) => [l - 2 + (rt - l + 4) * k / n, y + amp * Math.sin(k * 1.3) + J(.4), .5]), false);
+        if (m.style === "double") d += strokeD(m.pen, Array.from({ length: n + 1 }, (_, k) => [l + (rt - l) * k / n, y + 3.5 + J(.4), .5]), false); }
+    }
+    return d;
+  }
   const dotsD = (dots) => dots.map(([x, y, r]) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`).join("");
 
   // A quiet scratch of nib on paper, louder the faster you write.
@@ -413,21 +449,21 @@ html.printing .leaf::after{display:none}
     placeBands();
     layer.replaceChildren(); notesEl.replaceChildren();
     const o = origin();
-    const all = base.concat(marks), fsNow = curFs();
+    const all = base.concat(marks), fsNow = curFs(), tcR = text.getBoundingClientRect();
     for (let k = 0; k < all.length; k++) {
       const m = all[k], old = k < base.length; // earlier readers' ink has faded a little
       const p = paras[m.p]; if (!p) continue;
       const r = rectAt(p, m.c), ax = r.left - o.x, ay = r.top - o.y;
-      const sc = fsNow / (m.fs || 20), P = sc === 1 ? m.pts : m.pts.map(([x, y, pr]) => [x * sc, y * sc, pr]); // marks keep to the words at any type size
+      const sc = fsNow / (m.fs || 20), P = !m.pts ? [] : sc === 1 ? m.pts : m.pts.map(([x, y, pr]) => [x * sc, y * sc, pr]); // marks keep to the words at any type size
       if (m.pen === "paraph") {
-        const pc = capAt("paraph", colX(m, sc, P[0][0] + ax), P[0][1] + ay + 2); if (old) pc.style.opacity = .65; pc.dataset.p = m.p; continue;
+        const pc = capAt("paraph", colX(m, sc, P[0][0] + ax), P[0][1] + ay + 2, m.hand ?? 0); if (old) pc.style.opacity = .65; pc.dataset.p = m.p; continue;
       }
       if (m.pen === "note") {
-        const n = document.createElement("div"); n.className = "note"; inHand(n, m); const pm = document.createElement("span"); pm.className = "npm"; pm.innerHTML = CAP; n.append(pm, ...linkify(m.text));
-        if (m.ref && paras[m.ref.p]) refAt(m.ref).dataset.p = m.ref.p; // the matching mark in the text
+        const n = document.createElement("div"); n.className = "note"; inHand(n, m); const pm = document.createElement("span"); pm.className = "npm"; pm.innerHTML = CAPS[(m.hand ?? 0) % 4]; pm.style.color = CAPCOL[(m.hand ?? 0) % 4]; n.append(pm, ...linkify(m.text));
+        if (m.ref && paras[m.ref.p]) refAt(m.ref, m.hand ?? 0).dataset.p = m.ref.p; // the matching mark in the text
         if (m.text.length > 160) { // a slip: the first words show; open it to read the rest
           const sl = document.createElement("button"); sl.className = "slip"; sl.type = "button"; inHand(sl, m); sl.style.fontSize = HANDS[(m.hand ?? 0) % HANDS.length].s * .95 + "em"; sl.setAttribute("aria-expanded", "false");
-          const pm2 = document.createElement("span"); pm2.className = "npm"; pm2.innerHTML = CAP;
+          const pm2 = document.createElement("span"); pm2.className = "npm"; pm2.innerHTML = CAPS[(m.hand ?? 0) % 4]; pm2.style.color = CAPCOL[(m.hand ?? 0) % 4];
           const body = document.createElement("span"), more = document.createElement("span"); more.className = "more";
           const short = m.text.slice(0, 120).replace(/\s+\S*$/, "") + " …";
           const show = (open) => { sl.classList.toggle("open", open); sl.setAttribute("aria-expanded", open); body.replaceChildren(...linkify(open ? m.text : short)); more.textContent = open ? "fold" : "unfold"; };
@@ -440,7 +476,8 @@ html.printing .leaf::after{display:none}
         n.dataset.p = m.p; notesEl.appendChild(n); continue;
       }
       const path = document.createElementNS(SVGNS, "path");
-      path.setAttribute("d", strokeD(m.pen, P.map(([x, y, pr]) => [x + ax, y + ay, pr]), m.pr) + (m.dots ? dotsD(m.dots.map(([x, y, r]) => [x * sc + ax, y * sc + ay, r])) : ""));
+      const tc = tcR, bx = m.se ? (m.se === "l" ? tc.left : tc.right) - o.x : ax; // margin drawings keep their distance from the text
+      path.setAttribute("d", m.kind === "range" ? rangeD(m) : strokeD(m.pen, P.map(([x, y, pr]) => [x + bx, y + ay, pr]), m.pr) + (m.dots ? dotsD(m.dots.map(([x, y, r]) => [x * sc + bx, y * sc + ay, r])) : ""));
       path.setAttribute("fill", INK[m.pen]);
       if (m.pen === "pencil") path.setAttribute("filter", "url(#grain)");
       else if (m.pen !== "highlight") path.setAttribute("filter", "url(#rough)");
@@ -486,7 +523,9 @@ html.printing .leaf::after{display:none}
     if (pts.length < 2) return;
     const o = origin(), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2 + o.x, cy = (Math.min(...ys) + Math.max(...ys)) / 2 + o.y;
-    const a = anchorFor(cx, cy), r = rectAt(paras[a.p], a.c), ax = r.left - o.x, ay = r.top - o.y;
+    const a = anchorFor(cx, cy), r = rectAt(paras[a.p], a.c), ay = r.top - o.y, tcol = text.getBoundingClientRect();
+    const se = Math.max(...xs) < tcol.left - o.x - 3 ? "l" : Math.min(...xs) > tcol.right - o.x + 3 ? "r" : undefined;
+    const ax = se ? (se === "l" ? tcol.left : tcol.right) - o.x : r.left - o.x;
     const rel = ([x, y]) => [Math.round((x - ax) * 10) / 10, Math.round((y - ay) * 10) / 10];
     const dots = [];
     if (pen === "fine" || pen === "brown" || pen === "quill") {
@@ -502,7 +541,7 @@ html.printing .leaf::after{display:none}
         }
       }
     }
-    marks.push({ fs: curFs(), ...a, pen, pr, t: Date.now(), wet: true, dots: dots.length ? dots : undefined, pts: pts.map(([x, y, p]) => [Math.round(x - ax), Math.round(y - ay), Math.round(p * 100) / 100]) });
+    marks.push({ fs: curFs(), ...a, se, pen, pr, t: Date.now(), wet: true, dots: dots.length ? dots : undefined, pts: pts.map(([x, y, p]) => [Math.round(x - ax), Math.round(y - ay), Math.round(p * 100) / 100]) });
     render(); persist();
   };
   leaf.addEventListener("pointerup", finish); leaf.addEventListener("pointercancel", finish);
@@ -529,7 +568,7 @@ html.printing .leaf::after{display:none}
     ta.style.left = Math.min(x, leaf.clientWidth - 170) + "px"; ta.style.top = (y - 10) + "px";
     leaf.appendChild(ta); setTimeout(() => ta.focus(), 0);
     let placing = false, tmp = null;
-    const showRef = () => { tmp && tmp.remove(); if (ref) tmp = refAt(ref); };
+    const showRef = () => { tmp && tmp.remove(); if (ref) tmp = refAt(ref, myHand); };
     showRef();
     const onDown = (e) => {
       if (e.target === ta) return;
@@ -559,7 +598,7 @@ html.printing .leaf::after{display:none}
   // Highlight by selecting words: a small wash appears beside the selection.
   const hl = document.getElementById("hl");
   let selRects = null;
-  const selpaint = document.getElementById("selpaint");
+  const selpaint = document.getElementById("selpaint"); let selRange = null;
   function lineRects(r) { // one rect per line, so fragments never double up
     const out = [];
     for (const x of [...r.getClientRects()].filter((x) => x.width > 2).sort((p, q) => p.top - q.top || p.left - q.left)) {
@@ -588,7 +627,7 @@ html.printing .leaf::after{display:none}
       if (c.compareBoundaryPoints(Range.END_TO_END, t) > 0) c.setEnd(t.endContainer, t.endOffset);
       r = c;
     }
-    selRects = lineRects(r); paintSel(selRects);
+    selRects = lineRects(r); selRange = r; paintSel(selRects);
     if (!selRects.length) { hl.hidden = true; paintSel(null); return; }
     const last = selRects[selRects.length - 1], o = origin();
     const tr = text.getBoundingClientRect(), my = last.top + last.height / 2 - o.y - 22; // the choices wait in the outer margin, level with the last line
@@ -610,22 +649,19 @@ html.printing .leaf::after{display:none}
     openNote(tr.right - o.x + 18, first.top - o.y, anchorFor(first.left + 2, first.top + first.height / 2));
   };
   hl.onclick = () => {
-    if (!selRects) return;
-    const o = origin();
-    for (const rc of selRects) {
-      const y = rc.top + rc.height * .55;
-      const a = anchorFor(rc.left + rc.width / 2, y), ar = rectAt(paras[a.p], a.c), ax = ar.left - o.x, ay = ar.top - o.y;
-      const pts = [];
-      for (let x = rc.left; x <= rc.right; x += 6) pts.push([Math.round(x - o.x - ax), Math.round(y - o.y - ay + (Math.random() - .5)), .5]);
-      pts.push([Math.round(rc.right - o.x - ax), Math.round(y - o.y - ay), .5]);
-      marks.push({ fs: curFs(), ...a, pen: "highlight", pr: false, t: Date.now(), wet: true, pts });
+    if (!selRange) return;
+    const t0 = Date.now(); let k = 0, first = null;
+    for (const p of paras) {
+      if (!selRange.intersectsNode(p)) continue;
+      const len = p.textContent.length;
+      const c0 = p.contains(selRange.startContainer) ? charIndex(p, selRange.startContainer, selRange.startOffset) ?? 0 : 0;
+      const c1 = p.contains(selRange.endContainer) ? charIndex(p, selRange.endContainer, selRange.endOffset) ?? len : len;
+      if (c1 - c0 < 1) continue;
+      marks.push({ fs: curFs(), p: +p.dataset.i, c: c0, kind: "range", style: "wash", pen: "highlight", c0, c1, t: t0 + k++, wet: true });
+      if (!first) first = { p: +p.dataset.i, c: c0 };
     }
-    { // a small paraph in the inner margin marks where the passage begins
-      const f = selRects[0], tr = text.getBoundingClientRect(), y = f.top + 1;
-      const a = anchorFor(f.left + 2, f.top + f.height / 2), ar = rectAt(paras[a.p], a.c);
-      marks.push({ fs: curFs(), ...a, edge: "l", ex: -24, pen: "paraph", t: Date.now(), pts: [[Math.round(tr.left - 24 - ar.left), Math.round(y - ar.top)]] });
-    }
-    getSelection().removeAllRanges(); hl.hidden = true; nt.hidden = true; selRects = null; paintSel(null);
+    if (first) marks.push({ fs: curFs(), ...first, edge: "l", ex: -24, pen: "paraph", hand: myHand, t: t0 + k, pts: [[0, 0]] }); // a small paraph in the inner margin
+    getSelection().removeAllRanges(); hl.hidden = true; nt.hidden = true; selRects = null; selRange = null; paintSel(null);
     render(); persist();
   };
   document.getElementById("undo").onclick = undo;
@@ -694,12 +730,22 @@ html.printing .leaf::after{display:none}
         const r = await fetch(API + "/api/clubs/" + clubId, { cache: "no-store" });
         if (!r.ok) { insEl.textContent = "This club’s link doesn’t open. Check it with whoever sent it."; insEl.hidden = false; return; }
         const d = await r.json();
-        if (!insEl.dataset.club) { insEl.dataset.club = 1; insEl.textContent = d.name ? "read with " + d.name : "read together"; insEl.hidden = false; }
-        base = d.readers.filter((x) => x.reader !== me).flatMap((x) => x.marks);
+        if (!insEl.dataset.club) { insEl.dataset.club = 1; clubHead(d.name); }
+        base = SEED.concat(d.readers.filter((x) => x.reader !== me).flatMap((x) => x.marks));
         const mine = d.readers.find((x) => x.reader === me);
         if (!loaded) { loaded = true; if (mine && mine.marks.length && !marks.length) { marks = mine.marks; try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (_) {} } }
         render();
       } catch (_) {}
+    }
+    function clubHead(name) { // "read with the Tuesday club · invite": the invite copies the club's link
+      insEl.replaceChildren(); insEl.hidden = false;
+      const t = document.createElement("span"); t.textContent = name ? "read with " + name : "read together";
+      const b = document.createElement("button"); b.className = "invite"; b.type = "button"; b.textContent = "invite";
+      const say = document.createElement("span"); say.className = "said"; say.setAttribute("role", "status");
+      b.onclick = async () => { const url = SITE + "?club=" + clubId; try { await navigator.clipboard.writeText(url); say.textContent = "link copied: send it to your club"; } catch (_) { say.textContent = url; } };
+      insEl.append(t, document.createTextNode(" · "), b, say);
+      if (new URLSearchParams(location.search).get("new")) { say.textContent = "your club is ready. tap invite to copy its link"; history.replaceState(null, "", location.pathname + "?club=" + clubId); }
+      try { const list = JSON.parse(localStorage.getItem("src-clubs") || "[]").filter((c) => c.id !== clubId); list.unshift({ id: clubId, name: name || "" }); localStorage.setItem("src-clubs", JSON.stringify(list.slice(0, 12))); } catch (_) {}
     }
     async function push() {
       if (pushing) { pushT = setTimeout(push, 800); return; }
