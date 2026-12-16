@@ -1,6 +1,6 @@
 # Slow Reading Club
 
-Read and annotate with your friends. Hand-drawn marginalia, passed from reader to reader. AI-free.
+Read and annotate with your friends. Hand-drawn marginalia, passed from reader to reader.
 
 **Live:** https://quiquae.github.io/slow-reading/ (start a club) · https://quiquae.github.io/slow-reading/woolf/ (the first piece: Virginia Woolf, "How Should One Read a Book?", Yale Review, 1926).
 
